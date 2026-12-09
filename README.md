@@ -72,7 +72,7 @@ Based on [Senzme/NFile](https://github.com/Senzme/NFile) — thank you for the e
 
 ### Icon Design
 
-Thanks to the user who designed the app icon — Z3nF113's first impression comes from it:
+Thanks to the user who designed the app icon —
 
 **ي霖漉✿҉**
 
