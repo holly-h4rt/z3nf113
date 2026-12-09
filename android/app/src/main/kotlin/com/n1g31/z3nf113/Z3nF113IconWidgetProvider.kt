@@ -11,13 +11,17 @@ import android.widget.RemoteViews
 import java.io.File
 
 /**
- * 1×1 启动小组件：用用户导入的图片作为桌面图标，点击即启动 App。
+ * 1×1 launcher widget: uses a user-imported image as the home-screen icon;
+ * tapping it launches the app.
  *
- * 为什么用小组件而不是直接换主图标：
- * Android 的桌面主图标必须是打包进 APK 的**编译期资源**（`android:icon` 只能引用
- * 资源 ID），系统没有公开 API 允许用运行时图片替换它。而小组件由启动器自己绘制，
- * 图片走 RemoteViews 传给启动器，因此可以承载任意用户图片 —— 这是绕开该限制的
- * 唯一通用方案（Shortcut 快捷方式在部分 ROM 上会被禁，小组件则全启动器可用）。
+ * Why a widget instead of replacing the main icon:
+ * Android's home-screen launcher icon must be a **compile-time resource**
+ * packed into the APK (`android:icon` can only reference a resource ID).
+ * There is no public API that allows a runtime image to replace it.
+ * Widgets are drawn by the launcher itself and the image is delivered via
+ * RemoteViews, so any user picture can be shown — this is the only
+ * universal way around the restriction (pinned Shortcuts are blocked on
+ * some ROMs; widgets work on every launcher).
  */
 class Z3nF113IconWidgetProvider : AppWidgetProvider() {
 
@@ -32,20 +36,24 @@ class Z3nF113IconWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        /** 与 Flutter 端 shared_preferences 的存储约定一致（文件 + 前缀）。 */
+        /** Matches the storage convention used by Flutter's shared_preferences
+         *  (file + key prefix). */
         private const val PREFS_NAME = "FlutterSharedPreferences"
         private const val PREF_KEY_CUSTOM_ICON_PATH = "flutter.custom_app_icon_path"
 
         /**
-         * 1×1 小组件在最高密度屏上约 240px，256 足够清晰，
-         * 同时远低于 binder 事务上限（约 1MB），不会有 TransactionTooLargeException。
+         * On the highest-density screens a 1×1 widget is ~240 px; 256 is
+         * sharp enough and still far below the binder transaction limit
+         * (~1 MB), so TransactionTooLargeException will not occur.
          */
         private const val IMAGE_SIZE = 256
 
         /**
-         * 解析用户自定义图标文件：
-         * 优先读 Flutter 端保存的路径；读不到再回退到约定目录，保证小组件单独
-         * 被系统拉起（进程重建、Dart 未跑起来）时也能拿到图片。
+         * Resolve the user-custom icon file:
+         * Prefer the path saved by the Flutter side; if that is missing fall
+         * back to the conventional directory so that when the widget is
+         * launched alone by the system (process restart, Dart not yet
+         * running) the image is still available.
          */
         fun resolveCustomIconFile(context: Context): File? {
             val saved = try {
@@ -71,7 +79,7 @@ class Z3nF113IconWidgetProvider : AppWidgetProvider() {
                 }
             }
 
-            // 点击启动 App（API 31+ 起 PendingIntent 必须显式声明可变性）
+            // Launch the app on click (API 31+ requires explicit mutability).
             val launchIntent = Intent(context, MainActivity::class.java).apply {
                 action = Intent.ACTION_MAIN
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -84,7 +92,8 @@ class Z3nF113IconWidgetProvider : AppWidgetProvider() {
             return views
         }
 
-        /** 换图后刷新桌面上所有已添加的本小组件。 */
+        /** After the image is changed, refresh every instance of this widget
+         *  already on the home screen. */
         fun refreshAll(context: Context) {
             try {
                 val manager = AppWidgetManager.getInstance(context)

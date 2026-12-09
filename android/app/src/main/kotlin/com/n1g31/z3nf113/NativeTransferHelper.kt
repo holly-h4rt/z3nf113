@@ -17,8 +17,10 @@ object NativeTransferHelper {
     private const val CHANNEL = "com.n1g31.z3nf113/native_transfer"
     private val executor = Executors.newCachedThreadPool()
 
-    /// MethodChannel.Result 必须在**平台主线程**上调用（官方约束，后台线程调用
-    /// 行为未定义）。探测在 worker 线程跑，结果经 mainHandler 切回主线程再回包。
+    /// MethodChannel.Result must be invoked on the **platform main thread**
+    /// (official constraint; behaviour on a background thread is undefined).
+    /// The probe runs on a worker thread; the result is posted back to the
+    /// main thread via mainHandler before replying.
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
     fun register(context: Context, flutterEngine: FlutterEngine) {
@@ -68,12 +70,15 @@ object NativeTransferHelper {
         }
     }
 
-    /// 路由可达性探测：TCP connect 成功即视为可达。
+    /// Route reachability probe: a successful TCP connect is treated as reachable.
     ///
-    /// 不做「写 OPTIONS 再等读」的协议级验证 —— SMB(445) 等服务端是
-    /// 「先等客户端开口」的协议，write 后 read 会一直挂到 soTimeout，
-    /// 导致 SMB 双路由的 LAN 探测永远假阴性、一直被切到备用路。
-    /// TCP 三次握手成功本身就已证明「主机在线 + 端口开放」，对路由选择足够。
+    /// No protocol-level "write OPTIONS then wait for read" verification —
+    /// servers such as SMB (445) are "wait for the client to speak first";
+    /// a write followed by a read would hang until soTimeout, causing LAN
+    /// probes on dual-route SMB to always false-negative and permanently
+    /// fall back to the secondary path.
+    /// A completed TCP three-way handshake already proves "host is up +
+    /// port is open", which is sufficient for route selection.
     private fun pingUrl(urlStr: String, proxyHost: String?, proxyPort: Int, timeoutMs: Int): Boolean {
         if (urlStr.isEmpty()) return false
         var socket: Socket? = null
