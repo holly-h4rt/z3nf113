@@ -9,16 +9,20 @@ import java.net.Socket
 import javax.net.SocketFactory
 
 /**
- * 自建 SOCKS5 [SocketFactory]，让原生 SMB（smbj）经由 SOCKS5 代理出网，
- * 访问虚拟内网里只有代理才可达的 SMB 服务器。
+ * Custom SOCKS5 [SocketFactory] that lets the native SMB client (smbj) exit
+ * through a SOCKS5 proxy so it can reach SMB servers that are only reachable
+ * inside a virtual network via the proxy.
  *
- * 为什么不用 Java 内建的 [java.net.Proxy] + `Socket(proxy)`：JDK 自带的 SOCKS 客户端
- * 只协商「无鉴权（0x00）」一种方法，遇到需要用户名/口令（RFC 1929, 0x02）的代理会直接
- * 失败。本类自实现握手（与 Dart 侧 [com.n1g31.z3nf113.Socks5Socket] 同源逻辑），
- * 同时支持无鉴权与用户名/口令两种模式，且出口主机名交给代理解析（适配内网主机只在
- * 代理侧可解析的场景）。
+ * Why not the built-in [java.net.Proxy] + `Socket(proxy)`: the JDK SOCKS
+ * client only negotiates the "no authentication (0x00)" method; proxies that
+ * require username/password (RFC 1929, 0x02) fail immediately. This class
+ * implements the handshake itself (same logic as the Dart-side
+ * [com.n1g31.z3nf113.Socks5Socket]), supporting both no-auth and
+ * username/password modes, and lets the proxy resolve the target hostname
+ * (needed when internal hosts are only resolvable on the proxy side).
  *
- * 仅 [createSocket(host, port)] 被 smbj 用于建立实际连接；其余重载统一委托到它。
+ * Only [createSocket(host, port)] is used by smbj for real connections; the
+ * other overloads simply delegate to it.
  */
 class Socks5SocketFactory(
     private val proxyHost: String,
@@ -29,8 +33,9 @@ class Socks5SocketFactory(
 ) : SocketFactory() {
 
     override fun createSocket(): Socket {
-        // smbj 不会用无参重载建立真实连接（它走 createSocket(host, port)），
-        // 这里返回一个直连裸 socket 作为占位即可。
+        // smbj never uses the no-arg overload for a real connection (it goes
+        // through createSocket(host, port)); returning a plain socket as a
+        // placeholder is fine.
         return Socket()
     }
 
@@ -55,13 +60,14 @@ class Socks5SocketFactory(
     override fun createSocket(address: InetAddress?, port: Int, localAddress: InetAddress?, localPort: Int): Socket =
         createSocket(address?.hostAddress, port)
 
-    /** 在已连到代理的 [proxy] 之上完成 SOCKS5 握手，使其变成到 (targetHost, targetPort) 的透明通道。 */
+    /** Complete the SOCKS5 handshake on an already-connected [proxy] socket so
+     *  it becomes a transparent tunnel to (targetHost, targetPort). */
     private fun doHandshake(proxy: Socket, targetHost: String?, targetPort: Int) {
         val out: OutputStream = proxy.getOutputStream()
         val `in`: InputStream = proxy.getInputStream()
         val useAuth = !proxyUser.isNullOrEmpty()
 
-        // 1) 问候：VER + 方法数 + 方法列表
+        // 1) Greeting: VER + method count + method list
         val methods = if (useAuth) byteArrayOf(0x00, 0x02) else byteArrayOf(0x00)
         out.write(byteArrayOf(0x05, methods.size.toByte()))
         out.write(methods)
@@ -71,7 +77,7 @@ class Socks5SocketFactory(
         if (greet[0] != 0x05.toByte()) throw IOException("SOCKS5 proxy returned unsupported version")
         val selected = greet[1].toInt() and 0xFF
         if (useAuth && selected == 0x02) {
-            // 2) 用户名/口令鉴权（RFC 1929）
+            // 2) Username/password authentication (RFC 1929)
             val u = proxyUser!!.toByteArray(Charsets.UTF_8)
             val p = (proxyPass ?: "").toByteArray(Charsets.UTF_8)
             if (u.size > 255 || p.size > 255) throw IOException("SOCKS5 proxy auth too long")
@@ -87,7 +93,7 @@ class Socks5SocketFactory(
             throw IOException("SOCKS5 proxy requires unsupported method 0x${selected.toString(16)}")
         }
 
-        // 3) CONNECT 请求（域名形式，交给代理解析）
+        // 3) CONNECT request (domain form; proxy resolves the name)
         val h = (targetHost ?: "").toByteArray(Charsets.UTF_8)
         if (h.size > 255) throw IOException("SOCKS5 target host too long")
         out.write(0x05); out.write(0x01); out.write(0x00); out.write(0x03)
@@ -95,14 +101,14 @@ class Socks5SocketFactory(
         out.write((targetPort shr 8) and 0xFF); out.write(targetPort and 0xFF)
         out.flush()
 
-        // 4) 读取应答（VER REP RSV ATYP）
+        // 4) Read reply (VER REP RSV ATYP)
         val rep = readExact(`in`, 4)
         if (rep[0] != 0x05.toByte()) throw IOException("SOCKS5 proxy returned malformed reply")
         if (rep[1].toInt() and 0xFF != 0x00) {
             throw IOException("SOCKS5 proxy CONNECT failed (code 0x${(rep[1].toInt() and 0xFF).toString(16)})")
         }
 
-        // 5) 丢弃绑定地址 + 端口
+        // 5) Discard bound address + port
         val atyp = rep[3].toInt() and 0xFF
         val addrLen = when (atyp) {
             0x01 -> 4
@@ -113,7 +119,7 @@ class Socks5SocketFactory(
         readExact(`in`, addrLen + 2)
     }
 
-    /** 从 [in] 精确读取 [n] 字节，受 [connectTimeoutMs] 限制。 */
+    /** Read exactly [n] bytes from [in], bounded by [connectTimeoutMs]. */
     private fun readExact(`in`: InputStream, n: Int): ByteArray {
         val buf = ByteArray(n)
         var off = 0
