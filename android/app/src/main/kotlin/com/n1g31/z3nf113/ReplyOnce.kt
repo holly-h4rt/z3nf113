@@ -4,16 +4,17 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * MethodChannel.Result 防重回复包装。
+ * Wrapper that prevents double-reply on MethodChannel.Result.
  *
- * 修复 issue #51：`IllegalStateException: Reply already submitted` 崩溃。
- * 某些 handler 存在多条执行路径（成功/失败/超时/Shizuku 回调 + onActivityResult
- * 等异步回调）可能对同一个 [MethodChannel.Result] 调用两次 success/error，
- * 第二次调用会直接抛 IllegalStateException 导致闪退。
+ * Fixes issue #51: `IllegalStateException: Reply already submitted` crash.
+ * Some handlers have multiple execution paths (success / failure / timeout /
+ * Shizuku callback + onActivityResult and other async callbacks) that may call
+ * success/error twice on the same [MethodChannel.Result]. The second call
+ * throws IllegalStateException and crashes the app.
  *
- * 此扩展返回一个只放行第一次回复的代理 Result：后续所有 success/error/
- * notImplemented 调用都被静默忽略。所有 method call handler 的 result
- * 都应经过 [replyOnce] 包装。
+ * This extension returns a proxy Result that only allows the first reply;
+ * subsequent success/error/notImplemented calls are silently ignored.
+ * Every method-call handler's result should be wrapped with [replyOnce].
  */
 fun MethodChannel.Result.replyOnce(): MethodChannel.Result {
     val replied = AtomicBoolean(false)
