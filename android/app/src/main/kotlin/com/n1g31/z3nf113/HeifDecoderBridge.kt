@@ -16,24 +16,30 @@ import java.util.concurrent.Executors
 import kotlin.math.max
 
 /**
- * HEIC/HEIF 的「安全解码」桥（issue #61）。
+ * "Safe decode" bridge for HEIC/HEIF (issue #61).
  *
- * 背景：Flutter engine 在 Android 上对 Skia 不认识的格式（相机 HEIC/HEIF）会
- * 交给 `AndroidImageGenerator`：Java 侧 `ImageDecoder` **整幅全尺寸解码**，
- * 忽略 Dart 传下来的 cacheWidth / ResizeImage；一旦 Java 抛异常（OOM、
- * 10-bit HDR、损坏数据），engine 的
+ * Background: on Android the Flutter engine hands formats that Skia does not
+ * understand (camera HEIC/HEIF) to `AndroidImageGenerator`, which uses Java
+ * `ImageDecoder` to decode the **full-resolution** image and ignores any
+ * cacheWidth / ResizeImage passed from Dart. If Java throws (OOM, 10-bit HDR,
+ * corrupt data), the engine's
  * `android_image_generator.cc(117) FML_CHECK(fml::jni::CheckException(env))`
- * 直接 SIGABRT —— Dart 侧 try/catch、errorBuilder、ResizeImage 全都兜不住。
+ * aborts with SIGABRT — Dart-side try/catch, errorBuilder and ResizeImage
+ * cannot catch it.
  *
- * 这里绕开 engine 那条路径：自己在**单线程**里用 `ImageDecoder` 降采样解码，
- * `try/catch (Throwable)` 把包括 OutOfMemoryError 在内的异常全部吃掉，再把
- * 结果压成普通 JPEG 字节交回 Dart（Skia 解码，绝不再触发 ImageGenerator）。
+ * This bridge bypasses that path: it decodes on a **single thread** with
+ * `ImageDecoder` at a reduced sample size, swallows every Throwable
+ * (including OutOfMemoryError), and returns ordinary JPEG bytes that Skia
+ * can decode without ever touching ImageGenerator again.
  *
- * 关键点：
- *  1. `ALLOCATOR_SOFTWARE` —— 避免 HARDWARE bitmap，且能被 setTargetSampleSize 采样；
- *  2. `MEMORY_POLICY_LOW_RAM` —— 降低解码期间的堆峰值；
- *  3. 单线程 executor —— 列表里几十张 HEIC 并发全尺寸解码正是 OOM 的元凶；
- *  4. `Throwable` 全捕获 —— 失败只返回 null（Dart 显示格式图标），绝不 abort。
+ * Key points:
+ *  1. `ALLOCATOR_SOFTWARE` — avoids HARDWARE bitmaps and allows
+ *     setTargetSampleSize;
+ *  2. `MEMORY_POLICY_LOW_RAM` — lowers the peak heap during decode;
+ *  3. Single-thread executor — concurrent full-size HEIC decodes of dozens
+ *     of list items are the main OOM source;
+ *  4. Catch-all `Throwable` — failure only returns null (Dart shows a format
+ *     icon); never abort.
  */
 object HeifDecoderBridge {
     private const val CHANNEL = "com.n1g31.z3nf113/heif_decoder"
@@ -57,7 +63,8 @@ object HeifDecoderBridge {
                 return@setMethodCallHandler
             }
             worker.execute {
-                // decodeToJpeg 内部已捕异常；外层再兜一层，保证 result 一定被回复。
+                // decodeToJpeg already catches exceptions; an outer catch
+                // still guarantees that result is always replied to.
                 val reply = try {
                     decodeToJpeg(path, side.coerceIn(64, 4096))
                 } catch (_: Throwable) {
@@ -69,13 +76,14 @@ object HeifDecoderBridge {
     }
 
     /**
-     * 返回 `[bytes, width, height]`：bytes 为降采样后的 JPEG，width/height 为
-     * **原始**尺寸（供「适应高度」显示模式计算缩放，不受降采样影响）。
-     * 任何失败都返回 null。
+     * Returns `[bytes, width, height]`: bytes is the down-sampled JPEG;
+     * width/height are the **original** dimensions (used by "fit height"
+     * display mode so scaling is independent of the down-sample).
+     * Any failure returns null.
      */
     @SuppressLint("NewApi")
     private fun decodeToJpeg(path: String, targetSide: Int): Map<String, Any>? {
-        // ImageDecoder 需要 API 28；更低版本上系统本身也不会产生 HEIC 照片。
+        // ImageDecoder needs API 28; lower versions never produce HEIC photos.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
         val file = File(path)
         if (!file.isFile || file.length() > MAX_SOURCE_BYTES) return null
@@ -89,8 +97,9 @@ object HeifDecoderBridge {
                 sourceWidth = info.size.width
                 sourceHeight = info.size.height
                 val longest = max(sourceWidth, sourceHeight)
-                // sample 必须是 2 的幂；按长边把目标位图限制在 targetSide 内，
-                // 峰值内存 ≈ targetSide² × 4B，与原始像素数无关。
+                // sample must be a power of two; constrain the long edge of
+                // the target bitmap to targetSide so peak memory ≈
+                // targetSide² × 4 B, independent of original pixel count.
                 var sample = 1
                 while (longest / sample > targetSide && sample < 64) sample *= 2
                 if (sample > 1) decoder.setTargetSampleSize(sample)
@@ -99,9 +108,11 @@ object HeifDecoderBridge {
             }
             val src = decoded ?: return null
 
-            // 10-bit HDR HEIF 可能给到 RGBA_F16 / HARDWARE，不能直接压 JPEG；
-            // 统一落到 ARGB_8888（带 alpha 的先铺白底）。此时尺寸已降采样，
-            // 这次额外分配最多十几 MB，安全。
+            // 10-bit HDR HEIF may produce RGBA_F16 / HARDWARE bitmaps that
+            // cannot be compressed to JPEG directly; flatten to ARGB_8888
+            // (white background when alpha is present). Size is already
+            // down-sampled, so this extra allocation is at most a few tens
+            // of MB and is safe.
             val target = if (src.config == Bitmap.Config.ARGB_8888 && !src.hasAlpha()) {
                 src
             } else {
@@ -124,7 +135,7 @@ object HeifDecoderBridge {
             null
         } finally {
             try { converted?.recycle() } catch (_: Throwable) {}
-            try { decoded?.recycle() } catch (_: Throwable) {}
+            try { if (converted !== decoded) decoded?.recycle() } catch (_: Throwable) {}
         }
     }
 }

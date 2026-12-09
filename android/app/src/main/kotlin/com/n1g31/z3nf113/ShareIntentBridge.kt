@@ -7,44 +7,55 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * 分享意图桥接：接收第三方 App 以 ACTION_SEND / ACTION_SEND_MULTIPLE / ACTION_VIEW
- * 分享到 Z3nF113 的文件（URI），原样交给 Dart 处理。
+ * Share-intent bridge: receives files (URIs) that third-party apps share to
+ * Z3nF113 via ACTION_SEND / ACTION_SEND_MULTIPLE / ACTION_VIEW and hands them
+ * to Dart unchanged.
  *
- * 🔴 为什么不用 receive_sharing_intent 插件：该插件在原生层就把 content:// 流
- * **复制进应用 cache** 再把缓存路径返回给 Dart —— 普通目录的文件也被无谓复制
- * （「打开所在位置」定位到的是缓存目录而非原位置）。本桥只透传**原始 URI**，
- * 是否复制、复制与否由 Dart 在用户选完「打开 / 打开所在位置」后再决定
- * （普通目录直接用原路径；受限目录如 Android/data 才按需复制）。
+ * 🔴 Why not the receive_sharing_intent plugin: that plugin copies content://
+ * streams into the app cache on the native side and returns the cache path
+ * to Dart — ordinary directory files are copied for no reason ("open
+ * containing folder" then points at the cache, not the original location).
+ * This bridge only forwards the **original URI**; whether (and when) to copy
+ * is decided by Dart after the user chooses "Open" / "Open containing
+ * folder" (plain directories use the original path; restricted directories
+ * such as Android/data are copied on demand).
  *
- * 🔴 必须是**进程级单例（object）**，原因与 [SystemFilePickerBridge] 相同：
- * MainActivity 继承 audio_service 的 AudioServiceFragmentActivity，使用缓存引擎，
- * Activity 可能被销毁重建而 FlutterEngine / Dart isolate 存活——
- * 状态与 channel 必须跨实例共享（静态）。Dart 侧配合：回到前台（resumed）
- * 时主动补查一次 getShareIntent。
+ * 🔴 Must be a **process-level singleton (object)**, for the same reason as
+ * [SystemFilePickerBridge]: MainActivity extends audio_service's
+ * AudioServiceFragmentActivity and uses a cached engine, so the Activity
+ * may be destroyed and recreated while the FlutterEngine / Dart isolate
+ * stays alive — state and the channel must be shared across instances
+ * (static). Dart cooperates by actively re-checking getShareIntent when
+ * returning to the foreground (resumed).
  *
- * 生命周期：
- *  · onCreate / onNewIntent → [onLaunchIntent]：解析 intent，**重置** pending
- *    状态（无分享 URI 的启动会清掉旧值，避免「已完成请求」被补查误判）；
- *  · Dart 查 [getShareIntent]（幂等，不消费）→ 弹「打开 / 打开所在位置」对话框；
- *  · Dart 调 [consume]（开始处理时即消费）→ 清空 pending，避免 resumed 补查重复弹窗。
+ * Lifecycle:
+ *  · onCreate / onNewIntent → [onLaunchIntent]: parse the intent and
+ *    **reset** pending state (a launch with no share URI clears the old
+ *    value so a completed request is not mis-detected on a later check);
+ *  · Dart queries [getShareIntent] (idempotent, does not consume) → shows
+ *    the "Open / Open containing folder" dialog;
+ *  · Dart calls [consume] (as soon as processing starts) → clears pending
+ *    so a resumed re-check does not pop the dialog again.
  */
 object ShareIntentBridge {
 
     @Volatile
     private var channel: MethodChannel? = null
 
-    /** 待处理的分享 URI（原始 content:// 或 file://，未做任何复制）。 */
+    /** Pending share URIs (original content:// or file://, never copied). */
     @Volatile
     private var pendingUris: List<String> = emptyList()
 
-    /** 分享方声明的 MIME 类型（可能为 null）。 */
+    /** MIME type declared by the sharing app (may be null). */
     @Volatile
     private var pendingMime: String? = null
 
     /**
-     * 解析调起 intent。由 MainActivity 在 onCreate（notifyDart=false，此时
-     * channel 多半尚未注册，Dart 权限就绪后会补查）与 onNewIntent
-     * （notifyDart=true，后台复用时主动推送）调用。
+     * Parse the launch intent. Called by MainActivity from onCreate
+     * (notifyDart=false — the channel is usually not registered yet; Dart
+     * will re-query after permissions are ready) and from onNewIntent
+     * (notifyDart=true — actively push when the app is reused from the
+     * background).
      */
     fun onLaunchIntent(intent: Intent?, notifyDart: Boolean) {
         val uris = mutableListOf<String>()
@@ -68,7 +79,8 @@ object ShareIntentBridge {
                 if (mime == null) mime = intent.type
             }
             else -> {
-                // 普通启动：清掉上一轮残留，防止 Dart 补查误判。
+                // Ordinary launch: clear any residual from a previous round
+                // so a Dart re-check does not mis-detect it.
                 pendingUris = emptyList()
                 pendingMime = null
                 return
@@ -101,7 +113,7 @@ object ShareIntentBridge {
         )
     }
 
-    /** 注册 Dart 侧通道。 */
+    /** Register the Dart-side channel. */
     fun registerChannel(messenger: BinaryMessenger) {
         channel = MethodChannel(messenger, CHANNEL)
         channel?.setMethodCallHandler { call, rawResult ->
