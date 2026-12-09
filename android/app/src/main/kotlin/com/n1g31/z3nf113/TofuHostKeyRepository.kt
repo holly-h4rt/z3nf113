@@ -8,20 +8,26 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * SSH 主机密钥 TOFU（Trust On First Use）仓库 —— Z3nF113 本地补丁（2026-10-02）。
+ * SSH host-key TOFU (Trust On First Use) repository — Z3nF113 local patch
+ * (2026-10-02).
  *
- * 此前原生通道写死 `StrictHostKeyChecking=no`，对中间人攻击（MITM）完全敞开。
- * 本仓库实现 accept-new 语义：
- *  - 首次连接：记录 (主机, 算法, 公钥) 并信任，返回 [HostKeyRepository.OK]；
- *  - 后续连接：算法+公钥一致 → 放行（OK）；
- *  - 不一致（服务器重装 / 被劫持）→ 拒绝（CHANGED，JSch 会抛异常终止连接）。
+ * Previously the native channel hard-coded `StrictHostKeyChecking=no`,
+ * leaving the connection wide open to MITM. This repository implements
+ * accept-new semantics:
+ *  - First connection: record (host, algorithm, public key) and trust it,
+ *    returning [HostKeyRepository.OK];
+ *  - Subsequent connections: algorithm + key match → allow (OK);
+ *  - Mismatch (server reinstall / hijack) → reject (CHANGED; JSch throws
+ *    and aborts the connection).
  *
- * ⚠️ mwiede/jsch 2.x 的 HostKeyRepository 是**接口**，且 `check()` 不带
- * port 参数（旧 0.1.55 是抽象类 + `check(host, port, key)`），因此记录
- * 仅按主机名区分；同一主机的非 22 端口会共享指纹条目。
+ * ⚠️ In mwiede/jsch 2.x HostKeyRepository is an **interface** and `check()`
+ * has no port parameter (the old 0.1.55 was an abstract class with
+ * `check(host, port, key)`), so entries are keyed by hostname only; non-22
+ * ports on the same host share the fingerprint entry.
  *
- * known_hosts 文件采用 OpenSSH 兼容的 `host algorithm base64key` 行格式，
- * 存放于应用私有目录（filesDir/sftp_known_hosts），仅本应用可读写。
+ * The known_hosts file uses the OpenSSH-compatible `host algorithm base64key`
+ * line format and lives in the app's private directory
+ * (filesDir/sftp_known_hosts); only this app can read/write it.
  */
 class TofuHostKeyRepository(private val knownHostsFile: File) : HostKeyRepository {
 
@@ -45,7 +51,9 @@ class TofuHostKeyRepository(private val knownHostsFile: File) : HostKeyRepositor
                 entries.getOrPut(host) { mutableListOf() }.add(Entry(type, key))
             }
         } catch (_: Exception) {
-            // 读取失败按空仓库处理：下次连接重新记录（安全性退化为首次状态，可接受）
+            // Read failure is treated as an empty repository: the next
+            // connection will re-record (security degrades to first-use
+            // state, which is acceptable).
         }
     }
 
@@ -56,11 +64,13 @@ class TofuHostKeyRepository(private val knownHostsFile: File) : HostKeyRepositor
                 list.map { "$host ${it.type} ${it.key}" }
             }.joinToString("\n"))
         } catch (_: Exception) {
-            // 写入失败时本会话仍持有内存记录，下次启动重新 TOFU
+            // Write failure: the in-memory record is still kept for this
+            // session; next launch will TOFU again.
         }
     }
 
-    /** 从 SSH wire-format 公钥 blob 头部解析算法名（[4字节长度][算法名 ASCII]）。 */
+    /** Parse the algorithm name from the head of an SSH wire-format public-key
+     *  blob ([4-byte length][algorithm name ASCII]). */
     private fun keyTypeOf(pubkey: ByteArray): String {
         if (pubkey.size < 4) return "unknown"
         val len = ((pubkey[0].toInt() and 0xff) shl 24) or
@@ -91,7 +101,8 @@ class TofuHostKeyRepository(private val knownHostsFile: File) : HostKeyRepositor
     }
 
     override fun add(hostkey: HostKey?, ui: UserInfo?) {
-        // TOFU 语义下不通过 add() 记录（check() 内已自动记录）
+        // Under TOFU semantics we do not record via add() (check() already
+        // records automatically).
     }
 
     override fun remove(host: String?, type: String?) {

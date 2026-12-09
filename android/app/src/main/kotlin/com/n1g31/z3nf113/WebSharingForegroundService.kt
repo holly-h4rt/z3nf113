@@ -17,8 +17,9 @@ class WebSharingForegroundService : Service() {
         private const val NOTIFICATION_ID = 1003
 
         /**
-         * Dart 侧 Web 分享通道。dataSync 6 小时额度到期时先回传 Dart 关掉
-         * HttpServer/隧道，再摘通知 + stopSelf（issue #92）。
+         * Dart-side Web-sharing channel. When the dataSync 6-hour quota
+         * expires, first notify Dart to shut down the HttpServer/tunnel,
+         * then remove the notification and stopSelf (issue #92).
          */
         @Volatile
         var timeoutChannel: MethodChannel? = null
@@ -75,12 +76,15 @@ class WebSharingForegroundService : Service() {
 
         startForeground(NOTIFICATION_ID, notification)
 
-        // issue #92：同 FTP 服务，dataSync 后台 6 小时到期必须几秒内 stopSelf，
-        // 否则系统抛 ForegroundServiceDidNotStopInTimeException 杀进程。
+        // issue #92: same as the FTP service — when dataSync's 6-hour
+        // background limit expires, stopSelf must run within a few seconds,
+        // otherwise the system throws ForegroundServiceDidNotStopInTimeException
+        // and kills the process.
         return START_NOT_STICKY
     }
 
-    /** API 35+ 系统回调：先让 Dart 停掉真正的分享服务，再摘通知 + stopSelf。 */
+    /** API 35+ system callback: first let Dart stop the real sharing service,
+     *  then remove the notification and stopSelf. */
     override fun onTimeout(startId: Int, reason: Int) {
         try {
             timeoutChannel?.invokeMethod("onServiceTimeout", mapOf("reason" to reason))
