@@ -8,24 +8,30 @@ import java.net.ProxySelector
 import java.net.URI
 
 /**
- * 读取 Android **系统 HTTP 代理**（WiFi 高级设置里手填的代理）。
+ * Reads the Android **system HTTP proxy** (the one set manually in Wi-Fi
+ * advanced settings).
  *
- * 为什么需要原生实现：Dart 的 `HttpClient` 默认**不使用**系统代理，而
- * `HttpClient.findProxyFromEnvironment` 读的是进程环境变量（`http_proxy` 等）——
- * Android 应用进程没有这些变量，所以在 Android 上等于没生效。要拿系统代理只能走
- * Java 层的 `ProxySelector`，因此这里加了一个极小的原生接口。
+ * Why a native implementation is needed: Dart's `HttpClient` does **not** use
+ * the system proxy by default, and `HttpClient.findProxyFromEnvironment` only
+ * reads process environment variables (`http_proxy` etc.). Android app
+ * processes do not have those variables, so on Android the call is a no-op.
+ * The only way to obtain the system proxy is via Java's `ProxySelector`,
+ * which is why this tiny native bridge exists.
  *
- * ⚠️ **VPN / 全局代理类工具不需要它**：那类工具在网络层透明拦截，应用无感知。
- * 本接口只服务「手动配置代理」这一种场景。
+ * ⚠️ **VPN / global-proxy tools do not need this**: those tools intercept at
+ * the network layer transparently; the app never sees them. This interface
+ * only serves the "manually configured proxy" case.
  *
- * 铁律（与 CrashForensics 一致）：**只用公开 API**、**全入口 try/catch(Throwable)**。
- * 读不到代理必须安静地返回 null（Dart 侧退回直连），绝不能因为读代理而影响更新检测。
+ * Iron rule (same as CrashForensics): **public APIs only**, **every entry
+ * point try/catch(Throwable)**. If the proxy cannot be read, quietly return
+ * null (Dart falls back to direct connection); never let proxy lookup affect
+ * update checks.
  */
 object NetProxy {
 
     private const val CHANNEL = "com.n1g31.z3nf113/net_proxy"
 
-    /** 探测用的 URI：只需要一个 https 地址让 ProxySelector 判断走哪个代理。 */
+    /** Probe URI: any https address is enough for ProxySelector to decide. */
     private const val PROBE_URL = "https://api.github.com"
 
     fun registerChannel(messenger: BinaryMessenger) {
@@ -38,22 +44,26 @@ object NetProxy {
                         else -> result.notImplemented()
                     }
                 } catch (t: Throwable) {
-                    // 单次查询失败 ≠ 通道故障：返回 null（= 直连）比报错更有用
+                    // A single query failure is not a channel failure: return
+                    // null (= direct) which is more useful than an error.
                     result.success(null)
                 }
             }
         } catch (t: Throwable) {
-            // 注册失败也不能影响应用启动
+            // Registration failure must not prevent the app from starting.
         }
     }
 
     /**
-     * 返回 `"host:port"`；无代理 / 查询失败返回 `null`。
+     * Returns `"host:port"`; returns `null` when there is no proxy or the
+     * lookup fails.
      *
-     * 查询本身是「读系统设置」，无网络 I/O，可在主线程直接调用。
+     * The lookup itself only reads system settings (no network I/O) and may
+     * be called on the main thread.
      */
     private fun querySystemProxy(): String? {
-        // ① 首选 ProxySelector：Android 的默认实现会反映当前网络（WiFi）的代理设置。
+        // ① Prefer ProxySelector: Android's default implementation reflects
+        // the current network (Wi-Fi) proxy settings.
         try {
             val selector = ProxySelector.getDefault()
             if (selector != null) {
@@ -71,10 +81,11 @@ object NetProxy {
                 }
             }
         } catch (t: Throwable) {
-            // 落到 ②
+            // Fall through to ②
         }
 
-        // ② 兜底：部分定制 ROM 只写 JVM 系统属性（Android 原生一般不写，但无害）。
+        // ② Fallback: some custom ROMs only set JVM system properties
+        // (stock Android usually does not, but it is harmless).
         try {
             val host = System.getProperty("http.proxyHost")
             val port = System.getProperty("http.proxyPort")
@@ -82,7 +93,7 @@ object NetProxy {
                 return "$host:$port"
             }
         } catch (t: Throwable) {
-            // 忽略
+            // ignore
         }
 
         return null
