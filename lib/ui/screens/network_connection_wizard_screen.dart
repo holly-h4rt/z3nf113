@@ -2030,15 +2030,14 @@ class _NetworkConnectionWizardScreenState extends State<NetworkConnectionWizardS
   }
 
   Future<void> _selectSshKey() async {
-    final result = await FilePicker.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['pem', 'key', 'pub'],
-      allowMultiple: false,
     );
 
-    if (result != null && result.files.single.path != null) {
+    if (file?.path != null) {
       setState(() {
-        _sshKeyPath = result.files.single.path!;
+        _sshKeyPath = file!.path!;
       });
     }
   }

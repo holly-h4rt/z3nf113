@@ -139,7 +139,7 @@ class _AppCloneManagerScreenState extends State<AppCloneManagerScreen> {
         break;
       case 'share':
         try {
-          await Share.shareXFiles([XFile(file.path)]);
+          await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
         } catch (_) {}
         break;
       case 'delete':
