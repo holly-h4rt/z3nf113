@@ -107,7 +107,7 @@ jobs:
           mv build/app/outputs/flutter-apk/app-x86_64-release.apk build/app/outputs/flutter-apk/Z3nF113-${{ env.APP_VERSION }}-x86_64.apk  
   
       - name: Upload APKs to Artifacts  
-        uses: actions/upload-artifact@v5  
+        uses: actions/upload-artifact@v6  
         with:  
           name: Z3nF113-${{ env.APP_VERSION }}-apks  
           path: build/app/outputs/flutter-apk/Z3nF113-${{ env.APP_VERSION }}-*.apk  
@@ -115,7 +115,7 @@ jobs:
   
       - name: Release APKs  
         if: steps.check_release.outputs.exists == 'false' && github.event_name == 'push' && github.ref == 'refs/heads/main'  
-        uses: softprops/action-gh-release@v2  
+        uses: softprops/action-gh-release@v3  
         with:  
           tag_name: ${{ env.APP_VERSION }}  
           name: "Z3nF113 Release ${{ env.APP_VERSION }}"  
