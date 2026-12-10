@@ -149,15 +149,6 @@ dependencies:
   # camera uses the system CameraX (Apache-2.0), and zxing2 is a pure-Dart port of ZXing (Apache-2.0).  
   camera: ^0.12.2  
   zxing2: ^0.2.4  
-  # Aggregated cloud-drive login: opens the official login page in an embedded WebView  
-  # and injects JavaScript to capture the login state (cookies / refresh_token).  
-  webview_flutter: ^4.10.0  
-  # Aggregated cloud-drive client: Quark's risk controls can cut off connections  
-  # using Dart's default TLS fingerprint, so requests must use Cronet (the real browser network stack).  
-  # Pinned to version 1.3.x: version 1.1.10 introduced separate cronet-api/cronet-shared  
-  # libraries that cause a manifest namespace conflict and prevent builds.  
-  http: ^1.2.0  
-  cronet_http: 1.3.0  
   
 dev_dependencies:  
   flutter_test:  

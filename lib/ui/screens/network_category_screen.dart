@@ -5,8 +5,6 @@ import 'package:provider/provider.dart';
 import '../../core/icon_fonts/broken_icons.dart';
 import '../../models/network_connection_model.dart';
 import '../../services/network_connections_service.dart';
-// ⛔ 聚合网盘暂时下线：登录态存储 import 已注释。
-// import '../../services/netdisk_auth_store.dart';
 import '../../providers/file_manager_provider.dart';
 import '../../services/remote_guard_service.dart';
 import 'package:z3nf113/l10n/generated/app_localizations.dart';
@@ -35,21 +33,13 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
 
   void _loadConnections() {
     setState(() {
-      // ⛔ 聚合网盘（夸克 / 阿里云盘）暂时下线：过滤掉 NETDISK_* 连接，避免残留的
-      // 网盘连接出现在列表里、点开报错。恢复时去掉 .where 一行即可。
-      _connections = NetworkConnectionsService.getConnections()
-          .where((c) => !_isNetdisk(c))
-          .toList();
+      _connections = NetworkConnectionsService.getConnections();
       _isLoading = false;
     });
   }
 
-  bool _isNetdisk(NetworkConnectionModel c) =>
-      c.type.toLowerCase().contains('netdisk');
-
   IconData _getIconForType(String type) {
     if (FileManagerProvider.isSmbType(type)) return Icons.dns_rounded;
-    // ⛔ 聚合网盘暂时下线：原先 quark / netdisk 的图标映射已移除。
     switch (type) {
       case 'FTP':
         return Icons.swap_horizontal_circle_rounded;
@@ -64,7 +54,6 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
 
   Color _getColorForType(String type) {
     if (FileManagerProvider.isSmbType(type)) return const Color(0xFF5B21B6);
-    // ⛔ 聚合网盘暂时下线：原先 quark / netdisk 的配色映射已移除。
     switch (type) {
       case 'FTP':
         return const Color(0xFFF97316);
@@ -99,15 +88,14 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
     );
     if (confirmed == true) {
       await NetworkConnectionsService.deleteConnection(conn.id);
-      // ⛔ 聚合网盘暂时下线：删除网盘连接时同步清理登录态的逻辑已移除。
       _loadConnections();
     }
   }
 
   /// 拖动排序：先本地重排让 UI 立即跟上，再异步落盘。
   ///
-  /// ⚠️ 直接用 [_connections]（已过滤掉下线网盘连接的可见列表）重排没问题，
-  /// 但**不能**用它整体覆盖存储：那是全量列表的子集。真正的写回在
+  /// ⚠️ 直接用 [_connections] 重排没问题，但**不能**用它整体覆盖存储：
+  /// 那是全量列表的子集。真正的写回在
   /// [NetworkConnectionsService.reorderConnections] 里按 id 定位槽位完成。
   /// ⚠️ 回调用的是 `onReorderItem`（不是已废弃的 `onReorder`）：它给的 newIndex
   /// 已按「先移除再插入」换算过，这里**不能再 -1**，否则从下往上拖会偏一位。
@@ -251,7 +239,6 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
                         subtitle: Padding(
                           padding: const EdgeInsets.only(top: 4),
                           // 第一行文本：协议类型 + 地址，整行宽度完整展示。
-                          // ⛔ 聚合网盘暂时下线：网盘「已登录」副标题分支已移除。
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -267,8 +254,6 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
                               const SizedBox(height: 6),
                               // 第二行：操作按钮（桌面快捷方式 / 自动化 / 编辑 / 删除）。
                               // 按钮不再占用标题行宽度，恢复默认 48px 触控热区。
-                              // ⛔ 聚合网盘暂时下线后列表里不会再有网盘连接，此处恒为 true，
-                              // 保留判断以防旧设备上残留 NETDISK_* 记录。
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -300,21 +285,20 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
                                     icon: Icon(Icons.bolt_rounded, size: 18, color: theme.colorScheme.primary),
                                     onPressed: () => showRemoteIntentHelpDialog(context, conn),
                                   ),
-                                  if (!_isNetdisk(conn))
-                                    IconButton(
-                                      icon: Icon(Broken.edit, size: 18, color: theme.colorScheme.primary),
-                                      onPressed: () async {
-                                        // 编辑页可见密码，远程保护开启且未解锁时先验证 PIN
-                                        if (!await RemoteGuardService.guard(context)) return;
-                                        await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (_) => NetworkConnectionWizardScreen(existingConnection: conn),
-                                          ),
-                                        );
-                                        _loadConnections();
-                                      },
-                                    ),
+                                  IconButton(
+                                    icon: Icon(Broken.edit, size: 18, color: theme.colorScheme.primary),
+                                    onPressed: () async {
+                                      // 编辑页可见密码，远程保护开启且未解锁时先验证 PIN
+                                      if (!await RemoteGuardService.guard(context)) return;
+                                      await Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => NetworkConnectionWizardScreen(existingConnection: conn),
+                                        ),
+                                      );
+                                      _loadConnections();
+                                    },
+                                  ),
                                   IconButton(
                                     icon: const Icon(Broken.trash, size: 18, color: Colors.red),
                                     onPressed: () => _deleteConnection(conn),
@@ -340,8 +324,6 @@ class _NetworkCategoryScreenState extends State<NetworkCategoryScreen> {
                           } catch (e) {
                             if (context.mounted) {
                               final l10n = L10n.of(context);
-                              // ⛔ 聚合网盘暂时下线：netdisk_auth_expired 专用提示与
-                              // 「登录态过期即删除该连接」的处理一并移除。
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(l10n.e13(e.toString())),

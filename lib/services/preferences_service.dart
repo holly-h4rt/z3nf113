@@ -1158,16 +1158,6 @@ class PreferencesService {
     await _prefs?.setBool(_keyAdaptiveMultiLineNames, val);
   }
 
-  static const String _keyHideActionMenuButtons = 'hide_action_menu_buttons';
-
-  static bool getHideActionMenuButtons() {
-    return _prefs?.getBool(_keyHideActionMenuButtons) ?? true;
-  }
-
-  static Future<void> saveHideActionMenuButtons(bool val) async {
-    await _prefs?.setBool(_keyHideActionMenuButtons, val);
-  }
-
   // 显示三点操作按钮（与 hide_action_menu_buttons 语义相反，默认开启显示）
   static const String _keyShowActionMenuButtons = 'show_action_menu_buttons';
 
@@ -1308,17 +1298,6 @@ class PreferencesService {
   /// 用来判断「公共目录里少掉的那份是不是用户删的」—— 是的话就不再补回来。
   static const String _keyDeliveredCrashReports = 'crash_delivered_reports';
 
-
-  /// 获取自动清理天数，0表示不自动清理
-  /// @deprecated 保留兼容旧版本，新代码使用 getRemoteCacheAutoCleanMinutes
-  static int getRemoteCacheAutoCleanDays() {
-    return _prefs?.getInt(_keyRemoteCacheAutoCleanDays) ?? 0;
-  }
-
-  /// @deprecated 保留兼容旧版本
-  static Future<void> saveRemoteCacheAutoCleanDays(int days) async {
-    await _prefs?.setInt(_keyRemoteCacheAutoCleanDays, days);
-  }
 
   /// 获取自动清理间隔（分钟）。
   /// 默认 0（不自动清理）。

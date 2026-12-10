@@ -5,7 +5,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import 'webdav_debug_log.dart';
 
@@ -23,8 +22,8 @@ import 'webdav_debug_log.dart';
 ///
 /// 会话号来自 [MpvAudioOutputService.sessionIdOf]（`audiotrack-session-id`
 /// 固定的会话，Visualizer 挂同一个会话即读到本应用正在播的声音，无需
-/// RECORD_AUDIO）。挂不上时回退挂全局输出混音（0 号会话，需 RECORD_AUDIO，
-/// 见 Kotlin 侧 start 的双路径决策树）。
+/// RECORD_AUDIO）。挂不上时不回退全局输出混音（那需要录音权限），直接
+/// 回落伪波形动画。
 ///
 /// ## 数据链路（波形采集 → Dart 自算 FFT）
 ///
@@ -82,10 +81,6 @@ class AudioVisualizerService {
   int _activeSessionId = 0;
   StreamSubscription<dynamic>? _sub;
 
-  /// 频谱回退所需的 RECORD_AUDIO 是否已主动请求过（进程生命周期一次，
-  /// 避免反复弹窗打扰）。见 [start] 的权限请求逻辑。
-  bool _micRequestAttempted = false;
-
   // —— 数据解码 ——
   final Map<int, _FftPlan> _fftPlans = {};
 
@@ -95,9 +90,7 @@ class AudioVisualizerService {
   bool _starvationLogged = false; // 本轮挂载周期是否已报过饿死（只报一次）
   int _zeroStreak = 0; // 连续全零帧数
   int _framesReceived = 0; // 累计帧数
-  int _restartAttempts = 0; // 全零自愈次数（上限 4，含交替目标）
-  int _attachTargetId = 0; // 当前实际挂载目标（0 = 输出混音回退）
-  int _baseSessionId = 0; // 本次 start 的自会话号（交替恢复的回摆基准）
+  int _restartAttempts = 0; // 全零自愈次数（上限 4）
 
   // —— 生命周期串行化（2026-10-29 二次修复：重进页面偶发频谱不出）——
   /// 所有挂载/释放/重臂操作**串行排队**执行：旧页面 dispose 的
@@ -177,36 +170,19 @@ class AudioVisualizerService {
   }
 
   /// 全零数据自愈：数据链路活着（帧在到达）但内容持续全零 —— 常见于目标挂错
-  /// 或机型对某类目标只回零帧。策略（最多 4 次，帧恢复正常即清零）：
-  ///   #1、#3：原目标重挂（原生 restart）；
-  ///   #2、#4：**交替目标**（自会话 ↔ 输出混音 0），完整 stop + 重新挂载
-  ///           —— 部分机型即便授予了麦克风权限、输出混音也回零，此时换回
-  ///           自会话（或反之）往往能拿到真实数据，无需用户干预。
+  /// 或挂载过早。策略：原目标重挂（原生 restart），最多 4 次，帧恢复正常即清零。
   Future<void> _selfHealRestart(String reason) async {
     if (!_running || _restartAttempts >= 4) return;
     _restartAttempts++;
-    final attempt = _restartAttempts;
-    final base = _baseSessionId;
-    final cur = _attachTargetId;
-    final alt = cur == 0 ? base : 0;
-    _log('$reason → 自愈 #$attempt（cur=$cur alt=$alt）');
-    if (attempt.isOdd || alt <= 0 || alt == cur) {
-      // 奇数次 / 无可交替目标：原样重挂（原生仍持有目标会话号）。
-      _lifecycleQueue = _lifecycleQueue.then((_) async {
-        try {
-          final ok = await _channel.invokeMethod<bool>('restart');
-          _log('restart 结果 ok=$ok');
-        } catch (e) {
-          _log('restart 失败: $e');
-        }
-      });
-    } else {
-      _lifecycleQueue = _lifecycleQueue.then((_) async {
-        if (!_running) return;
-        await _stopNow();
-        await _attachTarget(alt);
-      });
-    }
+    _log('$reason → 自愈 #$_restartAttempts');
+    _lifecycleQueue = _lifecycleQueue.then((_) async {
+      try {
+        final ok = await _channel.invokeMethod<bool>('restart');
+        _log('restart 结果 ok=$ok');
+      } catch (e) {
+        _log('restart 失败: $e');
+      }
+    });
   }
 
   /// 帧饿死看门狗：挂上后 >2.5s 没有任何帧回调 ⇒ **持续重臂**——每 2.5s 一次
@@ -255,12 +231,9 @@ class AudioVisualizerService {
   /// [audioSessionId] <= 0（拿不到固定会话号）直接失败——绝不退到全局输出
   /// 混音（0 号会话需要录音权限，语义完全不同）。失败不抛异常，返回 false。
   ///
-  /// ## 麦克风权限（唯一需要的场景）
-  ///
   /// 挂**本应用自己的音频会话**不需要任何权限（Android 官方语义：只读自己
-  /// 出的声）。仅当个别机型自会话挂载失败（AudioEffect NO_INIT）、需要回退
-  /// 挂全局输出混音（session 0）时才需要 RECORD_AUDIO —— 此时主动请求**一次**
-  /// 麦克风权限（拒绝则本轮无频谱，不影响任何其他功能，也不再弹窗）。
+  /// 出的声）。应用不申请 RECORD_AUDIO；个别机型自会话挂载失败时本轮无频谱，
+  /// 回落伪波形动画，不影响任何其他功能。
   Future<bool> start(int audioSessionId) {
     final done = Completer<bool>();
     _lifecycleQueue = _lifecycleQueue.then((_) async {
@@ -292,33 +265,11 @@ class AudioVisualizerService {
       _log('start 幂等命中但帧流饿死（lastFrame=$last）→ 完整重臂');
       await _stopNow();
     }
-    _baseSessionId = audioSessionId;
-    return _attachTarget(audioSessionId);
+    return _startAttempt(audioSessionId);
   }
 
-  /// 挂载到指定目标（自会话 sid 或 0 = 输出混音），含一次性麦克风权限回退。
-  /// 全零自愈的「交替目标」也走这里，与常规挂载同一条代码路径。
-  Future<bool> _attachTarget(int sid) async {
-    var r = await _startAttempt(sid);
-    if (!r.$1 && r.$2 && !_micRequestAttempted) {
-      _micRequestAttempted = true;
-      _log('输出混音回退需要 RECORD_AUDIO → 请求麦克风权限');
-      try {
-        final status = await Permission.microphone.request();
-        _log('麦克风权限结果: $status');
-        if (status.isGranted) {
-          r = await _startAttempt(sid);
-        }
-      } catch (e) {
-        _log('麦克风权限请求异常: $e');
-      }
-    }
-    return r.$1;
-  }
-
-  /// 单次挂载尝试。返回 `(ok, needMic)`：needMic = 自会话失败、回退路径
-  /// 需要 RECORD_AUDIO 但权限缺失（供 [start] 决定是否请求权限）。
-  Future<(bool, bool)> _startAttempt(int audioSessionId) async {
+  /// 单次挂载尝试。返回是否成功挂上。
+  Future<bool> _startAttempt(int audioSessionId) async {
     // ⚠️ 每次挂载都**全新订阅**（先 cancel 旧订阅再 listen）。串行队列保证了
     // events 通道上 cancel → listen 的到达顺序确定；同时治愈「旧订阅已死但
     // _sub 非空」的僵尸态（旧 `??=` 只在为空时订阅，死订阅永远不被替换）。
@@ -339,30 +290,23 @@ class AudioVisualizerService {
       });
       if (raw == null) {
         _log('start 返回空（sid=$audioSessionId）');
-        return (false, false);
+        return false;
       }
-      // 旧原生（无 attached 键）视为成功；新原生失败时回传**完整决策树**：
-      // ownFailed（自己会话挂载失败）/ micGranted（有无 RECORD_AUDIO）/
-      // mixFailed（输出混音回退也失败）/ lastError / device——一锤定音是
-      // 「缺权限」还是「机型缺 Visualizer 引擎」。
+      // 旧原生（无 attached 键）视为成功；失败时回传 ownFailed / lastError /
+      // device，用于区分机型缺 Visualizer 引擎等故障。
       final attached = raw['attached'] as bool? ?? true;
       if (!attached) {
         final ownFailed = raw['ownFailed'] as bool? ?? false;
-        final micGranted = raw['micGranted'] as bool? ?? false;
         _log('挂载失败 ownFailed=$ownFailed '
-            'micGranted=$micGranted mixFailed=${raw['mixFailed']} '
             'lastError=${raw['lastError']} device=${raw['device']}');
-        // 需要权限但没授权 → 让 start 决定是否请求（needMic）。
-        return (false, ownFailed && !micGranted);
+        return false;
       }
       sampleRate = (raw['sampleRate'] as num?)?.toInt() ?? 44100;
       // 防御：旧版原生曾把毫赫兹单位（getSamplingRate() 的返回）原样透传
       // （44100000），分桶会把 30Hz~16kHz 全挤进 bin1 → 所有柱子同跳。
       if (sampleRate > 1000000) sampleRate ~/= 1000;
       fftSize = (raw['captureSize'] as num?)?.toInt() ?? 1024;
-      final usedOutputMix = raw['outputMix'] as bool? ?? false;
       _activeSessionId = audioSessionId;
-      _attachTargetId = usedOutputMix ? 0 : audioSessionId;
       _running = true;
       _zeroStreak = 0;
       _framesReceived = 0;
@@ -374,16 +318,15 @@ class AudioVisualizerService {
       _starvationLogged = false;
       _watchdog ??= Timer.periodic(const Duration(seconds: 1), _watchdogTick);
       _log('start ok sid=$audioSessionId fftSize=$fftSize '
-          'sampleRate=$sampleRate outputMix=$usedOutputMix '
-          'device=${raw['device']}');
-      return (true, false);
+          'sampleRate=$sampleRate device=${raw['device']}');
+      return true;
     } catch (e) {
       // MissingPluginException（旧包没这个通道）/ Visualizer 创建失败等，
       // 一律静默回落伪波形（细节落盘便于定位）。
       _log('start FAILED sid=$audioSessionId: $e');
       _running = false;
       _activeSessionId = 0;
-      return (false, false);
+      return false;
     }
   }
 
@@ -403,7 +346,6 @@ class AudioVisualizerService {
     _sub = null;
     _running = false;
     _activeSessionId = 0;
-    _attachTargetId = 0;
     _zeroStreak = 0;
     _framesReceived = 0;
     _restartAttempts = 0;

@@ -8545,42 +8545,6 @@ class L10nEn extends L10n {
       'Clipboard is cleared after paste when unchecked';
 
   @override
-  String get netdisk => 'Netdisk';
-
-  @override
-  String get netdisk_add => 'Add Netdisk';
-
-  @override
-  String get netdisk_quark => 'Quark Netdisk';
-
-  @override
-  String get netdisk_alipan => 'Aliyun Drive';
-
-  @override
-  String get netdisk_logged_in => 'Logged in';
-
-  @override
-  String get netdisk_empty => 'No netdisk added';
-
-  @override
-  String get netdisk_empty_hint =>
-      'Add a netdisk to browse, download and play cloud files';
-
-  @override
-  String get netdisk_login_hint =>
-      'Sign in on the opened official page; you will return automatically after signing in';
-
-  @override
-  String get netdisk_login_loading => 'Loading sign-in page…';
-
-  @override
-  String get netdisk_auth_expired => 'Sign-in expired. Please sign in again';
-
-  @override
-  String get netdisk_unsupported =>
-      'This operation is not supported for this netdisk';
-
-  @override
   String get share_normal_share => 'Normal share';
 
   @override
@@ -9027,10 +8991,6 @@ class L10nEn extends L10n {
   @override
   String get privacy_perm_storage =>
       'Storage permission (manage all files / media): used to browse, organize, transfer, and classify local files and your audio/video library. File data stays on your device only.';
-
-  @override
-  String get privacy_perm_mic =>
-      'Microphone permission: used solely for the spectrum visualizer in the audio player. The app never records, stores, or transmits microphone audio to any server.';
 
   @override
   String get privacy_perm_location =>

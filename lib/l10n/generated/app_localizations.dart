@@ -15156,72 +15156,6 @@ abstract class L10n {
   /// **'Clipboard is cleared after paste when unchecked'**
   String get paste_keep_clipboard_desc;
 
-  /// ui\screens\transfers_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Netdisk'**
-  String get netdisk;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Add Netdisk'**
-  String get netdisk_add;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Quark Netdisk'**
-  String get netdisk_quark;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Aliyun Drive'**
-  String get netdisk_alipan;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Logged in'**
-  String get netdisk_logged_in;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'No netdisk added'**
-  String get netdisk_empty;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Add a netdisk to browse, download and play cloud files'**
-  String get netdisk_empty_hint;
-
-  /// ui\screens\netdisk_login_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in on the opened official page; you will return automatically after signing in'**
-  String get netdisk_login_hint;
-
-  /// ui\screens\netdisk_login_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Loading sign-in page…'**
-  String get netdisk_login_loading;
-
-  /// ui\screens\netdisk_home_screen.dart
-  ///
-  /// In en, this message translates to:
-  /// **'Sign-in expired. Please sign in again'**
-  String get netdisk_auth_expired;
-
-  /// services\remote\netdisk
-  ///
-  /// In en, this message translates to:
-  /// **'This operation is not supported for this netdisk'**
-  String get netdisk_unsupported;
-
   /// Share mode: share original files as-is
   ///
   /// In en, this message translates to:
@@ -15989,12 +15923,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Storage permission (manage all files / media): used to browse, organize, transfer, and classify local files and your audio/video library. File data stays on your device only.'**
   String get privacy_perm_storage;
-
-  /// No description provided for @privacy_perm_mic.
-  ///
-  /// In en, this message translates to:
-  /// **'Microphone permission: used solely for the spectrum visualizer in the audio player. The app never records, stores, or transmits microphone audio to any server.'**
-  String get privacy_perm_mic;
 
   /// No description provided for @privacy_perm_location.
   ///
