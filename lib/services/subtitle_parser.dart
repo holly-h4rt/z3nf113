@@ -1,5 +1,5 @@
-/// 外挂字幕解析（SRT / ASS），用于 Flutter overlay 渲染，
-/// 以保证字幕字号、位置滑块对所有字幕格式 100% 生效。
+/// External subtitle parsing (SRT / ASS) for Flutter overlay rendering,
+/// so subtitle size and position sliders work for every subtitle format.
 class SubtitleCue {
   final Duration start;
   final Duration end;
@@ -38,7 +38,7 @@ class SubtitleParser {
       final lines = raw.split('\n').where((l) => l.trim().isNotEmpty).toList();
       if (lines.isEmpty) continue;
       var startIdx = 0;
-      // 跳过纯数字序号行
+      // Skip pure numeric index lines
       if (int.tryParse(lines[0].trim()) != null) startIdx = 1;
       if (startIdx >= lines.length) continue;
       final timeLine = lines[startIdx];
@@ -71,8 +71,8 @@ class SubtitleParser {
 
   static String _cleanAssText(String text) {
     return text
-        .replaceAll(RegExp(r'\{\\[^}]*\}'), '') // 去除 {\...} 样式标签
-        .replaceAll(r'\N', '\n') // ASS 换行符
+        .replaceAll(RegExp(r'\{\\[^}]*\}'), '') // Remove {\...} style tags
+        .replaceAll(r'\N', '\n') // ASS line break
         .replaceAll(r'\n', '\n')
         .replaceAll(r'\h', ' ')
         .replaceAll(r'\t', ' ')

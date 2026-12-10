@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:z3nf113/l10n/generated/app_localizations.dart';
 
-/// 保险箱帮助页。
+/// Vault help page.
 ///
-/// 内容分区：功能亮点 / 基本操作 / 兼容性 / 原地加密（专章）/ 注意事项。
-/// 全部文案走 l10n（key 前缀 `vault_help_`），10 种语言均已提供。
+/// Sections: highlights, basic operations, compatibility, in-place encryption, and notes.
+/// All copy comes from l10n (keys prefixed with `vault_help_`) in all 10 supported languages.
 class VaultHelpScreen extends StatelessWidget {
   const VaultHelpScreen({super.key});
 
@@ -147,14 +147,14 @@ class VaultHelpScreen extends StatelessWidget {
   }
 }
 
-/// 帮助条目：标题 + 说明
+/// Help entry: title and description
 class _Entry {
   final String title;
   final String desc;
   const _Entry(this.title, this.desc);
 }
 
-/// 帮助页的一个分区卡片
+/// A section card on the help page
 class _Section extends StatelessWidget {
   final IconData icon;
   final Color accent;

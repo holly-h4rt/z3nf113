@@ -1,12 +1,12 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 
-/// 多选操作栏的通用按钮：图标 + 可选文字标签。
+/// Shared button for the multi-select action bar: icon plus optional text label.
 ///
-/// 抽出为独立组件，供 [SelectionActionBar]（浏览页 / 最近页）与
-/// [MediaCategoryScreen]（图片 / 视频 / 音频 / 文档等分类页）共用，
-/// 让「隐藏操作栏文字标签」(`FileManagerProvider.hideActionText`) 的渲染逻辑
-/// 只在一处维护，外观与交互保持一致。
+/// Extracted so [SelectionActionBar] (browse and recent pages) and
+/// [MediaCategoryScreen] (image, video, audio, document, and other category pages)
+/// share one implementation of the hide-label behavior
+/// (`FileManagerProvider.hideActionText`) so look and behavior stay consistent.
 class ActionBarButton extends StatelessWidget {
   final IconData icon;
   final String label;

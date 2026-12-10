@@ -22,8 +22,8 @@ class _WebSharingScreenState extends State<WebSharingScreen> with SingleTickerPr
   late AnimationController _pulseController;
   final _webService = WebSharingService.instance;
   int _activeTab = 0; // 0: Local Share, 1: Internet Share
-  String _shareDir = ''; // 空字符串表示使用默认内部存储根目录
-  int _port = 8080; // Web 共享端口，从配置加载
+  String _shareDir = ''; // Empty means the default internal storage root.
+  int _port = 8080; // Web sharing port, loaded from config.
 
   @override
   void initState() {
@@ -155,7 +155,7 @@ class _WebSharingScreenState extends State<WebSharingScreen> with SingleTickerPr
     });
   }
 
-  /// 展示为公网隧道自动生成的访问口令（用户必须能看到才能在浏览器输入）
+  /// Show the access password generated for the internet tunnel so the user can enter it in the browser.
   void _showGeneratedPasswordDialog(String password) {
     showDialog(
       context: context,
@@ -265,7 +265,7 @@ class _WebSharingScreenState extends State<WebSharingScreen> with SingleTickerPr
           await Permission.notification.request();
           await _webService.startInternetTunnel(shareDir);
           if (!mounted) return;
-          // 公网隧道启用强制口令：若口令是本次自动生成的，必须展示给用户
+          // Internet tunnels require a password; show it to the user if it was generated this time.
           final generated = _webService.generatedPassword;
           if (generated != null) {
             _showGeneratedPasswordDialog(generated);
@@ -279,7 +279,7 @@ class _WebSharingScreenState extends State<WebSharingScreen> with SingleTickerPr
             );
           }
         } catch (e) {
-          // 透传真实失败原因（含隧道节点名），不再用「无效的端口号」误导用户
+          // Surface the real failure reason (including the tunnel node) instead of the misleading "invalid port" message.
           final errText = e.toString().replaceFirst('Exception: ', '');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -432,7 +432,7 @@ class _WebSharingScreenState extends State<WebSharingScreen> with SingleTickerPr
     final fileManager = context.watch<FileManagerProvider>();
     final shareDir = fileManager.rootPath;
 
-    // 每次重建时同步 App 当前语言到 Web 共享服务，确保语言切换后立即生效
+    // Sync the app language to the web sharing service on every rebuild so language changes take effect immediately.
     if (_webService.isLocalActive || _webService.isInternetActive) {
       final l10n = L10n.of(context);
       _webService.setWebLocale(Localizations.localeOf(context).languageCode);
