@@ -164,7 +164,7 @@ class FolderShareService {
       }
 
       if (filesToShare.isNotEmpty) {
-        await Share.shareXFiles(filesToShare);
+        await SharePlus.instance.share(ShareParams(files: filesToShare));
         if (failedToStrip.isNotEmpty && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

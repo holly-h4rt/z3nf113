@@ -77,7 +77,7 @@ subprojects {
                 project.tasks.withType<JavaCompile>().configureEach {
                     exclude("**/FlutterAvifPlugin.java")
                 }
-                project.tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+                project.tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
                     exclude("**/FlutterAvifPlugin.java")
                 }
             }
@@ -85,7 +85,7 @@ subprojects {
                 sourceCompatibility = "17"
                 targetCompatibility = "17"
             }
-            project.tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+            project.tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
                 compilerOptions {
                     jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
                 }
