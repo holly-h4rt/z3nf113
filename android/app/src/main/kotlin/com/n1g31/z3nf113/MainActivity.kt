@@ -3117,10 +3117,10 @@ class MainActivity : AudioServiceFragmentActivity() {
         // 在部分机型上无法解出正常谱形，故弃用）。会话号由 mpv 的
         // audiotrack-session-id 固定并广播（见 audio_session 通道与 MpvAoMode
         // 文档），Visualizer 挂到同一个会话即读到**本应用正在播的声音**，因此：
-        // * 无需 RECORD_AUDIO 的语义（不监听设备上其它声音）；
+        // * 不需要 RECORD_AUDIO（不监听设备上其它声音），应用也不申请麦克风权限；
         // * ⚠️ 必须拒绝 sessionId<=0：那会挂到全局输出混音（AudioSessionId 0），
-        //   是需要录音权限与用户授权的另一条路径，绝不静默降级到它。
-        // 挂不上 / 会话无效时返回 error，Dart 侧回落到现有伪波形动画。
+        //   需要录音权限与用户授权，本应用不走这条路径。
+        // 挂不上 / 会话无效时回传失败，Dart 侧回落到现有伪波形动画。
         // 诊断：logcat 过滤 `Z3nF113Viz`（start/attach/首帧/每 100 帧采样）。
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_visualizer_events")
             .setStreamHandler(object : EventChannel.StreamHandler {
@@ -3149,55 +3149,29 @@ class MainActivity : AudioServiceFragmentActivity() {
                     } catch (_: Exception) {
                     }
                     visualizer = null
-                    // 首选：挂在**本应用自己的会话**上（只读到我们自己出的声）。
-                    var viz = createVisualizer(sid)
-                    var usedOutputMix = false
-                    var ownFailed = false
-                    var mixFailed = false
-                    var micGranted = false
-                    if (viz == null) {
-                        ownFailed = true
-                        // 真机实测（2026-10-29，日志 sid=23153 ao=auto 播放中重试 6 次全败）：
-                        // 部分机型的 Visualizer 引擎无法初始化在
-                        // generateAudioSessionId() 保留的会话上（error -3 NO_INIT），
-                        // 且与「轨道是否已建立」无关。⇒ 回退挂**全局输出混音（0）**：
-                        // 需要 RECORD_AUDIO（由 Dart 侧按需请求一次；缺失时静默
-                        // 跳过、绝不弹窗）。内容=整机混音，对音乐播放器的频谱形态
-                        // 基本一致。
-                        micGranted = androidx.core.content.ContextCompat.checkSelfPermission(
-                            this, android.Manifest.permission.RECORD_AUDIO,
-                        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-                        Log.d(VIZ_TAG, "own-session attach failed; RECORD_AUDIO=$micGranted")
-                        if (micGranted) {
-                            viz = createVisualizer(0)
-                            if (viz == null) {
-                                mixFailed = true
-                            } else {
-                                usedOutputMix = true
-                            }
-                        }
-                    }
+                    // 挂在**本应用自己的会话**上（只读到我们自己出的声，无需
+                    // RECORD_AUDIO）。部分机型的 Visualizer 引擎可能初始化失败
+                    // （error -3 NO_INIT）；此时不降级到全局输出混音（需要录音
+                    // 权限），直接回传失败，Dart 侧回落伪波形动画。
+                    val viz = createVisualizer(sid)
                     // 机型信息随结果回传（识别已知缺 Visualizer 引擎的 OEM 固件）。
                     val device = "${android.os.Build.MANUFACTURER} " +
                         "${android.os.Build.MODEL} API${android.os.Build.VERSION.SDK_INT}"
                     if (viz == null) {
-                        // ⚠️ 不返回 error：把**完整决策树**经 success 写回 Dart 落盘
+                        // ⚠️ 不返回 error：把失败原因经 success 写回 Dart 落盘
                         //（云电脑环境没有 logcat，error 的字符串经 PlatformException
-                        // 也能落盘，但拿不到 mix/mic 的分支信息）。
+                        // 也能落盘，但拿不到 ownFailed/device 等分支信息）。
                         result.success(mapOf(
                             "attached" to false,
-                            "ownFailed" to ownFailed,
-                            "micGranted" to micGranted,
-                            "mixFailed" to mixFailed,
+                            "ownFailed" to true,
                             "lastError" to (vizLastError ?: "unknown"),
                             "device" to device,
                         ))
                     } else {
                         visualizer = viz
-                        vizAttachedId = if (usedOutputMix) 0 else sid
+                        vizAttachedId = sid
                         result.success(mapOf(
                             "attached" to true,
-                            "outputMix" to usedOutputMix,
                             // getSamplingRate() 单位是毫赫兹（44100Hz → 44100000），
                             // 换算回 Hz 再回传（旧值透传曾导致 Dart 分桶全挤进 bin1）。
                             "sampleRate" to viz.samplingRate / 1000,
@@ -3206,8 +3180,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                         ))
                     }
                 }
-                // Dart 侧自愈：数据持续全零 / 帧饿死时重挂一次（原生仍持有目标
-                // 会话号；输出混音回退时为 0，createVisualizer(0) 同样成立）。
+                // Dart 侧自愈：数据持续全零 / 帧饿死时重挂一次（原生仍持有
+                // 目标会话号）。
                 "restart" -> {
                     val target = vizAttachedId
                     try {

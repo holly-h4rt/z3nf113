@@ -8993,10 +8993,6 @@ class L10nEn extends L10n {
       'Storage permission (manage all files / media): used to browse, organize, transfer, and classify local files and your audio/video library. File data stays on your device only.';
 
   @override
-  String get privacy_perm_mic =>
-      'Microphone permission: used solely for the spectrum visualizer in the audio player. The app never records, stores, or transmits microphone audio to any server.';
-
-  @override
   String get privacy_perm_location =>
       'Location permission (precise location on Android 12 or below; nearby devices on Android 13+): used only for Quick Transfer to discover nearby devices on the local network. The app never tracks your GPS location.';
 
