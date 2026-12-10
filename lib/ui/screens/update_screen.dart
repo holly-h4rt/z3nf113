@@ -54,15 +54,27 @@ class _UpdateScreenState extends State<UpdateScreen> {
   // ② 把 [_latestChangelogVersion] 改成新版本号。其余卡片会自动变为折叠态。
 
   /// 当前版本（那张始终展开、不可折叠的卡片）的版本号。
-  static const String _latestChangelogVersion = 'v0.1.5';
+  static const String _latestChangelogVersion = 'v0.1.6';
 
   /// 全部版本的更新日志，**最新在最前**。
   static const List<_Changelog> _changelogs = <_Changelog>[
+    _v016,
     _v015,
     _v014,
   ];
 
-  /// ── 当前版本：v0.1.5 ────────────────────────────────────────────────
+  /// ── 当前版本：v0.1.6 ────────────────────────────────────────────────
+  static const _Changelog _v016 = _Changelog(
+    version: 'v0.1.6',
+    date: '2026-12-10',
+    en: [
+      _ChangeSection('✨ Changes', [
+        'Removed the audio spectrum visualization from the player',
+      ]),
+    ],
+  );
+
+  /// ── 上一版本：v0.1.5 ────────────────────────────────────────────────
   static const _Changelog _v015 = _Changelog(
     version: 'v0.1.5',
     date: '2026-12-10',

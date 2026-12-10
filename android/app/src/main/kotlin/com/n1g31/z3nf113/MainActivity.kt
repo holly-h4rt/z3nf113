@@ -63,7 +63,7 @@ import android.media.MediaMetadataRetriever
 import androidx.core.content.FileProvider
 import java.util.zip.ZipFile
 import android.media.audiofx.Equalizer
-import android.media.audiofx.Visualizer
+
 class MainActivity : AudioServiceFragmentActivity() {
     private val CHANNEL = "com.n1g31.z3nf113/root_shizuku"
     private val STORAGE_CHANNEL = "com.n1g31.z3nf113/storage"
@@ -72,56 +72,41 @@ class MainActivity : AudioServiceFragmentActivity() {
     private val executor = Executors.newCachedThreadPool()
 
     /**
-     * 缩略图解码专用线程池（**固定 3 线程**）。
+     * Thumbnail-decoding thread pool (**fixed at 3 threads**).
      *
-     * ## 为什么不能共用 [executor]
+     * ## Why it cannot share [executor]
      *
-     * [executor] 是 `newCachedThreadPool()` —— **无上限**。而缩略图解码是
-     * **全分辨率**操作（单次 8~33MB 位图，见 [decodeThumbnailBytes]）：
-     * 几十个视频同时要缩略图 ⇒ 几十个全分辨率解码并发 ⇒ 原生堆几百 MB ⇒
-     * Android 回调 `onTrimMemory` ⇒ Dart 侧清空三个缓存 ⇒ **所有缩略图重新
-     * 解码** ⇒ 再来一轮。这是「打开就卡、越用越卡、怎么都查不出原因」的
-     * 正反馈闭环之一。
+     * [executor] is `newCachedThreadPool()` — **unbounded**. Thumbnail decoding is
+     * a **full-resolution** operation (8–33 MB bitmap per decode, see [decodeThumbnailBytes]):
+     * dozens of videos requesting thumbnails at once ⇒ dozens of concurrent full-resolution decodes ⇒ hundreds of MB on the native heap ⇒
+     * Android calls back `onTrimMemory` ⇒ Dart clears its three caches ⇒ **every thumbnail is re-
+     * decoded** ⇒ the cycle repeats. This is one of the positive-feedback loops behind
+     * “slow as soon as it opens, slower the more you use it, impossible to diagnose”.
      *
-     * 固定 3 线程把并发钉死；超出的请求只是排在队列里（Runnable 很轻），
-     * 不会变成几十个占着 1MB 栈的线程。
+     * Pinning it to 3 threads caps concurrency; excess requests simply queue (each Runnable is tiny),
+     * instead of becoming dozens of threads each holding a 1 MB stack.
      */
     private val thumbnailExecutor = Executors.newFixedThreadPool(3)
 
-    /** 缩略图目标边长（px）。与 Dart 侧分类页瓦片尺寸一致。 */
+    /** Target thumbnail edge length (px). Matches the tile size on the Dart-side category page. */
     private val thumbMaxSize = 300
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var safPermissionResult: MethodChannel.Result? = null
     private val SAF_REQUEST_CODE = 10002
     private var equalizer: Equalizer? = null
 
-    // 音频频谱可视化：挂在**本应用自己的音频会话**上的 Visualizer（见下方
-    // audio_visualizer 通道注释），fft 回调经 EventChannel 推给 Dart。
-    private var visualizer: Visualizer? = null
-    private var visualizerEventSink: EventChannel.EventSink? = null
-
-    // Visualizer 当前挂的会话号（0 = 全局输出混音回退）与 fft 帧计数
-    // （restart 自愈 / 诊断日志用）。
-    private var vizAttachedId = 0
-    private var vizFrameCount = 0
-    private val VIZ_TAG = "Z3nF113Viz"
-
-    // 最近一次 attach 失败的异常（经 result.error 带回 Dart 落盘——云电脑环境
-    // 没有 adb，logcat 不可取，文件日志是唯一诊断通道）。
-    private var vizLastError: String? = null
-
-    // 系统文件选择器（ACTION_GET_CONTENT / ACTION_PICK）桥接：第三方 App 调起选文件时，
-    // 由它把 Dart 侧选中的文件转成 document URI 回传。实现见 SystemFilePickerBridge.kt。
-    // ⚠️ 它现在是**进程级单例（object）**，不再按 Activity 实例持有状态 —— 本 Activity
-    // 用的是 audio_service 的缓存引擎，后台被调起时 Activity 会被销毁重建而 Dart
-    // 不会重启，状态必须跨实例共享（详见 SystemFilePickerBridge.kt 文件头）。
+    // System file-picker (ACTION_GET_CONTENT / ACTION_PICK) bridge: when another app launches file selection,
+    // it converts the file chosen on the Dart side into a document URI and returns it. See SystemFilePickerBridge.kt.
+    // ⚠️ It is now a **process-level singleton (object)** and no longer holds state per Activity instance — this Activity
+    // uses audio_service's cached engine, so when launched in the background the Activity is destroyed and recreated while Dart
+    // does not restart; state must be shared across instances (see the header of SystemFilePickerBridge.kt).
 
     private val ACTION_CANCEL_OPERATION = "com.n1g31.z3nf113.ACTION_CANCEL_OPERATION"
     private var notificationsChannel: MethodChannel? = null
 
-    // 原生 PDF 分页渲染（android.graphics.pdf.PdfRenderer）：大 PDF 若用 Syncfusion 在 UI
-    // isolate 同步解析会占死主线程 → ANR 闪退。改用原生 PdfRenderer 在后台线程（executor）
-    // 分页渲染成图片，Flutter 侧只负责展示，主线程始终空闲 → 不再 ANR。
+    // Native PDF page rendering (android.graphics.pdf.PdfRenderer): parsing a large PDF with Syncfusion on the UI
+    // isolate synchronously would monopolize the main thread → ANR crash. Instead, native PdfRenderer renders on a background thread (executor)
+    // page by page into images; Flutter only displays them, so the main thread stays idle → no more ANRs.
     private val PDF_RENDERER_CHANNEL = "com.n1g31.z3nf113/pdf_renderer"
     private var pdfRendererChannel: MethodChannel? = null
 
@@ -143,7 +128,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    // 存储卷热插拔监听（U 盘/SD 卡插入/拔出时通知 Dart 端刷新）
+    // Storage-volume hot-plug listener (notifies Dart to refresh when a USB drive/SD card is inserted/removed)
     private val storageReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             when (intent?.action) {
@@ -157,11 +142,11 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    // ===== 图标钉住（快捷方式 / 1×1 小组件）结果回传 =====
-    // requestPinShortcut / requestPinAppWidget 都是**异步**的：系统只有在用户点了
-    // 「添加」之后才会发出 successCallback。旧实现传 null 回调后立刻 result.success(true)，
-    // 于是用户取消、或启动器根本不支持钉图时也会提示「已添加到主屏幕」。
-    // 这里改为「等回调 + 超时兜底」，把真实结果回传 Dart：
+    // ===== Icon pinning (shortcut / 1×1 widget) result callback ======
+    // requestPinShortcut / requestPinAppWidget are **asynchronous**: the system only emits
+    // successCallback after the user taps “Add”. The old implementation passed a null callback and immediately called result.success(true),
+    // so the app showed “Added to home screen” even when the user cancelled or the launcher did not support pinning at all.
+    // This version waits for the callback with a timeout fallback and returns the real result to Dart:
     //   added / cancelled / unsupported / error
     private val ACTION_ICON_PIN_SHORTCUT = "com.n1g31.z3nf113.ACTION_ICON_PIN_SHORTCUT"
     private val ACTION_ICON_PIN_WIDGET = "com.n1g31.z3nf113.ACTION_ICON_PIN_WIDGET"
@@ -181,26 +166,26 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    // ===== 原生主线程看门狗（2026-11-28 新增，诊断用） =====
+    // ===== Native main-thread watchdog (added 2026-11-28, for diagnostics) ======
     //
-    // ## 为什么必须有它
+    // ## Why it is necessary
     //
-    // Dart 侧探针测到的「主线程阻塞 1724ms」只能说明 **Android 主线程**被整段
-    // 占住（Dart UI isolate 默认就跑在主线程上，主线程一卡，vsync 迟到、触摸与
-    // IME 按键全部排队 ⇒ 用户看到「要点两次」），却**说不出是谁占的**：
-    // 是 Dart 代码、是第三方插件（photo_manager / on_audio_query 的 MediaStore 查询）、
-    // 还是我们自己的原生代码。
+    // A “main thread blocked for 1724 ms” measured by the Dart-side probe only shows that the **Android main thread** was
+    // occupied for a stretch (the Dart UI isolate runs on the main thread by default; when the main thread stalls, vsync is late and touches and
+    // IME key events all queue up ⇒ the user sees “I have to tap twice”), but it **cannot say who occupied it**:
+    // Dart code, a third-party plugin (photo_manager / on_audio_query MediaStore queries),
+    // or our own native code.
     //
-    // 本看门狗从**后台线程**每 200ms 往主线程 Looper 投一个空任务，测量它的
-    // **执行延迟**；一旦超过阈值就抓取**主线程当时的调用栈**并落盘。
-    // ⇒ 下一份日志里能直接看到「卡在哪个栈帧」，一次定位，不用再猜。
+    // This watchdog posts an empty task from a **background thread** to the main-thread Looper every 200 ms and measures its
+    // **execution latency**; once it exceeds the threshold, it captures **the main thread's stack at that moment** and writes it to disk.
+    // ⇒ The next log directly shows “which stack frame it is stuck in”, pinpointing it in one pass instead of guessing.
     //
-    // ## 为什么不会自己变成噪声源
+    // ## Why it does not become a noise source itself
     //
-    // * 探针线程只做「post + await」，不碰主线程的数据；
-    // * 阈值 400ms、同一阻塞最多每 2 秒报一次；
-    // * 落盘在**探针线程**做（后台线程），不会反过来阻塞主线程；
-    // * 栈信息只取前 15 帧，够定位又不至于把日志撑爆。
+    // * The probe thread only does “post + await” and never touches main-thread data;
+    // * Threshold is 400 ms, and the same block is reported at most once every 2 seconds;
+    // * Disk writes happen on the **probe thread** (a background thread), so they never block the main thread in turn;
+    // * Only the first 15 stack frames are captured — enough to locate the issue without blowing up the log.
     private fun startMainThreadWatchdog() {
         val mainThread = Looper.getMainLooper().thread
         val watchdog = Thread({
@@ -210,12 +195,12 @@ class MainActivity : AudioServiceFragmentActivity() {
                 val latch = java.util.concurrent.CountDownLatch(1)
                 val postedAt = SystemClock.uptimeMillis()
                 mainHandler.post { latch.countDown() }
-                // ⚠️ **必须在阻塞进行中抓栈**（2026-11-28 修正）。
+                // ⚠️ **The stack must be captured while the block is still in progress** (fixed 2026-11-28).
                 //
-                // 上一版是「等阻塞结束后再抓」，结果只拿到
-                // `MessageQueue.nativePollOnce`（主线程**空闲待命**）这种毫无
-                // 信息量的栈 —— 白抓。正确做法：投完任务后只等 300ms，
-                // 若任务**还没执行**，说明主线程此刻仍被占着 ⇒ 立刻抓栈。
+                // The previous version “waited for the block to end before capturing”, and only got
+                // `MessageQueue.nativePollOnce` (the main thread **idle and waiting**) — a completely
+                // information-free stack — a wasted capture. The correct approach: after posting the task, wait only 300 ms;
+                // if the task **has not run yet**, the main thread is still occupied ⇒ capture the stack immediately.
                 var fired = false
                 try {
                     fired = latch.await(300, java.util.concurrent.TimeUnit.MILLISECONDS)
@@ -229,13 +214,13 @@ class MainActivity : AudioServiceFragmentActivity() {
                         lastReportAt = now
                         val delay = now - postedAt
                         appendDiagnosticLog(
-                            "[native] 主线程阻塞 ${delay}ms（采样于阻塞中）" +
-                                " 主线程: ${stackOf(mainThread)}" +
-                                " | Dart线程: ${dartThreadStack()}"
+                            "[native] main thread blocked ${delay}ms (sampled while blocked)" +
+                                " main thread: ${stackOf(mainThread)}" +
+                                " | Dart thread: ${dartThreadStack()}"
                         )
                     }
                 }
-                // 等它真正跑完（最多 2s），否则会把「投递本身」误算成阻塞。
+                // Wait for it to actually finish (at most 2 s); otherwise “the post itself” is miscounted as a block.
                 try {
                     latch.await(2, java.util.concurrent.TimeUnit.SECONDS)
                 } catch (e: InterruptedException) {
@@ -252,7 +237,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         watchdog.start()
     }
 
-    /// 抓某个线程当前的调用栈（前 15 帧）。
+    /// Captures the current stack of a thread (first 15 frames).
     private fun stackOf(thread: Thread): String {
         val stack = try {
             thread.stackTrace
@@ -264,25 +249,25 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    /// 抓 **Dart isolate 所在线程**的调用栈。
+    /// Captures the stack of **the thread hosting the Dart isolate**.
     ///
-    /// Flutter 的 Dart UI isolate 跑在名为 `flutter` 的独立线程上（**不是**
-    /// Android 主线程）⇒ 卡住 Dart 时，Android 主线程的栈是「空闲待命」，
-    /// 真正的原因在 Dart 线程上。Dart 卡在同步 IO 时，这段栈会直接显示
-    /// `java.io.*` / `dart:*` 的具体调用点。
+    /// Flutter's Dart UI isolate runs on a dedicated thread named `flutter` (**not**
+    /// the Android main thread) ⇒ when Dart is stuck, the Android main thread's stack is “idle and waiting”,
+    /// and the real cause is on the Dart thread. When Dart is stuck in synchronous I/O, this stack directly shows
+    /// the exact call sites in `java.io.*` / `dart:*`.
     private fun dartThreadStack(): String {
         return try {
             val t = Thread.getAllStackTraces().keys.firstOrNull {
                 it.name.contains("flutter", ignoreCase = true) &&
                     it != Thread.currentThread()
-            } ?: return "(未找到 flutter 线程)"
+            } ?: return "(flutter thread not found)"
             stackOf(t)
         } catch (t: Throwable) {
-            "(抓取失败: ${t.message})"
+            "(capture failed: ${t.message})"
         }
     }
 
-    /// 把一行诊断追加到与 Dart 侧同一个日志文件（用户只需取一个文件）。
+    /// Appends one diagnostic line to the same log file used by Dart (the user only needs to grab one file).
     private fun appendDiagnosticLog(line: String) {
         Log.w("Z3nF113Watchdog", line)
         try {
@@ -299,21 +284,21 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    // ===== 触摸事件取证（2026-11-28 新增） =====
+    // ===== Touch-event forensics (added 2026-11-28) ======
     //
-    // ## 为什么必须加
+    // ## Why it is necessary
     //
-    // 用户实测（华为畅享 e20）确认：「没反应」的点击**连按下的视觉反馈都没有**，
-    // 软键盘里的字符也**根本没进输入框**，且当时界面完全空闲。
-    // ⇒ 事件在**到达 Flutter 之前**就没了。
+    // User testing (Huawei Enjoy e20) confirmed: for a tap that “does nothing”, **there is not even visual press feedback**,
+    // and characters typed on the soft keyboard **never reach the input field**, even though the UI was completely idle at the time.
+    // ⇒ The event is lost **before it ever reaches Flutter**.
     //
-    // 本层日志能一刀切开两种可能：
-    // * 这里**有**记录、Flutter 侧**没有** ⇒ 事件进了窗口却没进引擎/框架；
-    // * 这里**也没有**记录 ⇒ 事件连 App 的窗口都没进来（被系统层/其它窗口吃掉）。
+    // This logging layer cleanly distinguishes two possibilities:
+    // * There **is** a record here but **none** on the Flutter side ⇒ the event reached the window but not the engine/framework;
+    // * There is **also no** record here ⇒ the event never even reached the app window (consumed by the system layer or another window).
     //
-    // ⚠️ **绝不能在 dispatchTouchEvent 里直接写文件** —— 那是主线程，
-    //    同步写 FUSE 外部存储会**自己制造卡顿**（这正是第七轮修掉的坑）。
-    //    所以这里只往内存队列里塞字符串，由独立的写盘线程批量落盘。
+    // ⚠️ **Never write to a file directly inside dispatchTouchEvent** — that runs on the main thread,
+    //    and synchronous writes to FUSE external storage **create the very jank we are diagnosing** (this was the pitfall fixed in round seven).
+    //    So here we only enqueue strings in memory; a dedicated writer thread flushes them in batches.
     private val touchLogQueue = java.util.concurrent.ConcurrentLinkedQueue<String>()
 
     private fun startTouchLogger() {
@@ -337,7 +322,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                 } catch (e: InterruptedException) {
                     return@Thread
                 } catch (t: Throwable) {
-                    // 诊断绝不能影响主流程
+                    // Diagnostics must never affect the main flow
                 }
             }
         }, "Z3nF113TouchLogger")
@@ -345,15 +330,15 @@ class MainActivity : AudioServiceFragmentActivity() {
         writer.start()
     }
 
-    /// 记录每一个进入 **App 窗口** 的触摸事件。
+    /// Records every touch event that enters the **app window**.
     ///
-    /// 关键点：这是 Activity 层的 `dispatchTouchEvent`，**在** View 树之前被调用
-    /// ⇒ 「这里有没有记录」= 「触摸有没有到达本 App 的窗口」。
-    /// 软键盘自己占一个窗口，它的按键**不会**出现在这里（那是正常的）。
+    /// Key point: this is the Activity-level `dispatchTouchEvent`, called **before** the view tree.
+    /// ⇒ “Is there a record here?” = “Did the touch reach this app's window?”
+    /// The soft keyboard occupies its own window, so its key events **do not** appear here (that is expected).
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         val action = ev.actionMasked
         try {
-            // 只记 down / up / cancel：MOVE 太密集，会把日志冲爆。
+            // Record only down / up / cancel: MOVE events are too dense and would flood the log.
             if (action != MotionEvent.ACTION_MOVE) {
                 val name = when (action) {
                     MotionEvent.ACTION_DOWN -> "DOWN"
@@ -373,14 +358,14 @@ class MainActivity : AudioServiceFragmentActivity() {
                 )
             }
         } catch (t: Throwable) {
-            // 诊断绝不能影响主流程
+            // Diagnostics must never affect the main flow
         }
         val handled = super.dispatchTouchEvent(ev)
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_UP ||
             action == MotionEvent.ACTION_CANCEL
         ) {
             touchLogQueue.add(
-                "[touch] dispatch结果 action=$action handled=$handled " +
+                "[touch] dispatch result action=$action handled=$handled " +
                     "wall=${System.currentTimeMillis()}\n"
             )
         }
@@ -415,7 +400,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         super.onBackPressed()
     }
 
-    /// 结束一次钉图请求并回传结果；重复调用只会生效一次。
+    /// Finishes one pin request and returns the result; repeated calls take effect only once.
     private fun finishIconPin(shortcut: Boolean, value: String) {
         if (shortcut) {
             shortcutTimeout?.let { mainHandler.removeCallbacks(it) }
@@ -432,7 +417,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    /// 钉图回调用的 PendingIntent（API 31+ 必须显式声明可变性）。
+    /// PendingIntent used for the pin callback (API 31+ requires explicit mutability).
     private fun iconPinCallback(action: String, requestCode: Int): PendingIntent {
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_IMMUTABLE else 0)
@@ -453,26 +438,26 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * MainActivity 是 singleTask：Z3nF113 已在后台运行时，第三方 App 再次调起选文件
-     * **不会**走 onCreate，只会回调到这里。必须重新判定并主动推送给 Dart 侧，
-     * 否则用户看到的只是被带到前台的 Z3nF113 首页，选文件界面根本不会出现。
+     * MainActivity is singleTask: when Z3nF113 is already running in the background and another app launches file selection again,
+     * it **will not** go through onCreate and only calls back here. We must re-evaluate and actively push to the Dart side,
+     * otherwise the user only sees the Z3nF113 home page brought to the foreground and the file picker never appears.
      */
-    // ⚠️ 参数必须声明为非空 `Intent`：Java 侧是 platform type，写成可空 `Intent?`
-    // 会导致「overrides nothing」编译失败（真机构建已实测过一次）。
+    // ⚠️ The parameter must be declared as a non-null `Intent`: on the Java side it is a platform type, and declaring it as nullable `Intent?`
+    // causes an “overrides nothing” compile failure (already hit once on a real-device build).
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         SystemFilePickerBridge.onLaunchIntent(this, intent, notifyDart = true)
         RemoteShortcutBridge.onLaunchIntent(intent, notifyDart = true)
-        // 分享目标（SEND / VIEW）：后台复用时主动推给 Dart，见 ShareIntentBridge.kt。
+        // Share target (SEND / VIEW): actively pushed to Dart when reused in the background; see ShareIntentBridge.kt.
         ShareIntentBridge.onLaunchIntent(intent, notifyDart = true)
     }
 
     /**
-     * 每次回到前台都登记当前 Activity 实例。
-     * - 缓存引擎（audio_service）下 Activity 会被销毁重建，setResult/finish 必须打到最新实例；
-     * - 是否要进入选文件界面由 Dart 侧在 resumed 时补查 getPickerInfo 决定（见
-     *   lib/main.dart 的 _refreshPickerInfoOnResume），这里不重复判定。
+     * Registers the current Activity instance every time it returns to the foreground.
+     * - With the cached engine (audio_service), the Activity is destroyed and recreated, so setResult/finish must target the latest instance;
+     * - Whether to enter the file picker is decided by the Dart side, which re-checks getPickerInfo on resume (see
+     *   _refreshPickerInfoOnResume in lib/main.dart); this code does not repeat that decision.
      */
     override fun onResume() {
         super.onResume()
@@ -480,26 +465,26 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // 崩溃取证必须在 super.onCreate() **之前**：那一步会创建 FlutterEngine、
-        // 加载 libflutter.so / libmpv.so，正是「启动即崩」的主要发生地。
-        // v3.7.7：这里只同步安装未捕获异常兜底；读系统退出记录 / trace 落盘已移到
-        // 后台线程，避免 ANR 被杀后重启时再拖长冷启动主线程（见 CrashForensics）。
+        // Crash forensics must run **before** super.onCreate(): that step creates the FlutterEngine and
+        // loads libflutter.so / libmpv.so, which is exactly where “crash on startup” mostly happens.
+        // v3.7.7: here we only install the uncaught-exception fallback synchronously; reading system exit records / writing traces has moved to
+        // a background thread, so restarting after being killed by an ANR does not further lengthen main-thread cold start (see CrashForensics).
         CrashForensics.captureOnStartup(this)
-        // 系统文件选择器入口：必须在 super.onCreate() **之前**读取 intent —— Dart 侧
-        // 启动后会异步查询该状态（getPickerInfo），晚于 onCreate 返回。
+        // System file-picker entry: the intent must be read **before** super.onCreate() — the Dart side
+        // queries that state asynchronously after startup (getPickerInfo), later than onCreate returns.
         SystemFilePickerBridge.onLaunchIntent(this, intent)
-        // 分享目标入口：同样在 super 之前记下原始 URI（Dart 权限就绪后补查）。
+        // Share-target entry: likewise record the original URI before super (Dart re-checks after permissions are ready).
         ShareIntentBridge.onLaunchIntent(intent, notifyDart = false)
-        // 本地 native 崩溃捕获（xCrash，仅落盘不上报）：越早初始化，引擎加载阶段的崩溃越可能被捕获。
+        // Local native crash capture (xCrash, writes to disk only, no reporting): the earlier it is initialized, the more likely crashes during engine loading are captured.
         CrashCaptureBridge.init(this)
         super.onCreate(savedInstanceState)
-        // 原生主线程看门狗：与 Dart 侧探针互为印证（Dart 只能看到「堵住了」，
-        // 这里能直接看到「堵在哪个栈帧」）。详见 [startMainThreadWatchdog]。
+        // Native main-thread watchdog: corroborates the Dart-side probe (Dart can only see “it is blocked”,
+        // while this can directly see “which stack frame it is blocked in”). See [startMainThreadWatchdog].
         startMainThreadWatchdog()
-        // 触摸事件取证：只入队，落盘由独立线程做（绝不在主线程写文件）。
+        // Touch-event forensics: enqueue only; a dedicated thread writes to disk (never write files on the main thread).
         startTouchLogger()
         touchLogQueue.add(
-            "[input] 原生输入取证启动 device=${Build.MANUFACTURER}/${Build.MODEL} " +
+            "[input] native input capture started device=${Build.MANUFACTURER}/${Build.MODEL} " +
                 "sdk=${Build.VERSION.SDK_INT} wall=${System.currentTimeMillis()}\n"
         )
         try {
@@ -522,7 +507,7 @@ class MainActivity : AudioServiceFragmentActivity() {
             e.printStackTrace()
         }
 
-        // 注册存储卷热插拔监听
+        // Register the storage-volume hot-plug listener
         try {
             val storageFilter = IntentFilter().apply {
                 addAction(Intent.ACTION_MEDIA_MOUNTED)
@@ -540,7 +525,7 @@ class MainActivity : AudioServiceFragmentActivity() {
             e.printStackTrace()
         }
 
-        // 注册图标钉住结果接收器（快捷方式 / 小组件的 successCallback 会广播到这里）
+        // Register the icon-pinning result receiver (shortcut / widget successCallback is broadcast here)
         try {
             val pinFilter = IntentFilter().apply {
                 addAction(ACTION_ICON_PIN_SHORTCUT)
@@ -555,17 +540,17 @@ class MainActivity : AudioServiceFragmentActivity() {
             e.printStackTrace()
         }
 
-        // 启动修复：按用户保存的图标偏好恢复对应启动别名，保证「重启后仍保持所选图标」。
-        // 背景：旧版本启用 design_* 备用图标时会把 MainActivityDefault 设为 DISABLED，
-        // 组件启用状态跨应用更新持久化；此处统一重置为「仅目标别名启用、其余禁用」，
-        // 既修复旧用户升级后丢失桌面图标的问题，也确保新选的备用图标在进程重建后不失效。
+        // Startup repair: restore the launch alias matching the user's saved icon preference, so “the chosen icon persists after a restart”.
+        // Background: older versions set MainActivityDefault to DISABLED when enabling a design_* alternate icon,
+        // and component enabled state persists across app updates. Here we reset uniformly to “only the target alias enabled, all others disabled”,
+        // which both fixes the missing launcher icon for existing users after an upgrade and ensures a newly chosen alternate icon survives a process restart.
         //
-        // v3.7.7 冷启动减负：整段移到低优先级后台线程，且只写「状态确实不符」的别名。
-        // 原实现每次冷启动都在主线程对 18+ 个别名做同步 setComponentEnabledSetting，
-        // 每次都要跨 Binder 让 PackageManager 持久化并广播包状态；在上次进程因 ANR
-        // 被杀、系统还在写 trace 的高负载重启里，这段同步工作会明显延长冷启动，叠加
-        // 多个 ContentProvider 初始化后可能触发 timeout publishing content providers。
-        // 组件启用状态本身是持久化的，正常启动下状态本就正确 ⇒ 绝大多数启动零 Binder 写。
+        // v3.7.7 cold-start relief: move the whole block to a low-priority background thread, and write only aliases whose state actually mismatches.
+        // The original implementation synchronously called setComponentEnabledSetting for 18+ aliases on the main thread on every cold start,
+        // each time crossing Binder to make PackageManager persist and broadcast package state; after the previous process was killed by an ANR
+        // On a high-load restart after the process was killed while the system is still writing traces, this synchronous work noticeably lengthens cold start; combined with
+        // multiple ContentProvider initializations, it may trigger “timeout publishing content providers”.
+        // Component enabled state is itself persistent, and under a normal start it is already correct ⇒ the vast majority of starts do zero Binder writes.
         Thread(Runnable {
             try {
                 android.os.Process.setThreadPriority(
@@ -591,18 +576,18 @@ class MainActivity : AudioServiceFragmentActivity() {
                     "blue_folder_gradient" to "com.n1g31.z3nf113.MainActivityBlueFolderGradient",
                     "deep_blue_gold" to "com.n1g31.z3nf113.MainActivityDeepBlueGold",
                     "sunset_zf" to "com.n1g31.z3nf113.MainActivitySunsetZf",
-                    // 深蓝鎏金已升级为默认图标（application icon + MainActivityDefault），
-                    // 不再作为备选 alias；原默认图标改为备选（MainActivityOriginal）。
+                    // Deep Blue Gilded has been promoted to the default icon (application icon + MainActivityDefault),
+                    // so it is no longer an alternate alias; the original default icon becomes an alternate (MainActivityOriginal).
                     "original" to "com.n1g31.z3nf113.MainActivityOriginal",
                     "m3_expressive" to "com.n1g31.z3nf113.MainActivityM3Expressive",
                     "minimal_flat" to "com.n1g31.z3nf113.MainActivityMinimalFlat",
                     "neumorphism" to "com.n1g31.z3nf113.MainActivityNeumorphism",
                 )
                 val target = aliasMap[saved] ?: "com.n1g31.z3nf113.MainActivityDefault"
-                // ⚠️ 2026-09-27 事故：新增 4 个备选图标时这里漏同步，切新图标后 saved 在
-                // aliasMap 查不到 ⇒ target 回落 default ⇒ 每次启动把 default 重新 ENABLED，
-                // 而新 alias 又不在禁用列表里 ⇒ 桌面出现「新图标 + 默认图标」两个入口。
-                // allAliases 直接复用 legacyIconAliases()（与 changeAppIcon 同一真源）。
+                // ⚠️ 2026-09-27 incident: when 4 alternate icons were added, this list was not updated; after switching to a new icon, saved
+                // could not be found in aliasMap ⇒ target fell back to default ⇒ every start re-ENABLED default,
+                // while the new alias was not in the disable list ⇒ the launcher showed two entries, “new icon + default icon”.
+                // allAliases reuses legacyIconAliases() directly (the same source of truth as changeAppIcon).
                 val allAliases = legacyIconAliases()
                 for (alias in allAliases) {
                     val componentName = android.content.ComponentName(this@MainActivity, alias)
@@ -611,7 +596,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                     } else {
                         PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                     }
-                    // 已是目标状态就跳过：避免每次启动都做一次无意义的 Binder 写。
+                    // Skip when already in the target state: avoids a pointless Binder write on every start.
                     if (pm.getComponentEnabledSetting(componentName) == desired) continue
                     pm.setComponentEnabledSetting(componentName, desired, PackageManager.DONT_KILL_APP)
                 }
@@ -643,7 +628,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
         try {
             unregisterReceiver(iconPinReceiver)
-            // 活动销毁时未等到回调 → 视为取消，避免 Dart 侧永久挂起
+            // No callback before the activity is destroyed → treat as cancelled, so the Dart side never hangs forever
             finishIconPin(shortcut = true, value = "cancelled")
             finishIconPin(shortcut = false, value = "cancelled")
         } catch (e: Exception) {
@@ -715,15 +700,15 @@ class MainActivity : AudioServiceFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        // 读取系统当前字体（含系统主题字体）路径，供「跟随系统字体」选项用 FontLoader 注册。
+        // Read the current system font path (including theme fonts) so the “Follow system font” option can register it with FontLoader.
         SystemFontBridge.register(flutterEngine.dartExecutor.binaryMessenger, this)
         storageEventChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, STORAGE_CHANNEL)
         SystemFilePickerBridge.registerChannel(flutterEngine.dartExecutor.binaryMessenger)
         ShareIntentBridge.registerChannel(flutterEngine.dartExecutor.binaryMessenger)
         RemoteShortcutBridge.registerChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         RemoteShortcutBridge.onLaunchIntent(intent, notifyDart = false)
-        // HEIC/HEIF 安全解码（issue #61）：绕开 engine 的 AndroidImageGenerator，
-        // 否则 Java 解码异常会让 engine 在 FML_CHECK 处直接 SIGABRT。
+        // Safe HEIC/HEIF decoding (issue #61): bypass the engine's AndroidImageGenerator,
+        // otherwise a Java decoding exception makes the engine SIGABRT at FML_CHECK.
         HeifDecoderBridge.registerChannel(flutterEngine.dartExecutor.binaryMessenger)
         pdfRendererChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PDF_RENDERER_CHANNEL)
         pdfRendererChannel?.setMethodCallHandler { call, rawResult ->
@@ -896,8 +881,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                         }
                     }
                 }
-                // 通过反射访问 StorageManager 内部 API 获取存储卷信息
-                // 绕过部分 ROM 对 Android/data 的 FUSE 限制
+                // Access StorageManager internal APIs via reflection to get storage-volume information
+                // to bypass FUSE restrictions on Android/data imposed by some ROMs
                 "getStorageVolumes" -> {
                     executor.execute {
                         try {
@@ -911,7 +896,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 for (vol in volumes) {
                                     val volAny = vol as Any
                                     val volMap = mutableMapOf<String, Any>()
-                                    // 获取卷的标识信息
+                                    // Get the volume identifier
                                     try {
                                         val getTypeMethod = volAny::class.java.getMethod("getType")
                                         volMap["type"] = getTypeMethod.invoke(volAny)
@@ -928,7 +913,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                                         val descriptionMethod = volAny::class.java.getMethod("getDescription")
                                         volMap["description"] = descriptionMethod.invoke(volAny)
                                     } catch (e: Exception) {}
-                                    // 获取卷的路径
+                                    // Get the volume path
                                     try {
                                         val getDirectoryMethod = volAny::class.java.getMethod("getDirectory")
                                         val dir = getDirectoryMethod.invoke(volAny) as File?
@@ -983,7 +968,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                         }
                     }
                 }
-                // 直接用 Java File API 访问原始路径（绕开 shell，在 app 进程内执行）
+                // Access the raw path directly with the Java File API (bypasses the shell and runs inside the app process)
                 "listRawPath" -> {
                     val rawPathArg = call.argument<String>("path") ?: ""
                     executor.execute {
@@ -1061,17 +1046,17 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 }
                             }
 
-                            // 优先解析文件原始真实路径，避免复制到应用私有缓存（占用额外空间、且“打开所在位置”会错乱）。
-                            // 两条解析路径：
-                            //  ① DocumentsContract：外部存储文档 URI（其它文件管理器分享的
-                            //     content://com.android.externalstorage.documents/...）可从
-                            //     document id 精确反解出 /storage/emulated/0/... 路径，
-                            //     MediaStore 的 DATA 列对这类 provider 常返回 null；
-                            //  ② MediaStore DATA 列：媒体库 URI 的经典路径。
-                            // 解析结果可读 ⇒ 直接用；不可读但路径明确（典型：Android/data，
-                            // MANAGE_EXTERNAL_STORAGE 也过不了 FUSE）⇒ 标记 restricted，
-                            // 由 Dart 决定「定位」走受限目录通道、「打开」才按需复制；
-                            // 解析不到（WhatsApp 等私有 provider）⇒ 复制进 cache。
+                            // Resolve the original real path first, avoiding a copy into the app's private cache (which wastes space and breaks “open containing location”).
+                            // Two resolution paths:
+                            // ① DocumentsContract: external-storage document URIs (shared by other file managers as
+                            //    content://com.android.externalstorage.documents/...) can be
+                            //    mapped precisely from the document id to a /storage/emulated/0/... path,
+                            //    whereas the MediaStore DATA column often returns null for this provider;
+                            // ② MediaStore DATA column: the classic path for media-library URIs.
+                            // If the resolved result is readable ⇒ use it directly; if unreadable but the path is explicit (typically Android/data,
+                            // where even MANAGE_EXTERNAL_STORAGE cannot get past FUSE) ⇒ mark it restricted,
+                            // and let Dart decide: “locate” uses the restricted-directory channel, while “open” copies on demand;
+                            // if it cannot be resolved (private providers such as WhatsApp) ⇒ copy into cache.
                             var realPath: String? = null
                             try {
                                 realPath = resolveExternalStorageDocument(uri)
@@ -1123,7 +1108,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 runOnUiThread { result.success(res) }
                             }
                         } catch (se: SecurityException) {
-                            // 分享方未授予读取权限：无需尝试复制，直接提示用户
+                            // The sharer did not grant read permission: no point trying to copy; tell the user directly
                             runOnUiThread { result.error("NO_PERMISSION", se.message, null) }
                         } catch (e: Exception) {
                             e.printStackTrace()
@@ -1132,8 +1117,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
 
-                // 受限目录（Android/data 等）下用户选择「打开」时的按需复制：
-                // resolveContentUri 对 restricted 路径不落盘，只有真正要打开内容时才复制。
+                // On-demand copy when the user chooses “open” under a restricted directory (Android/data, etc.):
+                // resolveContentUri does not write restricted paths to disk; copying happens only when the content is actually opened.
                 "copyContentUriToCache" -> {
                     val uriString = call.argument<String>("uri") ?: ""
                     executor.execute {
@@ -1288,7 +1273,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                             addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        // 优先指定系统包安装器，避免多安装器设备弹出"打开方式"选择器
+                        // Prefer the system package installer to avoid the “Open with” chooser on devices with multiple installers
                         val resolveInfos = packageManager.queryIntentActivities(intent, 0)
                         val systemInstaller = resolveInfos.firstOrNull {
                             it.activityInfo.packageName in setOf(
@@ -1324,17 +1309,17 @@ class MainActivity : AudioServiceFragmentActivity() {
                     val iconAlias = call.argument<String>("alias") ?: "com.n1g31.z3nf113.MainActivityDefault"
                     executor.execute {
                         try {
-                            // 候选别名 = 硬编码兜底名单 ∪ 动态枚举到的本包 activity-alias。
-                            // ⚠️ 历史事故（2026-09-27）：新增 4 个备选图标时只改了 Dart 映射与
-                            //    AndroidManifest，漏了这份名单 ⇒ 切到新图标时循环里没有任何一项
-                            //    命中目标，于是**全部 alias 被 DISABLED**（含 MainActivityDefault）
-                            //    ⇒ 应用再无任何桌面入口，点图标只能进「应用详情」页，只能重装。
-                            //    动态枚举让 AndroidManifest 成为唯一真源，以后新增图标不必改这里。
+                            // Candidate aliases = hardcoded fallback list ∪ activity-alias entries enumerated dynamically for this package.
+                            // ⚠️ Past incident (2026-09-27): when 4 alternate icons were added, only the Dart mapping and
+                            //    AndroidManifest were updated, and this list was missed ⇒ when switching to a new icon, no entry in the loop
+                            //    matched the target, so **every alias was DISABLED** (including MainActivityDefault)
+                            //    ⇒ the app had no launcher entry at all; tapping the icon only opened “App info”, and reinstalling was the only fix.
+                            //    Dynamic enumeration makes AndroidManifest the single source of truth, so future icons need no change here.
                             val candidates = LinkedHashSet<String>(legacyIconAliases())
                             candidates.addAll(declaredLauncherAliases())
 
-                            // 目标 alias 未声明 ⇒ 直接失败，**绝不执行 disable**：
-                            // 宁可这一次切换无效，也不能把启动入口全关掉。
+                            // Target alias is not declared ⇒ fail immediately, **never run disable**:
+                            // better for this switch to do nothing than to turn off every launch entry.
                             if (!candidates.contains(iconAlias)) {
                                 runOnUiThread {
                                     result.error(
@@ -1346,8 +1331,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 return@execute
                             }
 
-                            // 顺序：先把目标打开，再关掉其余的。这样即使中途异常或进程被杀，
-                            // 应用也一定还有可用的桌面入口。
+                            // Order: enable the target first, then disable the rest. This way, even if an exception occurs or the process is killed midway,
+                            // the app always retains a usable launcher entry.
                             packageManager.setComponentEnabledSetting(
                                 ComponentName(packageName, iconAlias),
                                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
@@ -1362,16 +1347,16 @@ class MainActivity : AudioServiceFragmentActivity() {
                                         PackageManager.DONT_KILL_APP
                                     )
                                 } catch (e: Exception) {
-                                    // 单个组件失败不影响其余，更不会影响已经打开的入口。
+                                    // A single component failure does not affect the others, and certainly not the entry that is already enabled.
                                     e.printStackTrace()
                                 }
                             }
 
-                            // —— 回读核验（防御部分 ROM 的 PackageManager 异步滞后/竞态）——
-                            // 目标必须处于 ENABLED，其余候选（含 MainActivityDefault）必须处于
-                            // DISABLED。不一致说明本轮设置没有全部落盘，自动重试一轮；
-                            // 重试后仍不一致 ⇒ 报错回滚（Dart 侧恢复旧图标），避免桌面出现
-                            // 「新图标 + 旧图标」并存的状态。
+                            // —— Read-back verification (guards against asynchronous lag/races in some ROMs' PackageManager) ——
+                            // The target must be ENABLED, and every other candidate (including MainActivityDefault) must be
+                            // DISABLED. A mismatch means this round's settings were not all persisted; retry once automatically;
+                            // if it still mismatches after the retry ⇒ report an error and roll back (Dart restores the old icon), avoiding a launcher state with
+                            // “new icon + old icon” side by side.
                             fun iconEnabled(a: String): Boolean =
                                 packageManager.getComponentEnabledSetting(
                                     ComponentName(packageName, a)
@@ -1392,7 +1377,7 @@ class MainActivity : AudioServiceFragmentActivity() {
 
                             var verified = iconEnabled(iconAlias) && othersDisabled()
                             if (!verified) {
-                                // 重试一轮：目标 ENABLED、其余 DISABLED（与首次相同顺序）。
+                                // Retry once: target ENABLED, all others DISABLED (same order as the first attempt).
                                 packageManager.setComponentEnabledSetting(
                                     ComponentName(packageName, iconAlias),
                                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
@@ -1451,16 +1436,16 @@ class MainActivity : AudioServiceFragmentActivity() {
                 "generateMediaThumbnail" -> {
                     val filePath = call.argument<String>("filePath") ?: ""
                     val isVideo = call.argument<Boolean>("isVideo") ?: false
-                    // ⚠️ 走**专用**的固定线程池，而不是共享的 newCachedThreadPool：
+                    // ⚠️ Use a **dedicated** fixed thread pool, not the shared newCachedThreadPool:
                     //
-                    // 缩略图解码是全分辨率操作（见 [decodeThumbnailBytes]），单次可产生
-                    // 8~33MB 的位图。共享池是无上限的 newCachedThreadPool，几十个视频
-                    // 同时要缩略图就会并发几十个全分辨率解码 ⇒ 原生堆几百 MB ⇒
-                    // Android 回调 onTrimMemory ⇒ Dart 侧清空三个缓存 ⇒ 所有缩略图
-                    // **重新解码** ⇒ 再来一轮（正反馈死循环，也是「始终排查不出原因」
-                    // 的根源之一）。
+                    // Thumbnail decoding is a full-resolution operation (see [decodeThumbnailBytes]); a single decode can produce
+                    // an 8–33 MB bitmap. The shared pool is an unbounded newCachedThreadPool, so dozens of videos
+                    // requesting thumbnails at once means dozens of concurrent full-resolution decodes ⇒ hundreds of MB on the native heap ⇒
+                    // Android calls back onTrimMemory ⇒ Dart clears its three caches ⇒ every thumbnail
+                    // is **re-decoded** ⇒ the cycle repeats (a positive-feedback loop and one of the reasons “the cause is never found”
+                    // in the first place).
                     //
-                    // 固定 3 线程把并发钉死；排队的任务只是 Runnable，不占线程栈。
+                    // Pinning it to 3 threads caps concurrency; queued tasks are just Runnables and do not occupy thread stacks.
                     thumbnailExecutor.execute {
                         try {
                             val bytes = decodeThumbnailBytes(filePath, isVideo)
@@ -1472,9 +1457,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "addHomeScreenShortcut" -> {
-                    // 把用户「导入的图片」作为桌面快捷方式图标钉到桌面。
-                    // 返回字符串（added / cancelled / unsupported / error），方便 Dart 区分
-                    // 「用户取消」与「启动器不支持」，不再像旧实现那样无条件谎报成功。
+                    // Pin the user's “imported image” to the home screen as a shortcut icon.
+                    // Returns a string (added / cancelled / unsupported / error) so Dart can distinguish
+                    // “user cancelled” from “launcher unsupported”, instead of unconditionally reporting success like the old implementation.
                     val pathArg = call.argument<String>("path")
                     executor.execute {
                         val iconFile = if (!pathArg.isNullOrEmpty()) {
@@ -1482,7 +1467,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                         } else {
                             File(applicationContext.filesDir, "custom_icons/custom_app_icon.png")
                         }
-                        // 注意：不用 result.error，异常也回传字符串，Dart 侧只需处理一种类型
+                        // Note: do not use result.error; exceptions also return a string, so Dart only handles one type
                         if (!iconFile.exists()) {
                             runOnUiThread { result.success("error") }
                             return@execute
@@ -1496,9 +1481,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                         runOnUiThread {
                             try {
                                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                                    // Android 8.0 以下没有 ShortcutManager；旧的
-                                    // INSTALL_SHORTCUT 广播在 8.0+ 已被 Launcher 移除接收器，
-                                    // 这里如实上报不支持，不再伪造成功。
+                                    // ShortcutManager does not exist below Android 8.0; the old
+                                    // INSTALL_SHORTCUT broadcast receiver has been removed by launchers on 8.0+,
+                                    // so report unsupported truthfully instead of faking success.
                                     result.success("unsupported")
                                     return@runOnUiThread
                                 }
@@ -1508,19 +1493,19 @@ class MainActivity : AudioServiceFragmentActivity() {
                                     return@runOnUiThread
                                 }
                                 if (pendingShortcutResult != null) {
-                                    // 上一次请求还没收尾，先结束它，避免 Dart 侧永久挂起
+                                    // The previous request has not finished yet; end it first so the Dart side never hangs forever
                                     finishIconPin(shortcut = true, value = "cancelled")
                                 }
 
-                                // 换图后同步刷新已添加的 1×1 小组件
+                                // After changing the image, refresh any 1×1 widgets that were already added
                                 Z3nF113IconWidgetProvider.refreshAll(this@MainActivity)
 
                                 val launchIntent = Intent(this@MainActivity, MainActivity::class.java).apply {
                                     action = Intent.ACTION_MAIN
                                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                                 }
-                                // API 26+ 用自适应位图，避免启动器把普通位图当成「老旧图标」
-                                // 再加一层白色底板并缩小；失败则回退普通位图。
+                                // On API 26+, use an adaptive bitmap so launchers do not treat a plain bitmap as a “legacy icon”
+                                // and add a white background layer with padding; on failure, fall back to a plain bitmap.
                                 val icon = try {
                                     Icon.createWithAdaptiveBitmap(bitmap)
                                 } catch (e: Exception) {
@@ -1534,13 +1519,13 @@ class MainActivity : AudioServiceFragmentActivity() {
                                     .build()
 
                                 pendingShortcutResult = result
-                                // successCallback：只有用户真的点了「添加」才会收到广播
+                                // successCallback: broadcast is received only when the user actually taps “Add”
                                 shortcutManager.requestPinShortcut(
                                     shortcutInfo,
                                     iconPinCallback(ACTION_ICON_PIN_SHORTCUT, 1001).intentSender
                                 )
 
-                                // 超时兜底：用户取消 / 启动器无响应时如实上报 cancelled
+                                // Timeout fallback: report cancelled truthfully when the user cancels or the launcher does not respond
                                 val timeout = Runnable { finishIconPin(shortcut = true, value = "cancelled") }
                                 shortcutTimeout = timeout
                                 mainHandler.postDelayed(timeout, ICON_PIN_TIMEOUT_MS)
@@ -1555,9 +1540,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "requestPinIconWidget" -> {
-                    // 把「导入的图片」作为 1×1 启动小组件钉到桌面。
-                    // 小组件由启动器自己绘制，因此不受「主图标必须是编译期资源」的限制，
-                    // 且 AppWidget 在所有启动器上都可用（Shortcut 在部分 ROM 上会被禁）。
+                    // Pin the “imported image” to the home screen as a 1×1 launch widget.
+                    // The widget is drawn by the launcher itself, so it is not bound by “the main icon must be a compile-time resource”,
+                    // and AppWidget is available on all launchers (Shortcuts are disabled on some ROMs).
                     runOnUiThread {
                         try {
                             val widgetManager = AppWidgetManager.getInstance(this@MainActivity)
@@ -1571,7 +1556,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 finishIconPin(shortcut = false, value = "cancelled")
                             }
 
-                            // 先用最新图片刷新已存在的小组件，再请求钉新的
+                            // First refresh existing widgets with the latest image, then request pinning a new one
                             Z3nF113IconWidgetProvider.refreshAll(this@MainActivity)
 
                             val provider = ComponentName(this@MainActivity, Z3nF113IconWidgetProvider::class.java)
@@ -1597,24 +1582,24 @@ class MainActivity : AudioServiceFragmentActivity() {
                 "openWithChooser" -> {
                     val path = call.argument<String>("path") ?: ""
                     val mimeType = call.argument<String>("mimeType") ?: ""
-                    // 选择器标题由 Dart 侧按「应用内语言」传入（应用语言只作用于 Flutter 层，
-                    // 原生拿不到）。为空则交给系统使用其自带的本地化标题。
+                    // The chooser title is passed by Dart according to the “in-app language” (the app language only applies to the Flutter layer,
+                    // so native code cannot read it). If empty, let the system use its own localized title.
                     val chooserTitle = call.argument<String>("title")
-                    // 非空 = 「始终」记住的默认应用：显式按包名直开（不弹任何选择器）。
-                    // 为什么不交给系统解析器记默认：裸 ACTION_VIEW 在视频/音频/图片上普遍
-                    // 被系统**预置的默认应用**直接接管，用户根本没机会选第三方应用（2026-11-04）。
+                    // Non-empty = the default app remembered via “Always”: open it directly by package name (no chooser).
+                    // Why not let the system resolver remember the default: a bare ACTION_VIEW for video/audio/images is commonly
+                    // taken over directly by the system's **preconfigured default app**, leaving the user no chance to choose a third-party app (2026-11-04).
                     val targetPackage = call.argument<String>("packageName")
                     executor.execute {
                         try {
                             val intent = Intent(Intent.ACTION_VIEW)
                             val uri: Uri
                             if (path.startsWith("http://") || path.startsWith("https://")) {
-                                // HTTP(S) URL — 用于远程流式播放（VLC 等播放器可直接流式播放）
+                                // HTTP(S) URL — for remote streaming playback (players such as VLC can stream directly)
                                 uri = Uri.parse(path)
                             } else if (path.startsWith("content://")) {
                                 uri = Uri.parse(path)
                             } else {
-                                // 本地文件路径 — 通过 FileProvider 转换为 content:// URI
+                                // Local file path — converted to a content:// URI via FileProvider
                                 val file = File(path)
                                 if (!file.exists()) {
                                     runOnUiThread { result.error("FILE_NOT_FOUND", "File not found: $path", null) }
@@ -1633,13 +1618,13 @@ class MainActivity : AudioServiceFragmentActivity() {
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
                             if (!targetPackage.isNullOrEmpty()) {
-                                // 记住的默认应用：直开。应用已卸载等异常由下方 catch 返回错误，
-                                // Dart 侧会回退到系统选择器。
+                                // Remembered default app: open directly. Exceptions such as the app being uninstalled are caught below and returned as errors;
+                                // Dart then falls back to the system chooser.
                                 intent.setPackage(targetPackage)
                                 startActivity(intent)
                             } else {
-                                // 使用 Intent.createChooser 强制弹出系统选择器
-                                // 即使已设默认应用也会弹出，让用户从所有可用应用中选择
+                                // Use Intent.createChooser to force the system chooser to appear
+                                // It appears even when a default app is set, letting the user choose from all available apps
                                 val chooser = Intent.createChooser(intent, chooserTitle).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
@@ -1653,14 +1638,14 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "getOpenWithApps" -> {
-                    // 查询可打开给定 MIME 的外部应用（供「始终+外部」的应用内选择列表）。
-                    // 应用本身已声明 QUERY_ALL_PACKAGES，Android 11+ 也能查到完整列表。
+                    // Query external apps that can open the given MIME type (for the in-app “Always + external” selection list).
+                    // The app already declares QUERY_ALL_PACKAGES, so the full list is visible on Android 11+.
                     //
-                    // issue #33 反馈：只按 mimeType 查询会漏掉 intent-filter 里
-                    // 声明了 data scheme（content/file）的应用（如 NextPlayer）——
-                    // queryIntentActivities 匹配时 intent 无 scheme 则带 scheme 的
-                    // filter 不命中。此处做三次查询（仅 type / file:// / content://）
-                    // 后按包名合并去重，覆盖全部声明方式。
+                    // issue #33 report: querying only by mimeType misses apps whose intent-filter
+                    // declares a data scheme (content/file) (such as NextPlayer) —
+                    // when queryIntentActivities matches, an intent without a scheme will not hit
+                    // a filter that has a scheme. Here we do three queries (type only / file:// / content://)
+                    // and then merge/deduplicate by package name, covering every declaration style.
                     val mimeType = call.argument<String>("mimeType") ?: ""
                     val filePath = call.argument<String>("path") ?: ""
                     executor.execute {
@@ -1689,18 +1674,18 @@ class MainActivity : AudioServiceFragmentActivity() {
                                 }
                             }
                             val apps = ArrayList<Map<String, Any>>()
-                            // 同一包名只保留一个（上面三次查询已按包名合并去重）
+                            // Keep only one entry per package name (the three queries above already merged/deduplicated by package name)
                             for (ri in infos.values) {
                                 val pkg = ri.activityInfo.packageName
-                                // 跳过本应用：列表第一项由下方固定插入（弹窗默认勾选）
+                                // Skip this app: the first item is inserted below explicitly (checked by default in the dialog)
                                 if (pkg == packageName) continue
                                 val label = try {
                                     ri.loadLabel(pm)?.toString()
                                 } catch (_: Exception) { null } ?: pkg
                                 val isSystem = (ri.activityInfo.applicationInfo.flags
                                         and ApplicationInfo.FLAG_SYSTEM) != 0
-                                // 应用图标渲染成 96px PNG：Dart 侧列表要显示真实图标
-                                // （参考 ES 文件管理器「选择」弹窗样式）
+                                // Render app icons as 96 px PNGs: the Dart-side list needs to show real icons
+                                // (modeled on the ES File Explorer “Choose” dialog style)
                                 val iconBytes = try {
                                     val drawable = ri.loadIcon(pm)
                                     val size = 96
@@ -1725,15 +1710,15 @@ class MainActivity : AudioServiceFragmentActivity() {
                                     )
                                 )
                             }
-                            // 第三方在前、系统应用在后，组内按标签排序，常用选择更靠上
+                            // Third-party apps first, system apps after; sort by label within each group so common choices appear higher
                             apps.sortWith(
                                 compareBy(
                                     { if (it["isSystem"] as Boolean) 1 else 0 },
                                     { (it["label"] as String).lowercase() },
                                 )
                             )
-                            // 本应用固定为第一项（弹窗默认勾选），带真实应用图标。
-                            // ⚠️ 必须在排序之后插入，否则会被排到第三方应用中间。
+                            // This app is always the first item (checked by default in the dialog) with its real app icon.
+                            // ⚠️ It must be inserted after sorting; otherwise it ends up in the middle of the third-party apps.
                             val selfIcon = try {
                                 val drawable = pm.getApplicationIcon(packageName)
                                 val size = 96
@@ -1803,16 +1788,16 @@ class MainActivity : AudioServiceFragmentActivity() {
                             if (!destFile.parentFile?.exists()!!) {
                                 destFile.parentFile?.mkdirs()
                             }
-                            // 使用 cp 命令复制，比 Java I/O 更快更可靠
+                            // Copy with the cp command; faster and more reliable than Java I/O
                             val process = ProcessBuilder("cp", source, dest).start()
-                            // 用兼容实现替代 waitFor(long, TimeUnit)：后者是 API 26 方法，
-                            // 在 API 25 设备上抛 NoSuchMethodError 导致线程池线程崩溃。
+                            // Use a compatible implementation instead of waitFor(long, TimeUnit): the latter is an API 26 method,
+                            // and on API 25 devices it throws NoSuchMethodError, crashing the thread-pool thread.
                             val completed = waitForProcessCompat(process, 10 * 60 * 1000L)
                             if (completed && process.exitValue() == 0) {
                                 runOnUiThread { result.success(true) }
                             } else {
                                 process.destroyForcibly()
-                                // 降级到 Java I/O
+                                // Fall back to Java I/O
                                 try {
                                     sourceFile.inputStream().use { input ->
                                         destFile.outputStream().use { output ->
@@ -1899,14 +1884,14 @@ class MainActivity : AudioServiceFragmentActivity() {
                         result.error("ACTIVITY_NOT_FOUND", "No application found to handle folder selection: ${e.message}", null)
                     }
                 }
-                // 请求 SAF 权限并定位到指定路径（如 Android/data）
-                // 通过 EXTRA_INITIAL_URI 让系统文件选择器直接定位到目标目录
+                // Request SAF permission and navigate to the specified path (such as Android/data)
+                // Use EXTRA_INITIAL_URI so the system file picker opens directly at the target directory
                 "requestSafWithInitialUri" -> {
                     safPermissionResult = result
                     try {
                         val initialDocId = call.argument<String>("initialDocId") ?: "primary:Android/data"
                         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                        // 设置初始 URI，让系统文件选择器打开时直接定位到 Android/data
+                        // Set the initial URI so the system file picker opens directly at Android/data
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             val initialUri = DocumentsContract.buildDocumentUri(
                                 "com.android.externalstorage.documents",
@@ -1994,8 +1979,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "createDocumentFile" -> {
-                    // 在 SAF 已授权树内创建空文件（等同于 touch），用于其它应用
-                    // Android/{data,obb} 下纯 Shizuku(shell uid 2000) 经 FUSE 无写权限的场景。
+                    // Create an empty file inside an SAF-authorized tree (equivalent to touch), for other apps
+                    // in the Android/{data,obb} case where pure Shizuku (shell uid 2000) has no write permission through FUSE.
                     val rootUriStr = call.argument<String>("rootUri") ?: ""
                     val parentUriStr = call.argument<String>("parentUri") ?: ""
                     val name = call.argument<String>("name") ?: "file"
@@ -2070,9 +2055,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                             val docId = DocumentsContract.getDocumentId(Uri.parse(uriStr))
                             val docUri = DocumentsContract.buildDocumentUriUsingTree(rootUri, docId)
                             val localFile = File(localPath)
-                            // 递归下载：文件直接 copy 字节，目录递归其子项（任意深度）。
-                            // 用于纯 Shizuku 下压缩位于其它应用 Android/{data,obb} 内的源文件
-                            // —— dart:io 读不到内容，必须走 ContentResolver。
+                            // Recursive download: copy file bytes directly, and recurse into directory children (any depth).
+                            // Used under pure Shizuku to compress source files located inside another app's Android/{data,obb}
+                            // — dart:io cannot read the contents, so ContentResolver must be used.
                             fun recurse(cr: ContentResolver, baseUri: Uri, nodeDocId: String, outFile: File) {
                                 val nodeUri = DocumentsContract.buildDocumentUriUsingTree(baseUri, nodeDocId)
                                 val cursor = cr.query(nodeUri, arrayOf(
@@ -2234,8 +2219,8 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 原地加密目录实时监听（新文件自动加密）：Dart 下发监听表，
-        // 原生 FileObserver 事件经 CryptWatchForegroundService.eventChannel 回传 Dart。
+        // Real-time monitoring of in-place encrypted directories (new files are auto-encrypted): Dart sends the watch list,
+        // and native FileObserver events are sent back to Dart via CryptWatchForegroundService.eventChannel.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/crypt_watch").apply {
             CryptWatchForegroundService.eventChannel = this
             setMethodCallHandler { call, rawResult ->
@@ -2243,14 +2228,14 @@ class MainActivity : AudioServiceFragmentActivity() {
                 when (call.method) {
                     "start" -> {
                         val paths = call.argument<List<String>>("paths") ?: emptyList()
-                        // ⚠️ 2026-10-03 修复：此前漏传 pendingPaths ⇒ Service 端
-                        // getStringArrayExtra("pendingPaths") 恒为 null ⇒ pending 监听
-                        // 从未注册 ⇒ 相机重建的同名明文目录（merge 后被删再重建）运行中
-                        // 永远无人监听，只有重启时的 catch-up 兜底才会合并。
+                        // ⚠️ Fixed 2026-10-03: pendingPaths was previously not passed ⇒ on the Service side
+                        // getStringArrayExtra("pendingPaths") was always null ⇒ the pending watcher
+                        // was never registered ⇒ a same-named plaintext directory recreated by the camera (deleted and recreated after merge) had
+                        // no watcher while running, and only the catch-up fallback on restart would merge it.
                         val pendingPaths =
                             call.argument<List<String>>("pendingPaths") ?: emptyList()
-                        val title = call.argument<String>("title") ?: "Z3nF113 自动加密"
-                        val contentText = call.argument<String>("contentText") ?: "正在保护已加密目录"
+                        val title = call.argument<String>("title") ?: "Z3nF113 Auto Encrypt"
+                        val contentText = call.argument<String>("contentText") ?: "Protecting encrypted directory"
                         try {
                             val intent = Intent(this@MainActivity, CryptWatchForegroundService::class.java).apply {
                                 putExtra("action", "start")
@@ -2330,9 +2315,9 @@ class MainActivity : AudioServiceFragmentActivity() {
             when (call.method) {
                 "openManageExternalStorageSettings" -> {
                     try {
-                        // 直接跳转到本应用的所有文件访问权限详情页
-                        // 使用 ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION + package URI，
-                        // 而不是 ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION（后者显示所有应用列表）
+                        // Jump directly to this app's All files access permission details page
+                        // Use ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION + a package URI,
+                        // rather than ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION (which shows the list of all apps)
                         val intent = Intent(
                             android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
                             Uri.parse("package:${packageName}")
@@ -2342,7 +2327,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                         startActivity(intent)
                         result.success(true)
                     } catch (e: Exception) {
-                        // 备用方案1：打开所有应用列表页面
+                        // Fallback 1: open the all-apps list page
                         try {
                             val intent = Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -2350,7 +2335,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             startActivity(intent)
                             result.success(true)
                         } catch (e2: Exception) {
-                            // 备用方案2：打开应用详情设置页
+                            // Fallback 2: open the app details settings page
                             try {
                                 val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                                     data = Uri.parse("package:${packageName}")
@@ -2365,11 +2350,11 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "isManageExternalStorageGranted" -> {
-                    // 使用原生 Android API 直接检查权限，绕过 permission_handler 的缓存问题
+                    // Check the permission directly with native Android APIs, bypassing permission_handler's caching issues
                     val granted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         android.os.Environment.isExternalStorageManager()
                     } else {
-                        // Android 10 及以下不需要 MANAGE_EXTERNAL_STORAGE
+                        // Android 10 and below do not need MANAGE_EXTERNAL_STORAGE
                         true
                     }
                     result.success(granted)
@@ -2390,7 +2375,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             val username = call.argument<String>("username") ?: ""
                             val password = call.argument<String>("password") ?: ""
                             val domain = call.argument<String>("domain") ?: ""
-                            // 逐连接 SOCKS5 代理（访问虚拟内网里的 SMB 服务器）
+                            // Per-connection SOCKS5 proxy (to reach SMB servers on a virtual private network)
                             val proxyHost = call.argument<String>("proxyHost")
                             val proxyPort = call.argument<Int>("proxyPort")
                             val proxyUsername = call.argument<String>("proxyUsername")
@@ -2415,8 +2400,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                             val res = smb.createDirectory(sessionId, path)
                             runOnUiThread { result.success(res) }
                         }
-                        // 共享枚举取证（issue #55）：根目录为空时 Dart 侧取这段
-                        // 文本落盘 + 反馈附件上传。只读内存，不触发枚举。
+                        // Share-enumeration forensics (issue #55): when the root directory is empty, the Dart side takes this
+                        // text, writes it to disk, and uploads it as a feedback attachment. Reads memory only; does not trigger enumeration.
                         "getShareEnumDiag" -> {
                             val sessionId = call.argument<String>("sessionId") ?: ""
                             val diag = smb.shareEnumDiag(sessionId)
@@ -2487,8 +2472,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                             runOnUiThread { result.success(p) }
                         }
                         "isAlive" -> {
-                            // 会话存活探测：应用切到后台后 Dart 侧不能只信自己的「已连接」标记，
-                            // 这里读 smbj Connection 的真实状态（SmbService.isAlive）。
+                            // Session liveness probe: after the app goes to the background, Dart cannot trust only its own “connected” flag;
+                            // this reads the real state of the smbj Connection (SmbService.isAlive).
                             val sessionId = call.argument<String>("sessionId") ?: ""
                             val alive = smb.isAlive(sessionId)
                             runOnUiThread { result.success(alive) }
@@ -2502,14 +2487,14 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 } catch (e: Throwable) {
                     e.printStackTrace()
-                    // ⚠️ Dart 侧的会话失效判定（isRemoteConnectionLostError）靠**错误
-                    // 消息文本**匹配关键词（"connection reset" / "Socket timeout" 等）。
-                    // SmbService 各处用自定义 Exception 包装 smbj 异常，底层错误只留在
-                    // cause 链里 —— 只回传 e.message 会把关键证据全部丢掉，快速失败类
-                    // 断连（RST/网络切换）在 Dart 侧匹配不到任何 marker，自动重建分支
-                    // 永远不触发，远程页面表现为「冻结」只能重启应用（2026-10-03 排查
-                    // 结论：云电脑 SMB 直连 vs 路由器子网代理的差异正是命中此坑）。
-                    // 这里把整条 cause 链的消息拍平进 message 一并回传。
+                    // ⚠️ The Dart-side session-loss check (isRemoteConnectionLostError) relies on **error
+                    // message text** matching keywords (“connection reset” / “Socket timeout”, etc.).
+                    // SmbService wraps smbj exceptions in custom Exceptions everywhere, so the underlying error remains only in
+                    // the cause chain — returning only e.message throws away all the key evidence, and fast-fail
+                    // disconnects (RST/network switch) match no marker on the Dart side, so the automatic-reconnect branch
+                    // never triggers and the remote page appears “frozen” until the app is restarted (2026-10-03 investigation
+                    // conclusion: the difference between cloud-PC direct SMB and router subnet proxy was exactly this pitfall).
+                    // Here the messages of the entire cause chain are flattened into message and returned together.
                     val sb = StringBuilder(e.message ?: e.toString())
                     var curCause = e.cause
                     while (curCause != null) {
@@ -2522,11 +2507,11 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 原生 SSH/SFTP 通道（JSch，硬件加速加解密）
+        // Native SSH/SFTP channel (JSch, hardware-accelerated encryption/decryption)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/sftpNative").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             val ssh = SshSftpService.instance
-            // 注入私有目录供 TOFU known_hosts 使用（首次记录主机指纹，之后防 MITM）
+            // Inject a private directory for TOFU known_hosts (records the host fingerprint on first use, then prevents MITM)
             if (ssh.appFilesDir == null) {
                 ssh.appFilesDir = applicationContext.filesDir
             }
@@ -2540,7 +2525,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             val password = call.argument<String>("password") ?: ""
                             val sshKeyPath = call.argument<String>("sshKeyPath")
                             val sshKeyPassword = call.argument<String>("sshKeyPassword")
-                            // 逐连接 SOCKS5 代理（访问虚拟内网里的 SFTP 服务器）。
+                            // Per-connection SOCKS5 proxy (to reach SFTP servers on a virtual private network).
                             val proxyHost = call.argument<String>("proxyHost")
                             val proxyPort = call.argument<Int>("proxyPort")
                             val proxyUsername = call.argument<String>("proxyUsername")
@@ -2609,8 +2594,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                             runOnUiThread { result.success(ok) }
                         }
                         "isAlive" -> {
-                            // 会话存活探测：应用切到后台后 Dart 侧不能只信自己的「已连接」标记，
-                            // 这里读 JSch Session 的真实状态（SshSftpService.isAlive）。
+                            // Session liveness probe: after the app goes to the background, Dart cannot trust only its own “connected” flag;
+                            // this reads the real state of the JSch Session (SshSftpService.isAlive).
                             val sessionId = call.argument<String>("sessionId") ?: ""
                             val alive = ssh.isAlive(sessionId)
                             runOnUiThread { result.success(alive) }
@@ -2650,23 +2635,23 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 桌面歌词悬浮窗服务
+        // Desktop lyrics overlay service
         DesktopLyricService.register(this, flutterEngine.dartExecutor.binaryMessenger)
 
-        // 快传 WiFi Direct (P2P) 原生封装：设备发现/连接/GO IP
+        // Quick-share WiFi Direct (P2P) native wrapper: device discovery/connection/GO IP
         QuickTransferP2pPlugin.register(this, flutterEngine.dartExecutor.binaryMessenger)
 
-        // 全屏视频 edge-to-edge：让视频画面延伸到系统手势导航区，消除左侧固定黑边。
-        // 普通页面仍由 Flutter SafeArea 处理避让；仅视频全屏时启用。
+        // Full-screen video edge-to-edge: extend the video into the system gesture-navigation area, removing the fixed black bar on the left.
+        // Normal pages still rely on Flutter SafeArea for insets; this is enabled only for full-screen video.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/edge_to_edge").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             try {
                 val window = window
                 if (call.method == "enable") {
-                    // 关键：允许窗口延伸进刘海/挖孔区域。默认 default 模式在横屏下
-                    // 会强制 letterbox（摄像头整条侧边留黑），且黑边画在窗口外，
-                    // FLAG_LAYOUT_NO_LIMITS / setDecorFitsSystemWindows 均无法覆盖，
-                    // 必须显式设置 cutout mode 才能铺满全屏。
+                    // Key point: allow the window to extend into the notch/cutout area. In landscape, the default mode
+                    // forces letterboxing (leaving a black strip along the entire camera side), and the black bar is drawn outside the window,
+                    // so neither FLAG_LAYOUT_NO_LIMITS nor setDecorFitsSystemWindows can override it;
+                    // cutout mode must be set explicitly to fill the screen.
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         val attrs = window.attributes
                         attrs.layoutInDisplayCutoutMode =
@@ -2674,7 +2659,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                         window.attributes = attrs
                     }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        // Android 11+：WindowInsetsController 控制 behavior
+                        // Android 11+: WindowInsetsController controls behavior
                         window.setDecorFitsSystemWindows(false)
                         val controller = window.insetsController
                         if (controller != null) {
@@ -2693,7 +2678,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                     result.success(true)
                 } else if (call.method == "disable") {
-                    // 退出全屏：恢复默认 cutout 避让（交还系统处理）。
+                    // Exit full screen: restore default cutout handling (hand it back to the system).
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         val attrs = window.attributes
                         attrs.layoutInDisplayCutoutMode =
@@ -2741,7 +2726,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                     val progress = call.argument<Int>("progress") ?: 0
                     val max = call.argument<Int>("max") ?: 100
                     val indeterminate = call.argument<Boolean>("indeterminate") ?: false
-                    // 通知动作按钮文案由 Dart 侧按应用内语言传入（原生无 locale 变体资源）
+                    // Notification action button labels are passed by Dart in the in-app language (native has no locale-specific resources)
                     val openLabel = call.argument<String>("openLabel") ?: "Open"
                     val cancelLabel = call.argument<String>("cancelLabel") ?: "Cancel"
 
@@ -2798,17 +2783,17 @@ class MainActivity : AudioServiceFragmentActivity() {
                     result.success(true)
                 }
                 "checkAudioChannelStatus" -> {
-                    // 检查 audio_service 的通知渠道是否被禁用
-                    // 返回 Map: {"enabled": bool, "importance": int, "exists": bool}
-                    // 注意：必须使用 audio_service 实际创建的渠道 id（与 main.dart
-                    // AudioServiceConfig.androidNotificationChannelId 以及 fork 内
-                    // createChannel 创建的渠道保持一致），旧 id "com.sequl.zenfile.audio"
-                    // 已被 fork 主动删除，检查它会恒定返回 exists=false 并误报"通知被屏蔽"。
+                    // Check whether the audio_service notification channel is disabled
+                    // Returns a Map: {"enabled": bool, "importance": int, "exists": bool}
+                    // Note: must use the channel id actually created by audio_service (consistent with
+                    // AudioServiceConfig.androidNotificationChannelId in main.dart and the channel
+                    // created by createChannel in the fork); the old id "com.sequl.zenfile.audio"
+                    // was deliberately removed by the fork, so checking it always returns exists=false and falsely reports "notifications blocked".
                     val audioChannelId = "com.n1g31.z3nf113.audio.v2"
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         val channel = notificationManager.getNotificationChannel(audioChannelId)
                         if (channel == null) {
-                            // 渠道不存在，audio_service 可能尚未创建
+                            // Channel does not exist; audio_service may not have created it yet
                             result.success(mapOf("exists" to false, "enabled" to false, "importance" to -1))
                         } else {
                             val importance = channel.importance
@@ -2816,7 +2801,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             result.success(mapOf("exists" to true, "enabled" to enabled, "importance" to importance))
                         }
                     } else {
-                        // Android < 8.0 没有通知渠道概念，总是返回启用
+                        // Android < 8.0 has no notification-channel concept; always report enabled
                         result.success(mapOf("exists" to true, "enabled" to true, "importance" to 3))
                     }
                 }
@@ -2824,10 +2809,10 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 媒体/文件索引通道：直接查询系统 MediaStore.Files（全量文件索引表），
-        // 用于文档/压缩包/安装包/下载等分类，避免全盘递归扫描导致大存储卡顿。
-        // 参考主流文件管理器：其分类即由 ProtocolTypeMediaStore 协议经
-        // MediaStore.Files 按 media_type 查询得到，故在大存储下不卡、分类永远完整。
+        // Media/file index channel: query the system MediaStore.Files directly (the full file index table),
+        // used for categories such as documents/archives/packages/downloads, avoiding full-disk recursive scans that cause jank on large storage.
+        // Following mainstream file managers: their categories come from the ProtocolTypeMediaStore protocol via
+        // MediaStore.Files queried by media_type, so they stay smooth on large storage and categories are always complete.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/media_store").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             when (call.method) {
@@ -2850,7 +2835,7 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 电池优化与唤醒锁通道：后台播放时防止系统休眠/杀进程
+        // Battery-optimization and wake-lock channel: prevents system sleep/process kills during background playback
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/power_manager").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             when (call.method) {
@@ -2894,15 +2879,15 @@ class MainActivity : AudioServiceFragmentActivity() {
                     }
                 }
                 "releaseWakeLock" -> {
-                    // WakeLock 在 acquire 时未保存引用，audio_service 内部已管理前台服务
-                    // 此方法仅作兼容占位
+                    // The WakeLock reference is not saved on acquire; audio_service already manages the foreground service internally
+                    // This method is only a compatibility placeholder
                     result.success(true)
                 }
                 else -> result.notImplemented()
             }
         }
 
-        // APK 编辑器通道：读取/修改 APK 的 AndroidManifest.xml
+        // APK editor channel: read/modify an APK's AndroidManifest.xml
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/apk_editor").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             when (call.method) {
@@ -2941,9 +2926,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                 "isApkEditorSupported" -> {
                     result.success(true)
                 }
-                // 批量判定安装包文件的安装状态（供文件浏览器 / 分类页在安装包
-                // 图标下方显示「已安装 / 未安装」标识）。返回值：path -> 1已安装 / 0未安装 / -1无法判定。
-                // 严格口径（包名 + 版本号 + 架构）与全部实现见 InstallStatusResolver.kt。
+                // Batch-determine the install status of package files (so the file browser / category page can show
+                // an “Installed / Not installed” badge under the package icon). Returns: path -> 1 installed / 0 not installed / -1 unknown.
+                // The strict criteria (package name + version + architecture) and the full implementation are in InstallStatusResolver.kt.
                 "getInstallStatus" -> {
                     executor.execute {
                         try {
@@ -2966,11 +2951,11 @@ class MainActivity : AudioServiceFragmentActivity() {
                             val versionCode = call.argument<Int>("versionCode")
                             val versionName = call.argument<String>("versionName")
 
-                            // 复制 APK 到输出路径
+                            // Copy the APK to the output path
                             File(sourceApk).copyTo(File(outputPath), overwrite = true)
 
-                            // 使用 aapt 修改 manifest（需要 root 或系统权限）
-                            // 简化版：仅修改 minSdk/targetSdk 通过重新打包
+                            // Modify the manifest with aapt (requires root or system permission)
+                            // Simplified version: only modify minSdk/targetSdk by repackaging
                             val modified = modifyApkManifest(
                                 outputPath,
                                 minSdkVersion = minSdk,
@@ -2981,7 +2966,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                             if (modified) {
                                 runOnUiThread { result.success(outputPath) }
                             } else {
-                                runOnUiThread { result.error("EDIT_FAILED", "无法修改 APK manifest", null) }
+                                runOnUiThread { result.error("EDIT_FAILED", "Unable to modify APK manifest", null) }
                             }
                         } catch (e: Exception) {
                             runOnUiThread { result.error("ERROR", e.message, null) }
@@ -2992,7 +2977,7 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 音频均衡器通道：使用 Android 原生 Equalizer API
+        // Audio equalizer channel: uses the native Android Equalizer API
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_equalizer").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             when (call.method) {
@@ -3003,7 +2988,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                     try {
                         val audioSessionId = call.argument<Int>("audioSessionId") ?: 0
                         equalizer?.release()
-                        // 若 audioSessionId <= 0（media_kit 不暴露 session），尝试用输出混音会话（sessionId=0）
+                        // If audioSessionId <= 0 (media_kit does not expose the session), try the output mix session (sessionId=0)
                         val sid = if (audioSessionId > 0) audioSessionId else 0
                         equalizer = Equalizer(0, sid)
                         equalizer?.enabled = true
@@ -3111,110 +3096,7 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 音频频谱可视化通道：android.media.audiofx.Visualizer 挂在**本应用自己的
-        // 音频会话**上取【波形】（onWaveFormDataCapture：captureSize 字节 8bit
-        // 无符号、128 = 静音中心；Dart 侧自算 FFT 得到频谱——getFft 的字节格式
-        // 在部分机型上无法解出正常谱形，故弃用）。会话号由 mpv 的
-        // audiotrack-session-id 固定并广播（见 audio_session 通道与 MpvAoMode
-        // 文档），Visualizer 挂到同一个会话即读到**本应用正在播的声音**，因此：
-        // * 不需要 RECORD_AUDIO（不监听设备上其它声音），应用也不申请麦克风权限；
-        // * ⚠️ 必须拒绝 sessionId<=0：那会挂到全局输出混音（AudioSessionId 0），
-        //   需要录音权限与用户授权，本应用不走这条路径。
-        // 挂不上 / 会话无效时回传失败，Dart 侧回落到现有伪波形动画。
-        // 诊断：logcat 过滤 `Z3nF113Viz`（start/attach/首帧/每 100 帧采样）。
-        EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_visualizer_events")
-            .setStreamHandler(object : EventChannel.StreamHandler {
-                override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
-                    visualizerEventSink = events
-                }
-
-                override fun onCancel(arguments: Any?) {
-                    visualizerEventSink = null
-                }
-            })
-
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_visualizer").setMethodCallHandler { call, rawResult ->
-            val result = rawResult.replyOnce()
-            when (call.method) {
-                "start" -> {
-                    val sid = call.argument<Int>("audioSessionId") ?: 0
-                    if (sid <= 0) {
-                        Log.d(VIZ_TAG, "start rejected: sid<=0")
-                        result.error("invalid_session", "audioSessionId<=0", null)
-                        return@setMethodCallHandler
-                    }
-                    Log.d(VIZ_TAG, "start sid=$sid")
-                    try {
-                        visualizer?.release()
-                    } catch (_: Exception) {
-                    }
-                    visualizer = null
-                    // 挂在**本应用自己的会话**上（只读到我们自己出的声，无需
-                    // RECORD_AUDIO）。部分机型的 Visualizer 引擎可能初始化失败
-                    // （error -3 NO_INIT）；此时不降级到全局输出混音（需要录音
-                    // 权限），直接回传失败，Dart 侧回落伪波形动画。
-                    val viz = createVisualizer(sid)
-                    // 机型信息随结果回传（识别已知缺 Visualizer 引擎的 OEM 固件）。
-                    val device = "${android.os.Build.MANUFACTURER} " +
-                        "${android.os.Build.MODEL} API${android.os.Build.VERSION.SDK_INT}"
-                    if (viz == null) {
-                        // ⚠️ 不返回 error：把失败原因经 success 写回 Dart 落盘
-                        //（云电脑环境没有 logcat，error 的字符串经 PlatformException
-                        // 也能落盘，但拿不到 ownFailed/device 等分支信息）。
-                        result.success(mapOf(
-                            "attached" to false,
-                            "ownFailed" to true,
-                            "lastError" to (vizLastError ?: "unknown"),
-                            "device" to device,
-                        ))
-                    } else {
-                        visualizer = viz
-                        vizAttachedId = sid
-                        result.success(mapOf(
-                            "attached" to true,
-                            // getSamplingRate() 单位是毫赫兹（44100Hz → 44100000），
-                            // 换算回 Hz 再回传（旧值透传曾导致 Dart 分桶全挤进 bin1）。
-                            "sampleRate" to viz.samplingRate / 1000,
-                            "captureSize" to viz.captureSize,
-                            "device" to device,
-                        ))
-                    }
-                }
-                // Dart 侧自愈：数据持续全零 / 帧饿死时重挂一次（原生仍持有
-                // 目标会话号）。
-                "restart" -> {
-                    val target = vizAttachedId
-                    try {
-                        visualizer?.release()
-                    } catch (_: Exception) {
-                    }
-                    visualizer = null
-                    val viz = createVisualizer(target)
-                    Log.d(VIZ_TAG, "restart target=$target ok=${viz != null}")
-                    if (viz == null) {
-                        result.success(false)
-                    } else {
-                        visualizer = viz
-                        result.success(true)
-                    }
-                }
-                "stop" -> {
-                    Log.d(VIZ_TAG, "stop target=$vizAttachedId frames=$vizFrameCount")
-                    try {
-                        visualizer?.enabled = false
-                        visualizer?.release()
-                    } catch (_: Exception) {
-                    }
-                    visualizer = null
-                    vizAttachedId = 0
-                    vizFrameCount = 0
-                    result.success(null)
-                }
-                else -> result.notImplemented()
-            }
-        }
-
-        // 系统音量同步：供视频播放器滑块与系统音量保持一致。
+        // System volume sync: keeps the video player slider consistent with system volume.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/volume").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             try {
@@ -3240,19 +3122,19 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 系统音量变化事件：硬件音量键 / 系统音量面板改的是 STREAM_MUSIC 时，
-        // 把归一化后的音量（0..1）推给 Dart —— 音频播放器底部工具行的音量按钮
-        // 依靠它与系统媒体音量**双向同步**。接收器随 EventChannel 订阅起停。
-        // VOLUME_CHANGED_ACTION 是受保护的系统广播（仅系统可发），用 NOT_EXPORTED
-        // 注册仍能收到系统源的事件，同时屏蔽其他应用伪造。
+        // System volume-change events: when a hardware volume key / the system volume panel changes STREAM_MUSIC,
+        // push the normalized volume (0..1) to Dart — the volume button in the audio player's bottom toolbar
+        // uses it for **two-way sync** with system media volume. The receiver starts/stops with the EventChannel subscription.
+        // VOLUME_CHANGED_ACTION is a protected system broadcast (only the system can send it); registering with NOT_EXPORTED
+        // still receives events from the system source while blocking forgeries from other apps.
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/volume_events")
             .setStreamHandler(object : EventChannel.StreamHandler {
                 private var receiver: BroadcastReceiver? = null
                 override fun onListen(args: Any?, events: EventChannel.EventSink?) {
                     receiver = object : BroadcastReceiver() {
-                        // ⚠️ EXTRA_VOLUME_STREAM_TYPE 是 @hide 常量（公开 SDK 没有），
-                        // 只能用字面量（AOSP：android.media.EXTRA_VOLUME_STREAM_TYPE）。
-                        // extra 缺失时放行：宁可多刷一次图标，也不漏掉真音量变化。
+                        // ⚠️ EXTRA_VOLUME_STREAM_TYPE is an @hide constant (not in the public SDK),
+                        // so a literal must be used (AOSP: android.media.EXTRA_VOLUME_STREAM_TYPE).
+                        // If the extra is missing, let it through: better to refresh the icon once too often than to miss a real volume change.
                         override fun onReceive(ctx: Context?, intent: Intent?) {
                             val type = intent?.getIntExtra(
                                 "android.media.EXTRA_VOLUME_STREAM_TYPE", Int.MIN_VALUE,
@@ -3287,12 +3169,12 @@ class MainActivity : AudioServiceFragmentActivity() {
                 }
             })
 
-        // 音频会话 ID：mpv 的 ao_audiotrack 驱动只暴露两个选项 —— pcm-float
-        // 与 session-id（options_prefix=audiotrack，故 Dart 侧属性名为
-        // audiotrack-session-id）。不设置时 Android 会为每个新建的 AudioTrack
-        // 另分配一个会话号，于是按 session 追踪或挂音效的软件（如免 Root 的
-        // RootlessJamesDSP）会在开播/切歌时「丢失目标」。这里提供一个由系统
-        // 生成的会话号，供 mpv 在创建 AudioTrack 时绑定。
+        // Audio session ID: mpv's ao_audiotrack driver exposes only two options — pcm-float
+        // and session-id (options_prefix=audiotrack, so the Dart-side property name is
+        // audiotrack-session-id). When unset, Android assigns a separate session id to each newly created AudioTrack,
+        // so software that tracks sessions or attaches audio effects (such as the root-free
+        // RootlessJamesDSP) “loses its target” when playback starts or tracks change. Here we provide a system-
+        // generated session id for mpv to bind when creating the AudioTrack.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_session").setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()
             try {
@@ -3301,18 +3183,18 @@ class MainActivity : AudioServiceFragmentActivity() {
                         val audioManager = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
                         result.success(audioManager.generateAudioSessionId())
                     }
-                    // 自检：复刻 RootlessJamesDSP 的「往该会话挂静音音效」动作。
+                    // Self-check: reproduce RootlessJamesDSP's “attach a silent effect to this session” action.
                     "probeEffectAttach" -> {
                         val sid = call.argument<Number>("sessionId")?.toInt() ?: -1
                         result.success(probeEffectAttach(sid))
                     }
-                    // 设备音频输出画像（fast mixer 帧数/原生采样率 + 活跃播放配置）
+                    // Device audio-output profile (fast-mixer frame count/native sample rate + active playback configuration)
                     "describeAudioOutput" -> result.success(describeAudioOutput())
-                    // 音频效果控制会话广播 —— Android 官方的「播放器宣告自己正在哪个
-                    // 会话上出声」协议（AudioEffect.ACTION_OPEN/CLOSE_AUDIO_EFFECT_
-                    // CONTROL_SESSION）。**播放器侧必须主动广播**，效果类应用（系统
-                    // 均衡器、免 Root 音效软件如 RootlessJamesDSP）才能按会话挂效果。
-                    // 详见 notifyEffectSession() 的注释。
+                    // Audio-effect control-session broadcast — Android's official “player announces which session
+                    // it is playing on” protocol (AudioEffect.ACTION_OPEN/CLOSE_AUDIO_EFFECT_
+                    // CONTROL_SESSION). **The player must broadcast proactively** so effect apps (the system
+                    // equalizer, root-free audio-effect software such as RootlessJamesDSP) can attach effects per session.
+                    // See the comment on notifyEffectSession() for details.
                     "notifyEffectSession" -> {
                         val sid = call.argument<Number>("sessionId")?.toInt() ?: 0
                         val isOpen = call.argument<Boolean>("open") ?: true
@@ -3320,9 +3202,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                             ?: android.media.audiofx.AudioEffect.CONTENT_TYPE_MUSIC
                         result.success(notifyEffectSession(sid, isOpen, contentType))
                     }
-                    // 安装包指纹：证明「手机上跑的到底是哪个包」。版本号在两版诊断包
-                    // 之间通常不变，故**必须**带上 lastUpdateTime，否则无法区分
-                    // 「装的是旧包」与「代码路径没走到」（2026-09-23 白跑一轮的教训）。
+                    // Package fingerprint: proves “which build is actually running on the phone”. The version number usually does not change
+                    // between two diagnostic builds, so lastUpdateTime **must** be included; otherwise it is impossible to distinguish
+                    // “an old build is installed” from “the code path was not reached” (the lesson from a wasted round on 2026-09-23).
                     "buildStamp" -> {
                         val pi = packageManager.getPackageInfo(packageName, 0)
                         val stampTime = java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US)
@@ -3336,46 +3218,46 @@ class MainActivity : AudioServiceFragmentActivity() {
             }
         }
 
-        // 崩溃取证通道（实现见 CrashForensics）：
-        //   exportToPublicDir → 把私有存档导出到 /storage/emulated/0/Z3nF113/crash/
-        //   recordDartError   → Dart 未捕获错误落盘
-        //   describe          → 归档概况（诊断日志用）
+        // Crash-forensics channel (implementation in CrashForensics):
+        //   exportToPublicDir → export the private archive to /storage/emulated/0/Z3nF113/crash/
+        //   recordDartError   → write uncaught Dart errors to disk
+        //   describe          → archive summary (for diagnostic logs)
         CrashForensics.registerChannel(flutterEngine.dartExecutor.binaryMessenger, this)
     }
 
     /**
-     * 复刻 RootlessJamesDSP 的「往目标音频会话挂一个静音音效」动作，用于在
-     * **设备上**直接自证兼容性（本机是云电脑、无法用 adb，只能靠应用自己取证）。
+     * Reproduces RootlessJamesDSP's “attach a silent effect to the target audio session” action, used to
+     * prove compatibility directly **on the device** (this machine is a cloud PC with no adb, so the app must gather evidence itself).
      *
-     * RJ（rootless）的判定链：从 `dumpsys media.audio_flinger` 拿到 sid →
-     * `RootlessSessionDatabase.createSession` → `MutedAudioEffectFactory.make`：
-     * 先试 `DynamicsProcessing`，失败再试隐藏的 Volume 效果；**两个都挂不上**
-     * 就调 `onAppProblemDetected(uid)` → 弹「不兼容」并 `stopSelf()`，
-     * 也就是用户截图那一幕（文案见 RJ 的 app_compat_* 字符串）。
+     * RJ (rootless)'s decision chain: get the sid from `dumpsys media.audio_flinger` →
+     * `RootlessSessionDatabase.createSession` → `MutedAudioEffectFactory.make`:
+     * try `DynamicsProcessing` first, then the hidden Volume effect; **if neither can be attached**
+     * it calls `onAppProblemDetected(uid)` → shows “incompatible” and calls `stopSelf()`,
+     * which is exactly the screen the user captured (see RJ's app_compat_* strings).
      *
-     * ⚠️ 这里只 create + 立即 release：**不 enable、不改增益**，因此绝不会
-     * 静音正常播放。priority 取 0（而非 RJ 的 Int.MAX_VALUE）是为了**不去抢**
-     * RJ 已持有的控制权 —— 抢控制会让 RJ 误判「会话控制丢失」，反而破坏现场。
+     * ⚠️ Here we only create + immediately release: **no enable, no gain change**, so it will never
+     * mute normal playback. priority is 0 (instead of RJ's Int.MAX_VALUE) to **avoid seizing**
+     * control that RJ already holds — seizing control makes RJ misjudge “session control lost” and actually disrupts the scene.
      */
     /**
-     * 广播「本应用开始在会话 [sessionId] 上播放音频」/「已停止播放」。
+     * Broadcasts “this app started playing audio on session [sessionId]” / “stopped playing”.
      *
-     * 这是 Android 官方的**音频效果控制协议**：
-     * `AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION` 由**播放器**在开始
-     * 播放时发出，携带 `EXTRA_AUDIO_SESSION` / `EXTRA_PACKAGE_NAME` /
-     * `EXTRA_CONTENT_TYPE`；停止时发对应的 `..._CLOSE_...`。系统的音频效果面板、
-     * 系统均衡器以及免 Root 音效软件（RootlessJamesDSP）都靠这条广播按会话挂效果。
+     * This is Android's official **audio-effect control protocol**:
+     * `AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION` is sent by the **player** when playback
+     * starts, carrying `EXTRA_AUDIO_SESSION` / `EXTRA_PACKAGE_NAME` /
+     * `EXTRA_CONTENT_TYPE`; when stopping, it sends the corresponding `..._CLOSE_...`. The system audio-effects panel,
+     * the system equalizer, and root-free audio-effect software (RootlessJamesDSP) all rely on this broadcast to attach effects per session.
      *
-     * ⚠️ 少了这条广播，效果类应用只能从 `dumpsys media.audio_flinger` 的 dump 里
-     * 猜我们的会话；猜不到 / 挂不上就判定本应用「不受支持」并停止处理
-     * （RootlessJamesDSP 的表现就是弹「音频处理已暂停，以防止重复音频」）。
-     * 这是本应用与其它播放器之间**唯一**的协议级差异 —— VLC / YouTube Music /
-     * Poweramp 都实现了它，所以它们能被处理而我们不能。
+     * ⚠️ Without this broadcast, effect apps can only
+     * guess our session from the `dumpsys media.audio_flinger` dump; if they cannot guess it / attach to it, they declare this app “unsupported” and stop processing
+     * (RootlessJamesDSP shows “Audio processing paused to prevent duplicate audio”).
+     * This is the **only** protocol-level difference between this app and other players — VLC / YouTube Music /
+     * Poweramp all implement it, which is why they can be processed and we cannot.
      *
-     * ⚠️ 依赖**固定的会话号**：由 `audiotrack-session-id` 交给 mpv 的
-     * `ao_audiotrack` 使用。走 opensles 时（含 `auto` 档位）会话号由系统分配，
-     * 本应用无从得知，也就无从宣告 —— 这是「AudioTrack 档位才谈得上兼容音效
-     * 软件」的根本原因。
+     * ⚠️ Depends on a **fixed session id**: supplied to mpv's
+     * `ao_audiotrack` via `audiotrack-session-id`. When using opensles (including the `auto` mode), the session id is assigned by the system,
+     * so this app cannot know it and therefore cannot announce it — this is the fundamental reason why “only the AudioTrack mode can be compatible with audio-effect
+     * software”.
      */
     private fun notifyEffectSession(sessionId: Int, isOpen: Boolean, contentType: Int): String {
         if (sessionId <= 0) return "skip:invalid-session($sessionId)"
@@ -3400,20 +3282,20 @@ class MainActivity : AudioServiceFragmentActivity() {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) {
             return "skip:sdk<28"
         }
-        // ① RJ 的首选：DynamicsProcessing（API 28+）。
-        //    注意：公开构造函数只有 DynamicsProcessing(int audioSession) 一个；
-        //    RJ 用的 (priority, session, config) 三参版本是 @hide，Kotlin 编译期就过不了。
+        // ① RJ's first choice: DynamicsProcessing (API 28+).
+        //    Note: the only public constructor is DynamicsProcessing(int audioSession);
+        //    the three-argument (priority, session, config) version used by RJ is @hide and fails at Kotlin compile time.
         var dp: android.media.audiofx.DynamicsProcessing? = null
         try {
             dp = android.media.audiofx.DynamicsProcessing(sessionId)
             return "ok:DynamicsProcessing"
         } catch (t: Throwable) {
             val dyn = "fail:DynamicsProcessing:${t.javaClass.simpleName}:${t.message}"
-            // ② 兜底探针：RJ 的兜底是隐藏的 "Volume" 效果
-            //    （靠 AudioEffect(uuid, EFFECT_TYPE_NULL, priority, session) 四参构造 + EFFECT_TYPE_NULL 常量，
-            //    两者均 @hide，无法直接调用）。Equalizer 与它同属「可挂到任意 session 的
-            //    普通效果」，作为等价探针足够：它能挂上就说明这条轨道本身允许挂效果。
-            //    priority 取 0（！=控制权抢占级）且仅 create+release，不 enable、不改增益。
+            // ② Fallback probe: RJ's fallback is the hidden "Volume" effect
+            //    (via the four-argument AudioEffect(uuid, EFFECT_TYPE_NULL, priority, session) constructor + the EFFECT_TYPE_NULL constant,
+            //    both @hide and not directly callable). Equalizer belongs to the same class of “normal effects that can attach to any session”,
+            //    so it is sufficient as an equivalent probe: if it attaches, the track itself allows effects.
+            //    priority is 0 (not the control-seizing level) and we only create+release, without enabling or changing gain.
             var eq: Equalizer? = null
             try {
                 eq = Equalizer(0, sessionId)
@@ -3435,14 +3317,14 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * 设备侧音频输出画像：fast mixer 的帧数/原生采样率（Android 公共低延迟属性）
-     * + 当前活跃的播放配置（usage / contentType / flags / isActive）。
+     * Device-side audio-output profile: fast-mixer frame count/native sample rate (public Android low-latency properties)
+     * + the currently active playback configuration (usage / contentType / flags / isActive).
      *
-     * 为什么需要它：RJ 把「挂不上静音音效」归因为 fast track（其文档原话
-     * "HW-accelerated audio playback (fast tracks)"），而 fast 路径对采样率、
-     * 声道、缓冲都有要求；这两个属性正是判断我们这条轨道有没有落进 fast 的依据。
-     * 注：无 MODIFY_AUDIO_ROUTING 时 clientUid 会被打码，故**不按 uid 过滤**，
-     * 而是把当前活跃配置整体带出来（同时一般只有一两条）。
+     * Why it is needed: RJ attributes “cannot attach a silent effect” to fast tracks (its documentation says
+     * "HW-accelerated audio playback (fast tracks)"), and the fast path has requirements on sample rate,
+     * channels, and buffering; these two properties are exactly the basis for deciding whether our track landed in the fast path.
+     * Note: without MODIFY_AUDIO_ROUTING, clientUid is redacted, so **do not filter by uid**;
+     * instead, bring out all currently active configurations (usually only one or two at a time).
      */
     private fun describeAudioOutput(): String {
         val sb = StringBuilder()
@@ -3460,13 +3342,13 @@ class MainActivity : AudioServiceFragmentActivity() {
                     configs?.forEach { c ->
                         try {
                             val attr = c.audioAttributes
-                            // ⚠️ getAudioDeviceInfo() 是 @hide（在 audio_services
-                            // 模块里，不在 framework.jar 的公开 API 中）⇒ 真机上必然抛
-                            // NoSuchMethodError。必须**单独** try 住它：它原本与
-                            // usage/content/flags 写在同一个表达式里，一次异常就把整条
-                            // 属性全吞掉 —— 而 usage/contentType 恰恰是判断「我们的轨道是
-                            // 普通轨道还是 fast 轨道」最有用的信息（2026-09-23 日志里那两
-                            // 行 attrError 就是被吞掉的现场）。
+                            // ⚠️ getAudioDeviceInfo() is @hide (in the audio_services
+                            // module, not in framework.jar's public API) ⇒ it will definitely throw on a real device
+                            // NoSuchMethodError. It must be wrapped in its **own** try: it was originally in the same expression as
+                            // usage/content/flags, so one exception swallowed the entire
+                            // attribute — yet usage/contentType is exactly the most useful information for deciding “whether our track is a
+                            // normal track or a fast track” (the two
+                            // attrError lines in the 2026-09-23 log were exactly the swallowed scene).
                             val dev = try {
                                 if (android.os.Build.VERSION.SDK_INT >= 28)
                                     c.audioDeviceInfo?.type?.toString() ?: "?"
@@ -3479,8 +3361,8 @@ class MainActivity : AudioServiceFragmentActivity() {
                                     "flags=0x${Integer.toHexString(attr.flags)}/dev=$dev"
                             )
                         } catch (t: Throwable) {
-                            // 无 MODIFY_AUDIO_ROUTING 时读属性可能抛异常：把原因带出来，
-                            // 否则「有 N 条活跃配置却一条都列不出来」无法解释。
+                            // Without MODIFY_AUDIO_ROUTING, reading the property may throw: surface the reason,
+                            // otherwise “there are N active configurations but none can be listed” cannot be explained.
                             items.add("attrError=${t.javaClass.simpleName}:${t.message}")
                         }
                     }
@@ -3496,8 +3378,8 @@ class MainActivity : AudioServiceFragmentActivity() {
         return sb.toString()
     }
 
-    /// 修改 APK 的 AndroidManifest.xml（简化版：使用 aapt 工具或二进制修改）。
-    /// 注意：完整实现需要 apktool 级别的二进制 XML 解析，这里提供基础框架。
+    /// Modify an APK's AndroidManifest.xml (simplified: use the aapt tool or binary editing).
+    /// Note: a full implementation requires apktool-level binary XML parsing; this provides only the basic framework.
     private fun modifyApkManifest(
         apkPath: String,
         minSdkVersion: Int? = null,
@@ -3505,18 +3387,18 @@ class MainActivity : AudioServiceFragmentActivity() {
         versionCode: Int? = null,
         versionName: String? = null
     ): Boolean {
-        // 完整实现需要：
-        // 1. 解压 APK
-        // 2. 解析二进制 AndroidManifest.xml（需要 apktool 库）
-        // 3. 修改 minSdkVersion/targetSdkVersion/versionCode/versionName
-        // 4. 重新打包并签名
-        // 当前版本返回 false，表示需要外部工具（如 MT Manager）完成
-        // TODO: 集成 apktool 或 aapt2 实现完整编辑
+        // A full implementation requires:
+        // 1. Unzip the APK
+        // 2. Parse the binary AndroidManifest.xml (requires the apktool library)
+        // 3. Modify minSdkVersion/targetSdkVersion/versionCode/versionName
+        // 4. Repackage and sign
+        // The current version returns false, meaning an external tool (such as MT Manager) is required
+        // TODO: integrate apktool or aapt2 for full editing
         return minSdkVersion == null && targetSdkVersion == null && versionCode == null && versionName == null
     }
 
-    // 查询系统 MediaStore.Files 表：返回匹配扩展名或路径包含关键字的全部文件
-    // （path + size + modified）。系统已预建索引，瞬时返回、穷尽且完整，无需递归遍历磁盘。
+    // Query the system MediaStore.Files table: return all files matching the extension or whose path contains the keyword
+    // (path + size + modified). The system has a prebuilt index, so results are instant, exhaustive, and complete, with no recursive disk walk.
     private fun queryMediaStoreFiles(extensions: List<String>, pathContains: String?): List<Map<String, Any>> {
         val cr = applicationContext.contentResolver
         val uri = android.provider.MediaStore.Files.getContentUri("external")
@@ -3660,22 +3542,22 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * 解码一张媒体的缩略图并编码成 JPEG 字节；失败返回 null。
+     * Decode a media thumbnail and encode it as JPEG bytes; returns null on failure.
      *
-     * ## 为什么不能直接用 `getFrameAtTime`
+     * ## Why we cannot just use `getFrameAtTime`
      *
-     * `getFrameAtTime` 返回的是**全分辨率帧**：1080p 一帧 = 1920×1080×4 = **8.3MB**，
-     * 4K = 3840×2160×4 = **33MB**。老实现先取全分辨率帧、再 `createScaledBitmap`
-     * 缩到 300，而且**原图既没有 `recycle()`、只能等 GC 才释放** ⇒
-     * 单次调用净泄漏一张全尺寸位图。并发十几个就是几百 MB 原生堆 ——
-     * 这正是历史上 `RssHwmKb ≈ 1.2 GB` 的直接来源之一。
+     * `getFrameAtTime` returns a **full-resolution frame**: one 1080p frame = 1920×1080×4 = **8.3 MB**,
+     * 4K = 3840×2160×4 = **33 MB**. The old implementation first fetched a full-resolution frame, then called `createScaledBitmap`
+     * to scale it down to 300, and **the original bitmap was never `recycle()`d and could only be freed by GC** ⇒
+     * A single call net-leaks one full-size bitmap. A dozen concurrent calls means hundreds of MB on the native heap —
+     * this is one of the direct sources of the historical `RssHwmKb ≈ 1.2 GB`.
      *
-     * 现在：
-     * * **API 27+** 用 `getScaledFrameAtTime`，**解码器直接按目标尺寸输出**，
-     *   全分辨率帧根本不会被分配；目标尺寸由视频自身宽高换算而来，
-     *   **保持原始宽高比**。
-     * * **API 24~26** 没有该 API，退回全分辨率路径，但显式 `recycle()` 掉原图。
-     * * 音频内嵌封面用 `inSampleSize` **降采样解码**，不整张进内存。
+     * Now:
+     * * **API 27+** uses `getScaledFrameAtTime`, and **the decoder outputs directly at the target size**,
+     *   so a full-resolution frame is never allocated; the target size is derived from the video's own width and height,
+     *   **preserving the original aspect ratio**.
+     * * **API 24–26** lack this API and fall back to the full-resolution path, but explicitly `recycle()` the original bitmap.
+     * * Embedded audio covers use `inSampleSize` **downsampled decoding**, so the whole image never enters memory.
      */
     private fun decodeThumbnailBytes(filePath: String, isVideo: Boolean): ByteArray? {
         val retriever = MediaMetadataRetriever()
@@ -3693,7 +3575,7 @@ class MainActivity : AudioServiceFragmentActivity() {
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 80, stream)
                 return stream.toByteArray()
             } finally {
-                // 用完立刻回收：位图是原生堆对象，缩略图这一层完全不需要留着它。
+                // Recycle immediately after use: bitmaps are native-heap objects, and the thumbnail layer does not need to keep it.
                 bitmap.recycle()
             }
         } finally {
@@ -3701,7 +3583,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    /** 取出视频的一帧并缩到 [thumbMaxSize]。 */
+    /** Extract one video frame and scale it to [thumbMaxSize]. */
     private fun decodeVideoFrame(retriever: MediaMetadataRetriever): Bitmap? {
         val w = retriever.extractMetadata(
             MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH
@@ -3710,9 +3592,9 @@ class MainActivity : AudioServiceFragmentActivity() {
             MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT
         )?.toIntOrNull() ?: 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            // API 27+：按目标宽高**直接解码**，不分配全分辨率帧。
-            // 宽高按视频自身比例换算，避免 getScaledFrameAtTime 的宽高约束
-            // 导致画面变形。
+            // API 27+: **decode directly** at the target width/height, without allocating a full-resolution frame.
+            // Width/height are derived from the video's own ratio to avoid the width/height constraints of getScaledFrameAtTime
+            // distorting the image.
             val tw: Int
             val th: Int
             if (w > 0 && h > 0) {
@@ -3734,9 +3616,9 @@ class MainActivity : AudioServiceFragmentActivity() {
                 null
             }
             if (scaled != null) return scaled
-            // 兜底：个别机型/编码的 `getScaledFrameAtTime` 会抛异常或返回 null。
-            // 这里退回「全分辨率帧 + 立即缩放 + 立即 recycle」的旧路径，
-            // 保证缩略图**不会因为优化而彻底消失**（老实现能出图，这里就必须能出图）。
+            // Fallback: on some devices/codecs, `getScaledFrameAtTime` throws or returns null.
+            // Here we fall back to the old path of “full-resolution frame + immediate scale + immediate recycle”,
+            // ensuring thumbnails **never disappear entirely because of the optimization** (if the old implementation could produce one, this must too).
             val full: Bitmap? = try {
                 retriever.getFrameAtTime(
                     1000000,
@@ -3748,8 +3630,8 @@ class MainActivity : AudioServiceFragmentActivity() {
             if (full == null) return null
             return scaleAndRecycle(full, thumbMaxSize)
         }
-        // API 24~26：只能取全分辨率帧 —— 取完立刻缩放并**回收原图**，
-        // 不能像老实现那样把 8~33MB 的原图留给 GC。
+        // API 24–26: only full-resolution frames are available — scale immediately and **recycle the original**,
+        // instead of leaving the 8–33 MB original for the GC as the old implementation did.
         val full = retriever.getFrameAtTime(
             1000000,
             MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
@@ -3757,7 +3639,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         return scaleAndRecycle(full, thumbMaxSize)
     }
 
-    /** 缩到最长边 [maxSize]，并**立即回收**原图（原图可达 33MB，不能等 GC）。 */
+    /** Scale to the longest edge [maxSize] and **immediately recycle** the original (up to 33 MB; do not wait for GC). */
     private fun scaleAndRecycle(src: Bitmap, maxSize: Int): Bitmap {
         if (src.width <= maxSize && src.height <= maxSize) return src
         val scale = maxSize.toFloat() / maxOf(src.width, src.height)
@@ -3771,7 +3653,7 @@ class MainActivity : AudioServiceFragmentActivity() {
         return scaled
     }
 
-    /** 按 [maxSize] **降采样解码**（不先整张解码再缩小）。 */
+    /** **Downsampled decoding** at [maxSize] (do not decode the whole image first and then shrink it). */
     private fun decodeSampled(bytes: ByteArray, maxSize: Int): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
@@ -3811,9 +3693,9 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * 去掉 IM（QQ / 微信 / TIM）追加的序号后缀：`app.xapk.1` → `app.xapk`。
-     * 规则与 Dart 侧 `lib/core/im_suffix.dart` 完全一致：末尾 1~4 位纯数字、无前导零、
-     * 且点号前已有扩展名才剥（`.001` 分卷 / `README.1` 不动）。
+     * Strip the sequence suffix appended by IMs (QQ / WeChat / TIM): `app.xapk.1` → `app.xapk`.
+     * The rules are identical to Dart-side `lib/core/im_suffix.dart`: a trailing 1–4 digit pure number, no leading zero,
+     * and only strip it when an extension already precedes the dot (`.001` split volumes / `README.1` are left alone).
      */
     private fun stripImAppendedSuffix(path: String): String {
         val dot = path.lastIndexOf('.')
@@ -3826,11 +3708,11 @@ class MainActivity : AudioServiceFragmentActivity() {
         return path.substring(0, dot)
     }
 
-    // 安装包安装状态判定已迁到 InstallStatusResolver.kt（严格口径：包名 + 版本号 + 架构）。
+    // Package install-status detection has moved to InstallStatusResolver.kt (strict criteria: package name + version + architecture).
 
     private fun getApkIcon(apkPath: String): ByteArray? {
-        // bundle（.xapk/.apks/.apkm）靠扩展名分流到「解压取 icon.png / base.apk」分支；
-        // 被 IM 改名成 `app.xapk.1` 时该判定失效 → 落到按内容解析 zip 的分支 → 拿不到图标。
+        // Bundles (.xapk/.apks/.apkm) are routed by extension to the “extract icon.png / base.apk” branch;
+        // when an IM renames it to `app.xapk.1`, that detection fails → it falls into the content-based zip parsing branch → no icon is found.
         val lowerPath = stripImAppendedSuffix(apkPath.lowercase())
         if (lowerPath.endsWith(".xapk") || lowerPath.endsWith(".apks") || lowerPath.endsWith(".apkm")) {
             return try {
@@ -3941,10 +3823,10 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * 硬编码兜底别名（与 AndroidManifest.xml 的 activity-alias 一一对应）。
+     * Hardcoded fallback aliases (one-to-one with the activity-alias entries in AndroidManifest.xml).
      *
-     * 与 [declaredLauncherAliases] 取并集使用：动态枚举依赖 PackageManager 的返回，
-     * 极少数 ROM 有可能不列出「已禁用」的组件，两者合并才真正稳。
+     * Used as a union with [declaredLauncherAliases]: dynamic enumeration depends on what PackageManager returns,
+     * and a few ROMs may not list disabled components; only merging both is truly robust.
      */
     private fun legacyIconAliases(): List<String> = listOf(
         "com.n1g31.z3nf113.MainActivityDefault",
@@ -3970,11 +3852,11 @@ class MainActivity : AudioServiceFragmentActivity() {
     )
 
     /**
-     * 动态枚举本包在 AndroidManifest.xml 里声明的全部 activity-alias（桌面图标入口）。
+     * Dynamically enumerate all activity-alias entries declared for this package in AndroidManifest.xml (launcher icon entries).
      *
-     * 只认 `targetActivity != null` 的组件：MainActivity **本体**的名字同样以
-     * `$packageName.MainActivity` 开头，但它不是 alias（targetActivity 为空），
-     * 且一旦把它禁用，所有 alias 都会失效 —— 必须排除。
+     * Only accept components with `targetActivity != null`: the **real** MainActivity name also starts with
+     * `$packageName.MainActivity`, but it is not an alias (targetActivity is null),
+     * and disabling it would invalidate every alias — it must be excluded.
      */
     @Suppress("DEPRECATION")
     private fun declaredLauncherAliases(): List<String> {
@@ -4007,22 +3889,22 @@ class MainActivity : AudioServiceFragmentActivity() {
     }
 
     /**
-     * 兼容低版本 Android 的「带超时等待进程结束」。
+     * “Wait for process exit with a timeout”, compatible with older Android versions.
      *
-     * Process.waitFor(long, TimeUnit) 是 API 26（Android 8.0）才加入的方法，
-     * 在 API 25 及更低版本（见崩溃报告 #87-#90 的 Android 7.1.2）上调用会抛
-     * NoSuchMethodError —— 它属于 Error 而非 Exception，现有的 catch(Exception) 拦不住，
-     * 会直接冲垮线程池线程。
+     * Process.waitFor(long, TimeUnit) was added in API 26 (Android 8.0);
+     * calling it on API 25 and below (see Android 7.1.2 in crash reports #87-#90) throws
+     * NoSuchMethodError — it is an Error, not an Exception, so the existing catch(Exception) cannot stop it
+     * and it takes down the thread-pool thread directly.
      *
-     * 这里改用无参 waitFor()（API 1 起可用）+ daemon 线程 join(timeout) 实现等价语义：
-     * 进程在 timeoutMs 内结束返回 true，超时返回 false（由调用方 destroy 进程并降级）。
+     * Here we use the no-argument waitFor() (available since API 1) + a daemon thread join(timeout) to achieve equivalent semantics:
+     * returns true if the process exits within timeoutMs, false on timeout (the caller destroys the process and degrades).
      */
     private fun waitForProcessCompat(process: java.lang.Process, timeoutMs: Long): Boolean {
         val waiter = Thread {
             try {
                 process.waitFor()
             } catch (_: Throwable) {
-                // waitFor() 正常不会抛；吞掉以防异常冒到未捕获处理器
+                // waitFor() normally does not throw; swallow it so exceptions do not reach the uncaught handler
             }
         }
         waiter.isDaemon = true
@@ -4034,16 +3916,16 @@ class MainActivity : AudioServiceFragmentActivity() {
     private fun checkRootAvailable(): Boolean {
         return try {
             val process = Runtime.getRuntime().exec(arrayOf("su", "-c", "id"))
-            // 加超时防止 vivo 等定制 ROM 的 su 弹出权限对话框导致永久挂起，
-            // 进而使 checkStatus / loadDirectory 永远不返回。
+            // Add a timeout to prevent su on customized ROMs such as vivo from hanging forever on a permission dialog,
+            // which would make checkStatus / loadDirectory never return.
             val completed = waitForProcessCompat(process, 3 * 1000L)
             if (!completed) {
                 process.destroy()
                 return false
             }
-            // 仅退出码为 0 不足以判断（部分厂商 ROM 内置非标准 su 可能返回 0
-            // 但非真正 root）。校验 stdout 输出包含 uid=0，确保是真正的 root 提权，
-            // 避免 useRootMode 误判粘性导致 Android/data 永远走 su 失败显示空。
+            // An exit code of 0 alone is not enough (some vendor ROMs ship a non-standard su that may return 0
+            // without real root). Verify that stdout contains uid=0 to ensure genuine root elevation,
+            // avoiding a sticky useRootMode misjudgement that makes Android/data always fail through su and appear empty.
             val output = process.inputStream.bufferedReader().use { it.readText() }
             val exitCode = process.exitValue()
             exitCode == 0 && output.contains("uid=0")
@@ -4052,12 +3934,12 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    // su 调用形式的候选（下标即「上次成功」的记忆值，避免每次都从头试）。
-    // ① 标准写法，Magisk / KernelSU / APatch 均支持；
-    // ② -M = --mount-master，切到 global mount namespace：部分 ROM 在 App 自身的
-    //    mount namespace 下看不到 /data/media/0（FUSE 的真实后端），只有走它才能
-    //    列出 Android/data 这类受限目录，否则 find 报错、输出为空；
-    // ③ 旧式 AOSP su 语法（su 0 sh -c ...）。
+    // Candidate su invocation forms (the index is the remembered “last successful” value, avoiding retrying from scratch each time).
+    // ① Standard form, supported by Magisk / KernelSU / APatch;
+    // ② -M = --mount-master, switching to the global mount namespace: on some ROMs, the app's own
+    //    mount namespace cannot see /data/media/0 (the real FUSE backend); only through it can
+    //    restricted directories such as Android/data be listed; otherwise find errors and output is empty;
+    // ③ Legacy AOSP su syntax (su 0 sh -c ...).
     private val suVariants = arrayOf(
         arrayOf("su", "-c"),
         arrayOf("su", "-M", "-c"),
@@ -4065,11 +3947,11 @@ class MainActivity : AudioServiceFragmentActivity() {
     )
     @Volatile private var preferredSuVariant = 0
 
-    /// 执行 shell 命令。
+    /// Execute a shell command.
     ///
-    /// [fallbackSu] 为 true 时（只给「列目录」这类**输出为空无法区分『真·空目录』
-    /// 与『命令或路径不可达』**的命令用），root 侧依次尝试多种 su 调用形式，
-    /// 命中「有输出」即采用并记住该形式，后续调用优先复用它。
+    /// When [fallbackSu] is true (only for commands such as “list directory” where **empty output cannot distinguish “a truly empty directory”
+    /// from “the command or path is unreachable”**), the root side tries multiple su invocation forms in order,
+    /// The first form that produces output is adopted and remembered, and later calls reuse it preferentially.
     private fun runShellCommand(command: String, useRoot: Boolean, fallbackSu: Boolean = false): String {
         if (useRoot && fallbackSu) {
             val n = suVariants.size
@@ -4094,18 +3976,18 @@ class MainActivity : AudioServiceFragmentActivity() {
             return readProcess(Runtime.getRuntime().exec(arrayOf("su", "-c", command)))
         }
 
-        // Shizuku：以 shell(uid 2000) 身份执行，继承 adbd 环境（PATH 正常）。
+        // Shizuku: execute as shell (uid 2000), inheriting the adbd environment (PATH works normally).
         val method = Shizuku::class.java.getDeclaredMethod("newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java)
         method.isAccessible = true
         return readProcess(method.invoke(null, arrayOf("sh", "-c", command), null, null) as java.lang.Process)
     }
 
-    /// 启动进程并完整读出 stdout / stderr，两路输出都不丢。
+    /// Start a process and fully read stdout / stderr without losing either stream.
     ///
-    /// ⚠️ 必须**并发**排空两个流。若沿用「先读 stdout 到 EOF、再读 stderr」的写法，
-    /// 子进程写 stderr 超过管道缓冲（约 64KB）时会阻塞在写，stdout 也因此永不 EOF，
-    /// 双方互等形成死锁——表现为 loadDirectory 永不返回（界面一直转圈）。
-    /// 命令末尾的 `2>/dev/null` 过去只是**掩盖**了这个隐患。
+    /// ⚠️ Both streams **must** be drained concurrently. With the old “read stdout to EOF, then read stderr” approach,
+    /// once the child writes more than the pipe buffer (~64 KB) to stderr it blocks on write, so stdout never reaches EOF either,
+    /// and the two sides wait on each other in a deadlock — manifesting as loadDirectory never returning (the UI spins forever).
+    /// The `2>/dev/null` at the end of commands previously only **masked** this hazard.
     private fun readProcess(process: java.lang.Process): String {
         val errBuf = StringBuilder()
         val errThread = Thread {
@@ -4134,82 +4016,21 @@ class MainActivity : AudioServiceFragmentActivity() {
         if (exitCode != 0 && output.isEmpty() && errOutput.isNotEmpty()) {
             throw Exception(errOutput.trim())
         }
-        // 非零退出码时把 stderr 附在输出尾部（带 [stderr] 标记），供 Dart 侧
-        // 诊断失败根因（EACCES / cross-device / Read-only 等），成功时原样返回。
+        // On a non-zero exit code, append stderr to the end of the output (marked [stderr]) so the Dart side
+        // can diagnose the failure cause (EACCES / cross-device / Read-only, etc.); return unchanged on success.
         if (exitCode != 0 && errOutput.isNotEmpty()) {
             return output + "[stderr] " + errOutput.trim()
         }
         return output
     }
 
-    // 创建并启用挂在 [sid] 会话上的 Visualizer（start / restart 共用）。
-    // 失败返回 null（异常细节进 logcat），调用方回落 error → Dart 侧用伪波形。
-    private fun createVisualizer(sid: Int): Visualizer? {
-        var viz: Visualizer? = null
-        return try {
-            viz = Visualizer(sid)
-            // 捕获尺寸取设备允许上限（2 的幂，一般 1024，个别 2048）：FFT 点数
-            // 越大，低频 log 分桶的分辨率越高。audioMotion 用 8192（AnalyserNode），
-            // Visualizer 上限受限但 512 bin 够用。
-            val range = Visualizer.getCaptureSizeRange()
-            val size = if (range != null && range.size >= 2) {
-                range[1].coerceAtMost(2048)
-            } else {
-                1024
-            }
-            viz.captureSize = size
-            vizFrameCount = 0
-            val listener = object : Visualizer.OnDataCaptureListener {
-                // 走【波形采集】：8bit 无符号、128 = 静音中心，格式无歧义。
-                // （此前走 getFft：官方布局是「前半实部/后半虚部」，但实测部分
-                // 机型无法据此解出正常谱形，格式存疑 ⇒ 改由 Dart 侧用波形自算
-                // 真实 FFT，任何机型都成立。）
-                override fun onWaveFormDataCapture(
-                    v: Visualizer?, waveform: ByteArray?, samplingRate: Int
-                ) {
-                    if (waveform == null) return
-                    vizFrameCount++
-                    // 首帧 + 每 100 帧打印一次峰值（诊断会话是否错挂：错挂时恒为 max=0）
-                    if (vizFrameCount == 1 || vizFrameCount % 100 == 0) {
-                        var m = 0
-                        for (b in waveform) {
-                            val u = b.toInt() and 0xFF
-                            if (u > m) m = u
-                        }
-                        Log.d(VIZ_TAG, "wave frame=$vizFrameCount len=${waveform.size} max=$m")
-                    }
-                    visualizerEventSink?.success(waveform)
-                }
-
-                override fun onFftDataCapture(v: Visualizer?, fft: ByteArray?, samplingRate: Int) {}
-            }
-            // 采样率取设备允许上限（毫赫兹单位，一般 20000 = 20Hz）；
-            // 帧间的平滑/回落由 Dart 侧渲染节拍补齐。
-            viz.setDataCaptureListener(listener, Visualizer.getMaxCaptureRate(), true, false)
-            viz.enabled = true
-            Log.d(VIZ_TAG, "attached sid=$sid size=$size samplingRate=${viz.samplingRate}")
-            viz
-        } catch (e: Exception) {
-            Log.d(VIZ_TAG, "attach FAILED sid=$sid err=$e")
-            // ⚠️ 构造成功后（captureSize/监听器/enable）任一步抛出，都会留下一个
-            // **已初始化但未释放**的 Visualizer 实例 —— 效果引擎的实例数有上限，
-            // 泄漏会让后续每次 attach 都失败（-3 症状雪上加霜），必须就地释放。
-            try {
-                viz?.release()
-            } catch (_: Exception) {
-            }
-            vizLastError = e.toString()
-            null
-        }
-    }
-
-    /// 从外部存储文档 URI 反解真实文件路径。
+    /// Resolve the real file path from an external-storage document URI.
     ///
-    /// 只处理 `com.android.externalstorage.documents`（系统文件选择器 / 其它文件
-    /// 管理器分享外部存储文件时的标准 authority）：document id 形如
-    /// `primary:Download/foo.txt` ⇒ `/storage/emulated/0/Download/foo.txt`。
-    /// 树 URI（ACTION_OPEN_DOCUMENT_TREE）与其它 authority 一律返回 null，
-    /// 交回 MediaStore DATA 列 / 缓存复制兜底。任何解析异常都吞掉返回 null。
+    /// Handles only `com.android.externalstorage.documents` (the standard authority used by the system file picker / other file
+    /// managers when sharing external-storage files): a document id looks like
+    /// `primary:Download/foo.txt` ⇒ `/storage/emulated/0/Download/foo.txt`.
+    /// Tree URIs (ACTION_OPEN_DOCUMENT_TREE) and other authorities always return null,
+    /// falling back to the MediaStore DATA column / cache copy. Any parsing exception is swallowed and returns null.
     private fun resolveExternalStorageDocument(uri: Uri): String? {
         try {
             if (uri.authority != "com.android.externalstorage.documents") return null
@@ -4229,9 +4050,9 @@ class MainActivity : AudioServiceFragmentActivity() {
         }
     }
 
-    /// 把 content URI 的内容复制进应用 cache，返回临时文件。
-    /// 供「私有 provider 分享」与「受限目录分享后选择打开」两条路径复用。
-    /// 输入流打不开时返回 null（调用方回报 RESOLVE_ERROR）。
+    /// Copy the contents of a content URI into the app cache and return a temporary file.
+    /// Reused by both the “private-provider share” and “open after sharing from a restricted directory” paths.
+    /// Returns null when the input stream cannot be opened (the caller reports RESOLVE_ERROR).
     private fun copyContentUriToCache(uri: Uri, fileName: String): File? {
         val cacheDir = applicationContext.cacheDir
         val prefix = "incoming_" + System.currentTimeMillis() + "_"

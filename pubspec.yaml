@@ -13,7 +13,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # On iOS, the build name is used as CFBundleShortVersionString and the build number as CFBundleVersion.  
 # On Windows, the build name provides the major, minor, and patch parts of the product and file versions,  
 # while the build number is used as the build suffix.  
-version: 0.1.5+123
+version: 0.1.6+124
   
 environment:  
   sdk: ^3.11.5  

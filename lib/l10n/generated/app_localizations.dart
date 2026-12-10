@@ -15390,12 +15390,6 @@ abstract class L10n {
   /// **'Lyric settings'**
   String get lyric_settings;
 
-  /// No description provided for @audioSpectrumToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Spectrum visualization'**
-  String get audioSpectrumToggle;
-
   /// No description provided for @lyric_style_pv.
   ///
   /// In en, this message translates to:

@@ -65,7 +65,6 @@ class SpecialThanksScreen extends StatelessWidget {
     'dartssh2 — SFTP 协议实现',
     'Syncfusion — PDF / Office 文档渲染',
     'flutter_secure_storage — 凭据安全存储',
-    'audioMotion-analyzer — 音频频谱可视化算法参考 (AGPL-3.0)',
   ];
 
   @override
