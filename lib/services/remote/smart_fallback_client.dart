@@ -467,10 +467,11 @@ class SmartFallbackRemoteClient extends RemoteClient {
   );
 }
 
-/// 「自动化 Intent（MacroDroid / Tasker）」帮助弹窗（issue #83）。
+/// Automation Intent (MacroDroid / Tasker) help dialog (issue #83).
 ///
-/// 展示三种触发方式（Action Intent / URI 深链）对应的参数与一键复制行，
-/// 让高级用户能把「打开某条远程连接（可带子目录）」挂进自动化流程。
+/// Shows the parameters and copy buttons for three trigger styles (Action Intent
+/// and URI deep links), so advanced users can hook "open a remote connection
+/// (optionally with a subdirectory)" into an automation flow.
 Future<void> showRemoteIntentHelpDialog(
   BuildContext context,
   NetworkConnectionModel conn,

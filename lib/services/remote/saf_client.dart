@@ -92,8 +92,8 @@ class SafRemoteClient extends RemoteClient {
 
   @override
   Future<void> downloadRange(String remotePath, String localPath, int startByte, int length) async {
-    // SAF 基于 ContentResolver，文件为本地存储，range 下载意义不大，
-    // 直接回退到完整下载（数据来源是本地 USB/SD 卡，非网络）
+    // SAF uses ContentResolver and local storage, so range downloads add little;
+    // fall back to a full download (the source is a local USB/SD card, not the network).
     await downloadFile(remotePath, localPath, (_) {});
   }
 
