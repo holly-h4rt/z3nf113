@@ -52,7 +52,7 @@ class _RemoteDirectoryPickerScreenState extends State<RemoteDirectoryPickerScree
 
   Future<void> _initClient() async {
     final conn = widget.connection;
-    // issue #83：目录选择器的客户端也会用于后续远程传输，必须带 SOCKS5 设置。
+    // issue #83: the picker's client is also used for later remote transfers, so it must include SOCKS5 settings.
     try {
       _client = NetworkConnectionsService.buildRemoteClient(conn);
     } catch (e) {
@@ -122,7 +122,7 @@ class _RemoteDirectoryPickerScreenState extends State<RemoteDirectoryPickerScree
     Navigator.pop(context, _currentPath);
   }
 
-  /// 在当前远程目录下新建文件夹，成功后刷新当前目录列表。
+  /// Create a folder in the current remote directory and refresh the list on success.
   Future<void> _createFolder() async {
     final client = _client;
     if (client == null) return;

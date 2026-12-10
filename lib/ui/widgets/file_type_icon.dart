@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// 通用文件类型图标：图标在上，格式标签（JPG、PNG、PDF、DOC 等）在图标下方。
-/// 与 ArchiveTypeIcon 类似的布局，但支持自定义图标。
+/// Generic file type icon: icon on top with the format label (JPG, PNG, PDF, DOC, etc.) below.
+/// Layout matches ArchiveTypeIcon but supports a custom icon.
 class FileTypeIcon extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -54,7 +54,7 @@ class FileTypeIcon extends StatelessWidget {
     );
   }
 
-  /// 根据标签长度自适应字号
+  /// Adapt the font size to the label length.
   double _labelFontSize(String label) {
     switch (label.length) {
       case 1:

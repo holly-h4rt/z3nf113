@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/icon_fonts/broken_icons.dart';
 import 'package:z3nf113/l10n/generated/app_localizations.dart';
 
-/// 选择以何种内置类型打开未知格式文件（图二）。
-/// 返回 'text' / 'audio' / 'video' / 'image'，取消返回 null。
+/// Choose which built-in type should open an unknown-format file (second screenshot).
+/// Returns 'text' / 'audio' / 'video' / 'image', or null when cancelled.
 class PickFileTypeSheet extends StatelessWidget {
   final String fileName;
   final String fileExtension;

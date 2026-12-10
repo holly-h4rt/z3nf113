@@ -200,8 +200,9 @@ class _BackupListTabState extends State<BackupListTab> {
                   color: theme.colorScheme.secondary,
                   onTap: () {
                     Navigator.pop(context);
-                    // 先弹回首页，再切到浏览 Tab 定位到 APK 所在目录
-                    // 若应用管理页面仍压在首页之上，Tab 切换在后台发生但不可见
+                    // Pop back to the home page, then switch to the Browse tab and
+                    // locate the APK's directory. If the app manager page stays on top,
+                    // the tab switch happens in the background and is invisible.
                     final provider = context.read<FileManagerProvider>();
                     Navigator.of(context).popUntil((route) => route.isFirst);
                     final dirPath = apkPath.substring(0, apkPath.lastIndexOf('/'));

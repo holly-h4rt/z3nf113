@@ -140,7 +140,7 @@ class AboutZ3nF113Screen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  // 版本号文本：动态读取 pubspec，避免发版 bump 时漏改显示旧版本
+                  // Version text: read from pubspec dynamically so a release bump cannot leave an old version displayed.
                   FutureBuilder<String>(
                     future: getAppVersion(),
                     builder: (context, snapshot) {
@@ -250,7 +250,7 @@ class AboutZ3nF113Screen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
 
-                  // 隐私政策：只读浏览（同意版本在首次启动时由同意弹窗管理）
+                  // Privacy policy: read-only view (the consent version is managed by the first-launch consent dialog).
                   _buildSocialAction(
                     context,
                     icon: Icons.privacy_tip_rounded,
@@ -258,7 +258,7 @@ class AboutZ3nF113Screen extends StatelessWidget {
                     onTap: () => showPrivacyPolicyReadOnly(context),
                   ),
                   const SizedBox(height: 10),
-                  // 特别鸣谢：打赏者 / 原作者 / 开源组件 / 建议反馈用户
+                  // Special thanks: donors, original authors, open-source components, and feedback contributors.
                   _buildSocialAction(
                     context,
                     icon: Icons.volunteer_activism_rounded,
