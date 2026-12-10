@@ -9,8 +9,9 @@ class FileItemModel {
   final int size;
   final DateTime modified;
 
-  /// 是否真实被加密（仅在加密挂载点目录内枚举时由 CryptVFS 标记）。
-  /// 用于浏览页只给真实加密的条目显示🔐角标，其余正常显示。
+  /// Whether this item is actually encrypted (set by CryptVFS only when listing
+  /// inside an encrypted mount). Only truly encrypted items get the lock badge;
+  /// others render normally.
   final bool isEncrypted;
 
   /// Remote file metadata — null for local files
@@ -18,10 +19,11 @@ class FileItemModel {
 
   bool get isRemote => remoteSource != null;
 
-  /// 用于图标/类型判断的显示路径。
-  /// 远程加密条目的 [path] 是密文虚拟路径（如 `cryptremote://conn|/a/b/cipherName`），
-  /// 直接用 [path] 取扩展名会得到 base32 密文扩展名，导致图标全部显示为未知格式。
-  /// 此时 [name] 是解密后的真实文件名，因此类型判断应使用 [displayPath]。
+  /// Display path used for icon and type detection.
+  /// For remote encrypted items, [path] is a ciphertext virtual path (for example,
+  /// `cryptremote://conn|/a/b/cipherName`); taking the extension from [path] yields
+  /// a base32 ciphertext extension, so icons all appear as unknown formats. In that
+  /// case [name] is the decrypted real filename, so type detection must use [displayPath].
   String get displayPath => path.startsWith('cryptremote://') ? name : path;
 
   FileItemModel({

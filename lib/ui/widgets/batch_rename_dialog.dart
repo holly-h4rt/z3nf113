@@ -182,9 +182,10 @@ class _BatchRenameDialogState extends State<BatchRenameDialog> {
         result = newBaseName + finalExt;
       }
     }
-    // 防注入：查找/替换文本、命名模式、扩展名都可能引入路径分隔符或控制
-    // 字符（曾导致批量重命名后嵌套路径，进而在兜底逻辑里建出同名文件夹、
-    // 文件藏在里面）。统一清洗为单段名后再交给 renameFile。
+    // Prevent injection: find/replace text, naming patterns, and extensions can
+    // introduce path separators or control characters (which previously created
+    // nested paths and same-named folders in fallback logic). Sanitize everything
+    // to a single path segment before calling renameFile.
     return sanitizeFileName(result) ?? result;
   }
 
@@ -659,8 +660,9 @@ class _BatchRenameDialogState extends State<BatchRenameDialog> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      // 内层 DraggableScrollableSheet 已负责拖拽；外层模态拖拽会和预览列表
-      // 滚动抢手势，下拉到顶时可能直接关闭面板。
+      // The inner DraggableScrollableSheet already handles dragging; an outer
+      // modal drag would compete with the preview list's scroll and could close
+      // the sheet when the list reaches the top.
       enableDrag: false,
       backgroundColor: theme.scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(

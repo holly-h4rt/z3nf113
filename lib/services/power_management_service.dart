@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
 
-/// 电源管理服务：后台播放时请求忽略电池优化 + 申请唤醒锁，
-/// 防止系统休眠导致音频播放中断。
+/// Power management service: requests battery optimization exemption and a wake
+/// lock during background playback so system sleep does not interrupt audio.
 class PowerManagementService {
   static const MethodChannel _channel = MethodChannel('com.n1g31.z3nf113/power_manager');
 
-  /// 检查是否已忽略电池优化
+  /// Check whether battery optimization is already ignored.
   static Future<bool> isIgnoringBatteryOptimizations() async {
     if (!Platform.isAndroid) return true;
     try {
@@ -17,7 +17,7 @@ class PowerManagementService {
     }
   }
 
-  /// 请求忽略电池优化（弹出系统设置页面）
+  /// Request battery optimization exemption (opens the system settings page).
   static Future<bool> requestIgnoreBatteryOptimizations() async {
     if (!Platform.isAndroid) return false;
     try {
@@ -28,7 +28,7 @@ class PowerManagementService {
     }
   }
 
-  /// 申请唤醒锁（后台播放时保持 CPU 运行）
+  /// Acquire a wake lock to keep the CPU running during background playback.
   static Future<void> acquireWakeLock() async {
     if (!Platform.isAndroid) return;
     try {
@@ -36,7 +36,7 @@ class PowerManagementService {
     } catch (_) {}
   }
 
-  /// 释放唤醒锁
+  /// Release the wake lock.
   static Future<void> releaseWakeLock() async {
     if (!Platform.isAndroid) return;
     try {
