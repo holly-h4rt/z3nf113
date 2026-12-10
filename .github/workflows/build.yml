@@ -95,6 +95,8 @@ jobs:
             echo "Keystore secrets not found, skipping cryptographic signing setup."  
           fi  
   
+      # Flutter 3.44+ intentionally leaves libapp.so stripping to AGP, so
+      # gen_snapshot warns about the intermediate DWARF. The packaged APK is stripped.
       - name: Build Split APKs  
         run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/app/outputs/symbols --no-tree-shake-icons  
   
