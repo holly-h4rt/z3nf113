@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../core/icon_fonts/broken_icons.dart';
 import '../../../services/system_volume_service.dart';
 
-/// 音量按钮（音频播放器底部工具行最右侧）。
+/// Volume button (far right of the audio player's bottom toolbar).
 ///
-/// 交互（与系统媒体音量 STREAM_MUSIC **双向同步**）：
-/// * **点按** = 静音 / 恢复到静音前的音量（记忆在 [SystemVolumeService]）；
-/// * **按住横向拖动** = 连续调节（左右均可，约 180px 走完全量程）；
-/// * 音量键 / 系统音量面板的改动会经 volume_events 实时反映到图标状态
-///   （静音 / 低 / 高），不依赖按钮自己维护的假状态。
+/// Interaction (two-way sync with the system media volume STREAM_MUSIC):
+/// * **Tap** = mute / restore the volume from before muting (remembered in [SystemVolumeService]);
+/// * **Press and drag horizontally** = continuous adjustment (either direction; about 180px covers the full range);
+/// * Changes from the volume keys / system volume panel are reflected on the icon in real time via volume_events
+///   (muted / low / high), without relying on fake state maintained by the button itself.
 class AudioVolumeButton extends StatefulWidget {
   final double iconSize;
   final BoxConstraints constraints;
@@ -33,7 +33,7 @@ class _AudioVolumeButtonState extends State<AudioVolumeButton> {
   @override
   void initState() {
     super.initState();
-    // 幂等：读当前系统音量 + 订阅音量变化广播（页面/控件首次进入即生效）。
+    // Idempotent: read the current system volume and subscribe to volume-change broadcasts (takes effect on first entry).
     _svc.ensureInitialized();
   }
 
@@ -56,7 +56,7 @@ class _AudioVolumeButtonState extends State<AudioVolumeButton> {
           onHorizontalDragStart: (_) => _dragStartVolume = vol,
           onHorizontalDragUpdate: (d) {
             final start = _dragStartVolume ?? vol;
-            // 180px 逻辑像素 = 全量程；左右都能拖。
+            // 180 logical pixels = full range; draggable in either direction.
             _svc.setVolume(start + d.delta.dx / 180);
           },
           onHorizontalDragEnd: (_) => _dragStartVolume = null,

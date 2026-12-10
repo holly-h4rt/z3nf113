@@ -4,8 +4,8 @@ import '../core/utils.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'file_item_model.dart';
 
-/// 浏览页按类别过滤的枚举。
-/// `none` 表示不过滤，保留所有文件与文件夹。
+/// Enum for filtering the browse page by category.
+/// `none` means no filtering, keeping all files and folders.
 enum CategoryFilterType {
   none,
   images,
@@ -18,7 +18,7 @@ enum CategoryFilterType {
 }
 
 extension CategoryFilterTypeExtension on CategoryFilterType {
-  /// 显示名称，使用现有分类文案，减少重复翻译。
+  /// Display name, reusing the existing category strings to reduce duplicate translation.
   String label(BuildContext context) {
     final l10n = L10n.of(context);
     switch (this) {
@@ -41,7 +41,7 @@ extension CategoryFilterTypeExtension on CategoryFilterType {
     }
   }
 
-  /// 对应图标。
+  /// Corresponding icon.
   IconData get icon {
     switch (this) {
       case CategoryFilterType.none:
@@ -63,7 +63,7 @@ extension CategoryFilterTypeExtension on CategoryFilterType {
     }
   }
 
-  /// 是否匹配指定文件。文件夹始终匹配，保证导航可用。
+  /// Whether the given file matches. Folders always match so navigation remains usable.
   bool matches(FileItemModel file) {
     if (file.isDirectory) return true;
     final path = file.path;
@@ -81,7 +81,7 @@ extension CategoryFilterTypeExtension on CategoryFilterType {
       case CategoryFilterType.archives:
         return FileUtils.isArchive(path);
       case CategoryFilterType.apks:
-        // effectiveExtension 已忽略 IM 追加后缀（`app.apk.1` → `apk`）。
+        // effectiveExtension already ignores IM-appended suffixes (`app.apk.1` → `apk`).
         final ext = FileUtils.effectiveExtension(path);
         return ext == 'apk' || ext == 'aab';
       case CategoryFilterType.others:
@@ -96,7 +96,7 @@ extension CategoryFilterTypeExtension on CategoryFilterType {
     }
   }
 
-  /// 持久化用的字符串标识。
+  /// String identifier used for persistence.
   String get value {
     switch (this) {
       case CategoryFilterType.none:
@@ -140,8 +140,8 @@ CategoryFilterType categoryFilterTypeFromString(String? value) {
   }
 }
 
-/// 将逗号分隔的持久化字符串解析为多选集合。
-/// 空字符串或 null 返回空集合（表示不过滤，显示全部）。
+/// Parse a comma-separated persistence string into a multi-select set.
+/// An empty string or null returns an empty set (meaning no filtering, show everything).
 Set<CategoryFilterType> categoryFilterTypeSetFromString(String? value) {
   if (value == null || value.isEmpty) return {};
   return value
@@ -152,13 +152,13 @@ Set<CategoryFilterType> categoryFilterTypeSetFromString(String? value) {
       .toSet();
 }
 
-/// 将多选集合序列化为逗号分隔字符串用于持久化。
+/// Serialize a multi-select set into a comma-separated string for persistence.
 String categoryFilterTypesToString(Set<CategoryFilterType> set) {
   return set.map((t) => t.value).where((v) => v.isNotEmpty).join(',');
 }
 
-/// 判断文件是否匹配任一已选类别（文件夹始终匹配）。
-/// [selected] 为空集合时表示不过滤。
+/// Determine whether a file matches any selected category (folders always match).
+/// An empty [selected] set means no filtering.
 bool matchesAnyCategory(Set<CategoryFilterType> selected, FileItemModel file) {
   if (file.isDirectory) return true;
   if (selected.isEmpty) return true;
