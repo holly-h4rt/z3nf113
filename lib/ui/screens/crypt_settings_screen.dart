@@ -9,9 +9,9 @@ import '../../services/crypt_auto_encrypt_service.dart';
 import 'crypt_mount_edit_screen.dart';
 import '../widgets/circled_back_button.dart';
 
-/// 加密设置页面
+/// Encryption settings page
 ///
-/// 显示所有已配置的加密挂载点，支持添加、编辑、删除和浏览。
+/// Shows all configured encryption mount points and supports adding, editing, deleting, and browsing.
 class CryptSettingsScreen extends StatefulWidget {
   const CryptSettingsScreen({super.key});
 
@@ -40,7 +40,7 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
     }
   }
 
-  /// 新建一份配置档案
+  /// Create a new profile
   Future<void> _addProfile() async {
     final result = await Navigator.push<bool>(
       context,
@@ -52,7 +52,7 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
     }
   }
 
-  /// 编辑配置档案（密码与加盐只读）
+  /// Edit a profile (password and salt are read-only)
   Future<void> _editProfile(CryptProfile profile) async {
     final result = await Navigator.push<bool>(
       context,
@@ -105,7 +105,7 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
     _refreshBrowser();
   }
 
-  /// 配置档案变化后让浏览页重建挂载点缓存（否则仍按旧密钥枚举）
+  /// After a profile changes, make the browse page rebuild the mount-point cache (otherwise it still enumerates with the old key)
   void _refreshBrowser() {
     try {
       context.read<FileManagerProvider>().refreshCryptMountPoints();
@@ -134,7 +134,7 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
           : ListView(
               padding: const EdgeInsets.symmetric(vertical: 8),
               children: [
-                // ① 配置档案区（名称唯一，可多组密码+加盐）
+                // ① Profiles section (unique names; multiple password + salt sets allowed)
                 _buildSectionHeader(
                   theme,
                   icon: Icons.key_outlined,
@@ -163,7 +163,7 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
                 else
                   ..._profiles.map((p) => _buildProfileTile(p, theme, l10n)),
                 const SizedBox(height: 12),
-                // ② 自动关联：本地 / 远程加密文件的自动识别与登记
+                // ② Auto-association: automatic detection and registration of local / remote encrypted files
                 _buildSectionHeader(
                   theme,
                   icon: Icons.link_outlined,
@@ -208,12 +208,12 @@ class _CryptSettingsScreenState extends State<CryptSettingsScreen> {
     );
   }
 
-  /// 「自动关联」开关：把**已经识别到的**加密文件登记进对应登记表 ——
-  /// 本地写进「原地加密目录登记表」（浏览/解密自此有确定性依据），
-  /// 远程写进「关联远程加密目录」登记表（可在保险箱以明文名打开解密）。
+  /// "Auto-association" switch: register **already-detected** encrypted files into the corresponding registry —
+  /// locally into the "in-place encrypted directory registry" (giving browsing/decryption a deterministic basis from then on),
+  /// remotely into the "associated remote encrypted directory" registry (decryptable in the vault under plaintext names).
   ///
-  /// 判定都发生在**浏览目录时**（列表已经读出来了），开/关本身零开销；
-  /// 旧版「实时监听 + 新文件自动加密」的开关已下线（默认值仍为关闭）。
+  /// Detection happens **while browsing a directory** (once the list is already read), so toggling itself costs nothing;
+  /// the old "real-time watch + auto-encrypt new files" switch has been retired (its default remains off).
   Widget _buildAutoAssocTile(
     ThemeData theme, {
     required IconData icon,

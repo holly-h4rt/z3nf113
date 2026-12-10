@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-/// 单行文本过长时向左循环滚动（跑马灯）组件。
-/// - 文本宽度未超过可用宽度时，按原样式静态显示（不滚动）。
-/// - 文本超宽时，以“文本 + 间距 + 文本”无缝循环向左滚动。
-/// - 速度由 [speed]（逻辑像素/秒）精确控制，用 Ticker 按累计时间计算位移，
-///   避免 AnimationController.duration 被重复赋值导致速度异常。
+/// Marquee component that scrolls a too-long single line of text leftward in a loop.
+/// - When the text width does not exceed the available width, display it statically in the original style (no scrolling).
+/// - When the text is too wide, scroll left seamlessly as "text + gap + text" in a loop.
+/// - Speed is controlled precisely by [speed] (logical pixels/second); a Ticker computes displacement from accumulated time
+///   to avoid abnormal speed caused by repeatedly assigning AnimationController.duration.
 class MarqueeText extends StatefulWidget {
   final String text;
   final TextStyle? style;
   final TextAlign textAlign;
 
-  /// 两次文本之间的间距（逻辑像素），也是循环滚动周期的间隔。
+  /// Gap between two text copies (logical pixels), also the interval of the scroll loop.
   final double gap;
 
-  /// 滚动速度（逻辑像素/秒），越大越快。
+  /// Scroll speed (logical pixels/second); larger is faster.
   final double speed;
 
-  /// 是否处于激活状态（如正在播放）。为 false 时配合 [scrollWhenPaused] 停止滚动。
+  /// Whether active (e.g., currently playing). When false, scrolling stops together with [scrollWhenPaused].
   final bool active;
 
-  /// 非激活（暂停）时是否仍然滚动。
+  /// Whether to keep scrolling while inactive (paused).
   final bool scrollWhenPaused;
 
   const MarqueeText({
@@ -76,7 +76,7 @@ class _MarqueeTextState extends State<MarqueeText>
         final textHeight = tp.height;
         _overflow = textWidth > maxWidth;
 
-        // 未超宽：静态显示，与普通 Text 行为一致
+        // Not too wide: display statically, same as a normal Text
         if (!_overflow) {
           return Text(
             widget.text,
@@ -87,7 +87,7 @@ class _MarqueeTextState extends State<MarqueeText>
           );
         }
 
-        // 超宽但当前不滚动：停靠在开头（左对齐裁剪）
+        // Too wide but not scrolling: park at the start (left-aligned and clipped)
         final shouldScroll = widget.scrollWhenPaused || widget.active;
         if (!shouldScroll) {
           return SizedBox(
@@ -106,7 +106,7 @@ class _MarqueeTextState extends State<MarqueeText>
           );
         }
 
-        // 向左循环滚动：按恒定速度（px/s）计算当前位移
+        // Scroll left in a loop: compute the current displacement at constant speed (px/s)
         final total = textWidth + widget.gap;
         final cycleSec = total / widget.speed;
         final phase = (_elapsed.inMicroseconds / 1000000) % cycleSec;

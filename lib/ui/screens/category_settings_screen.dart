@@ -7,21 +7,21 @@ import 'package:z3nf113/l10n/generated/app_localizations.dart';
 import 'more_settings_screen.dart';
 import '../widgets/circled_back_button.dart';
 
-/// 「分类页设置」子页面：只收纳作用于主屏幕（分类页）的设置项。
+/// "Category page settings" sub-page: holds only the settings that affect the home screen (category page).
 ///
-/// 纯 UI 重组（自原主列表 /「常规与行为」分流而来）：本页不持有任何新状态，
-/// 入口直接打开「自定义快捷方式」对话框，背后仍是同一份 provider / 偏好存储。
-/// （原 selectionActionBarList 的「导航栏设置」入口与「隐藏操作栏文字」开关
-/// 分别上移为顶层「导航栏与底栏」入口与 NavBarSettingsSheet 面板项，见
-/// more_settings_screen.dart 主列表与 nav_bar_settings_sheet.dart。）
+/// Pure UI reorganization (split off from the original main list / "General & behavior"): this page holds no new state;
+/// the entry opens the "Customize shortcuts" dialog directly, backed by the same provider / preference storage.
+/// (The original selectionActionBarList "Nav bar settings" entry and "Hide action bar labels" switch
+/// were moved up to a top-level "Nav bar and bottom bar" entry and a NavBarSettingsSheet panel item, respectively; see
+/// the main list in more_settings_screen.dart and nav_bar_settings_sheet.dart.)
 class CategorySettingsScreen extends StatelessWidget {
   const CategorySettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // 「导航栏常驻其他页面」：开启时本页（全屏路由）也显示与首页同款的底部
-    // 4-tab —— 点击经 HomeScreen.pendingTabSwitch 回首页并切换到对应 tab；
-    // 开关关闭时原样返回本页，行为与接入前一致。
+    // "Nav bar persists on other pages": when enabled, this page (a full-screen route) also shows the same bottom
+    // 4-tab bar as the home screen — tapping returns home via HomeScreen.pendingTabSwitch and switches to that tab;
+    // when the switch is off, it returns to this page unchanged, matching the behavior before integration.
     return PersistentNavBarScope(
       child: Scaffold(
       appBar: AppBar(
@@ -33,7 +33,7 @@ class CategorySettingsScreen extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.only(top: 16, left: 16, right: 16, bottom: MediaQuery.paddingOf(context).bottom + 16),
           children: [
-            // 主屏幕自定义：重排 / 显隐分类页快捷分类卡片（原 homeScreenList 全部项）。
+            // Home screen customization: reorder / show or hide the category page's quick category cards (all original homeScreenList items).
             SettingsTile(
               icon: Broken.setting_2,
               title: L10n.of(context).msge7d18d73,

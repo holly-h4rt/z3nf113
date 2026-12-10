@@ -4,30 +4,30 @@ import '../../core/utils.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../services/install_status_service.dart';
 
-/// 安装包（APK / XAPK / APKS / APKM / AAB）图标下方的「已安装 / 未安装」标识。
+/// "Installed / Not installed" badge below the icon of a package (APK / XAPK / APKS / APKM / AAB).
 ///
-/// 渲染规则：
-/// - 非安装包 / 远程文件 / 加密文件 → 不渲染（不占位）；
-/// - 原生查询尚未返回、或无法判定（损坏包、不认识的容器）→ 不渲染（留白，避免先闪一个错的值）；
-/// - 已安装 → 绿色实心标签；未安装 → 中性描边标签。
+/// Rendering rules:
+/// - Not a package / remote file / encrypted file → not rendered (no placeholder);
+/// - Native query has not returned, or cannot be determined (corrupt package, unknown container) → not rendered (leave blank to avoid briefly flashing a wrong value);
+/// - Installed → solid green badge; not installed → neutral outlined badge.
 ///
-/// 同一个 [path] 在同一帧内多次构建只会登记一次查询（见 [InstallStatusCache]）。
+/// The same [path] built multiple times within one frame registers only one query (see [InstallStatusCache]).
 class InstallStatusBadge extends StatelessWidget {
-  /// 文件绝对路径（远程路径以 `remote://` 开头，会被跳过）。
+  /// Absolute file path (remote paths start with `remote://` and are skipped).
   final String path;
 
-  /// 文件大小与修改时间参与「指纹」计算：文件被替换后自动重查。
+  /// File size and modification time participate in the "fingerprint": the file is re-queried automatically after replacement.
   final int size;
   final int modifiedMs;
 
-  /// 与所在列表 / 网格的图标缩放保持一致。
+  /// Keeps the icon scale consistent with the containing list / grid.
   final double scale;
 
-  /// 紧凑模式（双栏等窄条目）：更小字号与内边距。
+  /// Compact mode (narrow entries such as dual-pane): smaller font size and padding.
   final bool compact;
 
-  /// 限宽（一般传图标宽度）。传了就把它压进这个宽度内（必要时整体缩放），
-  /// 避免德语 / 俄语这类长文案把列表左侧图标列撑宽、把文件名挤走。
+  /// Width limit (usually the icon width). When provided, the badge is constrained to this width (scaled down as a whole if needed),
+  /// preventing long texts such as German / Russian from widening the icon column on the left of the list and squeezing out file names.
   final double? maxWidth;
 
   const InstallStatusBadge({

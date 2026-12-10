@@ -7,15 +7,15 @@ class FolderTab {
   String currentPath;
   List<FileItemModel> currentFiles;
 
-  /// 本标签页的内容是否已尝试列举过。
+  /// Whether this tab's contents have been enumerated at least once.
   ///
-  /// 标签页可以从 SharedPreferences 恢复出来（「记住上次打开文件夹」），此时
-  /// [currentFiles] 是空常量列表，但目录从未被列举 —— 与「这是个空目录」是两件事。
-  /// 恢复出的标签页靠这个标记决定要不要补一次 `loadDirectory`：
-  /// 不补的话切过去就是一片空白，必须手动下拉刷新才有内容。
-  /// 由 [FileManagerProvider.loadDirectory] 入口置位（不在此处赋值），
-  /// 因此任何加载路径（切换 / 新建 / 前进后退 / 手动刷新）都会自动置位。
-  /// **不参与持久化**：重启后所有恢复出来的标签页都是 false，正是需要它的场景。
+  /// A tab can be restored from SharedPreferences ("remember last opened folder"); in that case
+  /// [currentFiles] is an empty constant list, but the directory has never been enumerated — which is different from "this is an empty directory".
+  /// A restored tab uses this flag to decide whether to run `loadDirectory` once more:
+  /// without it, switching to the tab shows a blank page and requires a manual pull-to-refresh to get content.
+  /// Set by the [FileManagerProvider.loadDirectory] entry point (not assigned here),
+  /// so any load path (switch / create / forward-back / manual refresh) sets it automatically.
+  /// **Not persisted**: after a restart every restored tab is false, which is exactly the scenario that needs it.
   bool hasLoaded;
   bool isLoading;
   bool isRestrictedMode;
@@ -33,14 +33,14 @@ class FolderTab {
   RemoteClient? remoteClient;
   NetworkConnectionModel? remoteConnection;
 
-  // ── 远程加密目录（cryptremote://，客户端解密，支持读写）──
+  // ── Remote encrypted directory (cryptremote://, client-side decryption, read-write) ──
   bool isCryptRemote;
 
-  /// 当前路径是否为压缩包内浏览视图（`zip://{zip绝对路径}|{内部目录}` 虚拟路径）。
+  /// Whether the current path is an in-archive browse view (a `zip://{zip absolute path}|{inner directory}` virtual path).
   ///
-  /// 压缩包内浏览复用 FolderTab 的 currentPath/currentFiles/pathHistory 承载，
-  /// 不新增持久化字段：按 currentPath 前缀识别即可，重启后恢复出的 zip:// 路径
-  /// 会由 provider 的 zip 分支重新解析压缩包，无需额外状态。
+  /// In-archive browsing reuses FolderTab's currentPath/currentFiles/pathHistory,
+  /// adding no persistence fields: it is identified by the currentPath prefix, and a zip:// path restored after a restart
+  /// is re-parsed by the provider's zip branch, requiring no extra state.
   bool get isZipView => currentPath.startsWith('zip://');
 
   // ── Per-tab navigation history ──
