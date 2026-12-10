@@ -389,6 +389,9 @@ public class AudioService extends MediaBrowserServiceCompat {
     }
 
     @Override
+    // FLAG_HANDLES_TRANSPORT_CONTROLS is deprecated and a no-op on API 26+,
+    // but still enables transport controls on API 24-25 (minSdk 24).
+    @SuppressWarnings("deprecation")
     public void onCreate() {
         super.onCreate();
         instance = this;
