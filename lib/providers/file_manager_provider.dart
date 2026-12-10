@@ -429,7 +429,6 @@ class FileManagerProvider extends ChangeNotifier {
     _showFolderContentsCount = PreferencesService.getShowFolderContentsCount();
     _showFolderSizes = PreferencesService.getShowFolderSizes();
     _adaptiveMultiLineNames = PreferencesService.getAdaptiveMultiLineNames();
-    _hideActionMenuButtons = PreferencesService.getHideActionMenuButtons();
     _showActionMenuButtons = PreferencesService.getShowActionMenuButtons();
     _actionMenuDisplayMode = PreferencesService.getActionMenuDisplayMode();
     _activeAppIcon = PreferencesService.getActiveAppIcon();
@@ -1929,8 +1928,6 @@ class FileManagerProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 兼容旧代码：保留 _hideActionMenuButtons 字段（不再主动使用，但部分代码可能引用）
-  bool _hideActionMenuButtons = false;
   // 新设置：是否显示三点操作按钮（默认开启）
   bool _showActionMenuButtons = true;
   bool get showActionMenuButtons => _showActionMenuButtons;
@@ -1961,12 +1958,6 @@ class FileManagerProvider extends ChangeNotifier {
   void setActionMenuDisplayMode(String mode) {
     _actionMenuDisplayMode = mode;
     PreferencesService.saveActionMenuDisplayMode(mode);
-    notifyListeners();
-  }
-
-  void toggleHideActionMenuButtons() {
-    _hideActionMenuButtons = !_hideActionMenuButtons;
-    PreferencesService.saveHideActionMenuButtons(_hideActionMenuButtons);
     notifyListeners();
   }
 
