@@ -37,8 +37,7 @@ class WebSharingForegroundService : Service() {
         }
 
         val url = intent?.getStringExtra("url") ?: "http://127.0.0.1:8080"
-        val isInternet = intent?.getBooleanExtra("isInternet", false) ?: false
-        val title = intent?.getStringExtra("title") ?: if (isInternet) "Z3nF113 Internet Web Share" else "Z3nF113 Local Web Share"
+        val title = intent?.getStringExtra("title") ?: "Z3nF113 Local Web Share"
         val contentText = intent?.getStringExtra("contentText") ?: "Running at $url"
 
         val notificationIntent = Intent(this, MainActivity::class.java).apply {

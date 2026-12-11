@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'package:dartssh2/dartssh2.dart';
 import '../core/utils.dart';
 import 'preferences_service.dart';
 
@@ -15,38 +13,15 @@ class WebSharingService extends ChangeNotifier {
 
   static const _channel = MethodChannel('com.n1g31.z3nf113/web_sharing_service');
 
-  static const String _ed25519PrivateKeyPem = '''
------BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-QyNTUxOQAAACAWN3mZdOKrXnP+VFVDS6yuPfVgGbCOa0a/B0YHt7wfpAAAAJj80blj/NG5
-YwAAAAtzc2gtZWQyNTUxOQAAACAWN3mZdOKrXnP+VFVDS6yuPfVgGbCOa0a/B0YHt7wfpA
-AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
-9WAZsI5rRr8HRge3vB+kAAAAFWFkbWluQERFU0tUT1AtS1NIUkFVNw==
------END OPENSSH PRIVATE KEY-----
-''';
-
-  SSHClient? _sshClient;
-  SSHRemoteForward? _sshForward;
-
   HttpServer? _localServer;
   bool _isLocalActive = false;
   String _localIpAddress = '';
   int _port = 8080;
 
-  bool _isInternetActive = false;
-  String _internetShareLink = '';
-
-  /// 最近一次为公网隧道自动生成的访问口令（供 UI 展示；null 表示本次会话未生成过）
-  String? _lastGeneratedPassword;
-
-  String? get generatedPassword => _lastGeneratedPassword;
-
   // Getters
   bool get isLocalActive => _isLocalActive;
-  bool get isInternetActive => _isInternetActive;
   String get localIpAddress => _localIpAddress;
   int get port => _port;
-  String get internetShareLink => _internetShareLink;
   String get localServerUrl => 'http://$_localIpAddress:$_port';
 
   // Dynamic active clients state
@@ -61,7 +36,6 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
 
   // Notification text (localized via l10n)
   String _notifLocalTitle = 'Z3nF113 Local Web Share';
-  String _notifInternetTitle = 'Z3nF113 Internet Web Share';
   String _notifRunningText = 'Running at {url}';
 
   /// Set the locale for web sharing HTML pages with normalization
@@ -77,11 +51,9 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
   /// Set localized notification text (called from screen with L10n context)
   void setNotificationText({
     required String localTitle,
-    required String internetTitle,
     required String runningText,
   }) {
     _notifLocalTitle = localTitle;
-    _notifInternetTitle = internetTitle;
     _notifRunningText = runningText;
   }
 
@@ -114,14 +86,13 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
   }
 
   /// 注册一次原生超时回传：系统因 dataSync 额度到期摘掉前台服务时，
-  /// 必须同步关掉 HttpServer / 公网隧道，否则 UI 状态与实际监听不一致（issue #92）。
+  /// 必须同步关掉 HttpServer，否则 UI 状态与实际监听不一致（issue #92）。
   void _ensureNativeTimeoutHandler() {
     if (!Platform.isAndroid || _timeoutHandlerRegistered) return;
     _timeoutHandlerRegistered = true;
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'onServiceTimeout') {
         debugPrint('[Z3nF113] Web sharing foreground service timed out by system');
-        if (_isInternetActive) stopInternetTunnel();
         if (_isLocalActive) await stopLocalServer();
       }
       return null;
@@ -154,7 +125,6 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
       try {
         await _channel.invokeMethod('startWebSharingService', {
           'url': 'http://$_localIpAddress:$_port',
-          'isInternet': false,
           'title': _notifLocalTitle,
           'contentText': _notifRunningText.replaceAll('{url}', 'http://$_localIpAddress:$_port'),
         });
@@ -192,13 +162,10 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
     _speedTimer?.cancel();
     _speedTimer = null;
 
-    // Stop Native Android Service if the internet tunnel is also stopped
-    if (!_isInternetActive) {
-      try {
-        await _channel.invokeMethod('stopWebSharingService');
-      } catch (e) {
-        debugPrint('Failed to stop native web sharing service: $e');
-      }
+    try {
+      await _channel.invokeMethod('stopWebSharingService');
+    } catch (e) {
+      debugPrint('Failed to stop native web sharing service: $e');
     }
 
     notifyListeners();
@@ -229,17 +196,6 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
       diff |= (i < aUnits.length ? aUnits[i] : 0) ^ (i < bUnits.length ? bUnits[i] : 0);
     }
     return diff == 0;
-  }
-
-  /// 生成 8 位易读随机口令（去除易混淆字符 0/O/1/l/I）
-  static String _generateRandomPassword() {
-    const alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
-    final random = Random.secure();
-    final buffer = StringBuffer();
-    for (var i = 0; i < 8; i++) {
-      buffer.write(alphabet[random.nextInt(alphabet.length)]);
-    }
-    return buffer.toString();
   }
 
   /// 路径安全校验：目标路径归一化后必须仍在 rootDir 内（或恰为 rootDir）。
@@ -347,13 +303,7 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
         return p.basename(a.path).toLowerCase().compareTo(p.basename(b.path).toLowerCase());
       });
 
-      // Detect if accessed via public tunnel (localhost.run / Pinggy) or local network
-      final host = request.headers.value(HttpHeaders.hostHeader) ?? '';
-      final isInternet = host.contains('lhr.life') ||
-          host.contains('localhost.run') ||
-          host.contains('pinggy.link');
-
-      final html = await _generateExplorerHtml(uriPath, items, rootDir, isInternet);
+      final html = await _generateExplorerHtml(uriPath, items, rootDir);
       response.headers.contentType = ContentType.html;
       response.write(html);
       await response.close();
@@ -455,7 +405,7 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
   }
 
   // --- Beautiful served Dark HTML Page Builder ---
-  Future<String> _generateExplorerHtml(String currentPath, List<FileSystemEntity> items, String rootDir, bool isInternet) async {
+  Future<String> _generateExplorerHtml(String currentPath, List<FileSystemEntity> items, String rootDir) async {
     // 优先使用 App 设置的语言（通过 setWebLocale 设置），确保跟随 App 语言切换
     // _webLocale 默认为 'en'，在 startLocalServer 时会被设为 App 当前语言
     final lang = _webLocale;
@@ -729,7 +679,7 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
 
     final badgeHtml = '''
       <div class="header-actions">
-        <span class="status-indicator ${isInternet ? 'cloud' : 'local'}" title="${isInternet ? 'Secure Internet Share' : 'Local High-Speed Wi-Fi Share'}"></span>
+        <span class="status-indicator local" title="Local High-Speed Wi-Fi Share"></span>
         <button class="header-upload-btn" onclick="triggerFileInput()" title="Upload Files to this Folder">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <span id="uploadBtnText">${tr['upload']}</span>
@@ -2789,257 +2739,6 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
     return '127.0.0.1';
   }
 
-  // --- Real Internet Sharing cloud tunnel ---
-  Future<void> startInternetTunnel(String rootDir) async {
-    if (_isInternetActive) return;
-    _ensureNativeTimeoutHandler();
-
-    // 公网隧道暴露面远大于局域网，必须启用访问口令：
-    // 用户未设置时自动生成一个并持久化，UI 负责展示给用户。
-    if (PreferencesService.getWebSharePassword().isEmpty) {
-      final generated = _generateRandomPassword();
-      await PreferencesService.saveWebSharePassword(generated);
-      _lastGeneratedPassword = generated;
-      notifyListeners();
-    }
-
-    try {
-      // 1. Ensure local HTTP server is running
-      if (!_isLocalActive) {
-        await startLocalServer(rootDir);
-      }
-
-      _isInternetActive = true;
-      _internetShareLink = 'Establishing secure proxy tunnel...';
-      notifyListeners();
-
-      // Update Foreground Service with tunnel starting text
-      try {
-        await _channel.invokeMethod('startWebSharingService', {
-          'url': 'Establishing secure proxy tunnel...',
-          'isInternet': true,
-          'title': _notifInternetTitle,
-          'contentText': _notifRunningText.replaceAll('{url}', 'Establishing secure proxy tunnel...'),
-        });
-      } catch (e) {
-        debugPrint('Failed to start native web sharing service for tunnel: $e');
-      }
-
-      // 2. 依次尝试公共隧道节点：localhost.run（主，22 端口）→ Pinggy（备，443 端口）。
-      //    22 端口在部分运营商网络下会被阻断/QoS，备用节点走 443 提高连通率。
-      //    全部失败时才抛出携带节点名的最后一次错误，由 UI 透传真实原因。
-      Object? lastError;
-      for (final provider in _kTunnelProviders) {
-        try {
-          await _establishTunnel(provider);
-          lastError = null;
-          break;
-        } catch (e) {
-          debugPrint('Tunnel via ${provider.name} failed: $e');
-          lastError = e;
-          _cleanupTunnelConnection();
-        }
-      }
-      if (lastError != null) {
-        _internetShareLink = localServerUrl;
-        notifyListeners();
-        throw Exception(
-            'all tunnel nodes failed, last (${_kTunnelProviders.last.name}): $lastError');
-      }
-
-      // 4. Listen to incoming connection stream and pipe it to local HTTP Server (port 8080)
-      _sshForward!.connections.listen((connection) async {
-        try {
-          final localSocket = await Socket.connect('127.0.0.1', _port);
-          
-          connection.stream.cast<List<int>>().listen(
-            (data) => localSocket.add(data),
-            onError: (e) {
-              localSocket.close();
-              connection.sink.close();
-            },
-            onDone: () {
-              localSocket.close();
-              connection.sink.close();
-            },
-          );
-
-          localSocket.listen(
-            (data) => connection.sink.add(data),
-            onError: (e) {
-              localSocket.close();
-              connection.sink.close();
-            },
-            onDone: () {
-              localSocket.close();
-              connection.sink.close();
-            },
-          );
-        } catch (e) {
-          debugPrint('Error routing forwarded connection to local socket: $e');
-          connection.sink.close();
-        }
-      });
-
-      // 5. Start a session to obtain the allocated dynamic domain name from stdout
-      final session = await _sshClient!.execute('');
-      var stdoutBuffer = '';
-      bool linkResolved = false;
-
-      // Timeout fallback: if no domain is resolved within 30 seconds, use local URL
-      Future.delayed(const Duration(seconds: 30), () {
-        if (!_isInternetActive || linkResolved) return;
-        // Fallback: show local server URL so user can still use it
-        _internetShareLink = localServerUrl;
-        notifyListeners();
-        try {
-          _channel.invokeMethod('startWebSharingService', {
-            'url': _internetShareLink,
-            'isInternet': true,
-            'title': _notifInternetTitle,
-            'contentText': _notifRunningText.replaceAll('{url}', _internetShareLink),
-          });
-        } catch (_) {}
-      });
-
-      // Helper function to try matching URL patterns in combined output
-      void tryMatchUrl(String data) {
-        stdoutBuffer += data;
-        if (linkResolved) return;
-
-        debugPrint('Localhost.run output: $data');
-
-        // Try multiple regex patterns to match various localhost.run output formats
-        final patterns = [
-          // Standard domain pattern: xxx.localhost.run or xxx.lhr.life
-          RegExp(r'(https?://[a-zA-Z0-9.-]+\.(localhost\.run|lhr\.life))'),
-          // Pinggy 隧道域：旧 xxx.a.pinggy.link；2026-09 起免费档实际输出
-          // xxx.run.pinggy-free.link / xxx.free.pinggy.net（probe 实测）
-          RegExp(r'(https?://[a-zA-Z0-9.-]+\.(pinggy\.link|pinggy-free\.link|pinggy\.net))'),
-          // Domain without protocol
-          RegExp(r'([a-zA-Z0-9-]+\.(localhost\.run|lhr\.life|pinggy\.link|pinggy-free\.link|pinggy\.net))'),
-          // Any https URL in the output
-          RegExp(r'(https://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'),
-          // Generic URL pattern
-          RegExp(r'(https?://[^\s]+)'),
-        ];
-
-        // Pinggy 管理后台/登录域（dashboard.pinggy.io 等）：打开只会进登录页，
-        // 不是可访问的隧道地址，必须过滤。
-        bool isTunnelAdminUrl(String url) {
-          try {
-            final host = Uri.parse(url).host.toLowerCase();
-            return host == 'pinggy.io' || host.endsWith('.pinggy.io');
-          } catch (_) {
-            return false;
-          }
-        }
-
-        String? matchedUrl;
-        // ⚠️ 不能用 firstMatch：Pinggy 输出里「dashboard.pinggy.io」横幅在真实
-        // 隧道 URL 之前，firstMatch 永远命中横幅（黑名单过滤后返回 null，
-        // 后面的真实 URL 也被跳过 ⇒ 一直显示占位文本）。
-        // 改为按正则优先级扫描全部候选（allMatches），跳过管理后台域，
-        // 取第一个有效隧道地址。
-        for (final pattern in patterns) {
-          final matches = pattern.allMatches(stdoutBuffer);
-          for (final match in matches) {
-            var cand = match.group(1) ?? match.group(0)!;
-            if (!cand.startsWith('http')) {
-              cand = 'https://$cand';
-            }
-            if (isTunnelAdminUrl(cand)) continue;
-            matchedUrl = cand;
-            break;
-          }
-          if (matchedUrl != null) break;
-        }
-
-        if (matchedUrl != null) {
-          linkResolved = true;
-          _internetShareLink = matchedUrl;
-          notifyListeners();
-
-          // Update Foreground Service with real public URL!
-          try {
-            _channel.invokeMethod('startWebSharingService', {
-              'url': _internetShareLink,
-              'isInternet': true,
-              'title': _notifInternetTitle,
-              'contentText': _notifRunningText.replaceAll('{url}', _internetShareLink),
-            });
-          } catch (e) {
-            debugPrint('Failed to update native web sharing service with link: $e');
-          }
-        }
-      }
-
-      // Listen to stdout for URL
-      session.stdout.cast<List<int>>().transform(utf8.decoder).listen((data) {
-        tryMatchUrl(data);
-      });
-
-      // Also listen to stderr (some servers output URL there)
-      session.stderr.cast<List<int>>().transform(utf8.decoder).listen((data) {
-        tryMatchUrl(data);
-      });
-
-      // Start client real traffic speed timer
-      _startSpeedTimer();
-
-    } catch (e) {
-      debugPrint('Failed to start internet sharing tunnel: $e');
-      stopInternetTunnel();
-      rethrow;
-    }
-  }
-
-  /// 建立到指定公共隧道节点的 SSH 连接并完成远程端口转发。
-  /// 成功后 [_sshClient] / [_sshForward] 可用，调用方继续接管流量转发与域名解析。
-  /// 任何阶段失败都抛携带节点名的异常，供多节点回退逻辑记录并尝试下一个。
-  Future<void> _establishTunnel(_TunnelProvider provider) async {
-    SSHSocket socket;
-    try {
-      socket = await SSHSocket.connect(provider.host, provider.port,
-          timeout: const Duration(seconds: 15));
-    } catch (e) {
-      throw Exception('${provider.name}: SSH connect failed: $e');
-    }
-
-    // localhost.run 用内置密钥对（nokey 用户）；Pinggy 免费档免密（free 用户，空密码应答）。
-    _sshClient = SSHClient(
-      socket,
-      username: provider.username,
-      identities:
-          provider.useKeyAuth ? SSHKeyPair.fromPem(_ed25519PrivateKeyPem) : null,
-      onPasswordRequest: provider.useKeyAuth ? null : () => '',
-    );
-    try {
-      await _sshClient!.authenticated;
-    } catch (e) {
-      throw Exception('${provider.name}: SSH auth failed: $e');
-    }
-
-    try {
-      _sshForward = await _sshClient!.forwardRemote(port: provider.remotePort);
-    } catch (e) {
-      throw Exception('${provider.name}: remote forward failed: $e');
-    }
-    if (_sshForward == null) {
-      throw Exception('${provider.name}: remote forward denied by server');
-    }
-  }
-
-  /// 清理失败的隧道连接，供回退到下一个备用节点前调用（不影响本地 HTTP 服务）。
-  void _cleanupTunnelConnection() {
-    // 与 stopInternetTunnel 一致：_sshForward 直接置空即可，无需显式 close
-    _sshForward = null;
-    try {
-      _sshClient?.close();
-    } catch (_) {}
-    _sshClient = null;
-  }
-
   void _startSpeedTimer() {
     if (_speedTimer != null) return;
     _speedTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -3324,40 +3023,9 @@ AAAEBbg6hQHydFb0ZGHuYq+gCui5fFtXW1X2e3Ok3UKTfXMhY3eZl04qtec/5UVUNLrK49
     return '$browser on $os';
   }
 
-  void stopInternetTunnel() {
-    if (!_isInternetActive) return;
-    _speedTimer?.cancel();
-    _speedTimer = null;
-    _sshForward = null;
-    _sshClient?.close();
-    _sshClient = null;
-    _isInternetActive = false;
-    _internetShareLink = '';
-    _clientsMap.clear();
-
-    // Manage Native Android Background Service Reversion
-    try {
-      if (_isLocalActive) {
-        _channel.invokeMethod('startWebSharingService', {
-          'url': 'http://$_localIpAddress:$_port',
-          'isInternet': false,
-          'title': _notifLocalTitle,
-          'contentText': _notifRunningText.replaceAll('{url}', 'http://$_localIpAddress:$_port'),
-        });
-      } else {
-        _channel.invokeMethod('stopWebSharingService');
-      }
-    } catch (e) {
-      debugPrint('Failed to manage native service on tunnel stop: $e');
-    }
-
-    notifyListeners();
-  }
-
   @override
   void dispose() {
     _speedTimer?.cancel();
-    _sshClient?.close();
     _localServer?.close(force: true);
     super.dispose();
   }
@@ -3382,45 +3050,3 @@ class ActiveClient {
     required this.totalBytes,
   }) : lastActivityTime = DateTime.now();
 }
-
-// --------------------------------------------------------------------------
-// 公共隧道节点配置（localhost.run 主节点 + Pinggy 备用节点）
-// --------------------------------------------------------------------------
-class _TunnelProvider {
-  final String name;
-  final String host;
-  final int port;
-  final int remotePort;
-  final String username;
-  final bool useKeyAuth;
-
-  const _TunnelProvider({
-    required this.name,
-    required this.host,
-    required this.port,
-    this.remotePort = 80,
-    required this.username,
-    this.useKeyAuth = true,
-  });
-}
-
-const List<_TunnelProvider> _kTunnelProviders = [
-  // 主节点：经典 SSH 反向隧道，22 端口，内置 ED25519 密钥对免注册
-  _TunnelProvider(
-    name: 'localhost.run',
-    host: 'localhost.run',
-    port: 22,
-    username: 'nokey',
-    useKeyAuth: true,
-  ),
-  // 备用节点：走 443 端口（同 HTTPS 流量），对防火墙/运营商封锁更友好；
-  // 免费档免密（free 用户，空密码即可）；远程端口 0 = 由服务器动态分配。
-  _TunnelProvider(
-    name: 'pinggy',
-    host: 'a.pinggy.io',
-    port: 443,
-    remotePort: 0,
-    username: 'free',
-    useKeyAuth: false,
-  ),
-];
