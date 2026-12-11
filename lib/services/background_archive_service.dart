@@ -1769,6 +1769,12 @@ static void _compressIsolateTask(Map<String, dynamic> args) async {
         for (int i = 0; i < totalFiles; i++) {
           final fileEntry = archive[i];
           final filename = _fixZipFilename(fileEntry.name);
+          if (ArchiveService.isNoopExtractEntry(filename)) continue;
+          final safeOutPath =
+              ArchiveService.safeExtractPath(actualDestDir, filename);
+          if (safeOutPath == null) {
+            throw ArchiveUnsafeEntryException(fileEntry.name);
+          }
           final fileTotal = fileEntry.isFile ? fileEntry.size : 0;
           // 进度按「已解出字节 / 总字节」折算：只按文件数会导致单个大文件期间
           // 外圈进度完全不动（用户反馈「解压进度条没有转动」）。
@@ -1784,7 +1790,7 @@ static void _compressIsolateTask(Map<String, dynamic> args) async {
               currentIndex: i + 1,
               totalFiles: totalFiles);
 
-          final outPath = p.join(actualDestDir, filename);
+          final outPath = safeOutPath;
           if (fileEntry.isFile) {
             final outFile = File(outPath);
             outFile.createSync(recursive: true);
