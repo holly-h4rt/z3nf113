@@ -26,7 +26,7 @@ class _FtpServerScreenState extends State<FtpServerScreen> {
         setState(() {});
       }
     };
-    // 载入已持久化的端口，使界面初始显示与已保存设置一致
+    // Load the persisted port so the initial UI matches the saved setting
     _ftpService.configure(port: PreferencesService.getFtpPort());
   }
 
@@ -131,12 +131,12 @@ class _FtpServerScreenState extends State<FtpServerScreen> {
                 final port = int.tryParse(controller.text);
                 if (port != null && port > 0 && port < 65536) {
                   Navigator.pop(context);
-                  // 在 await 之前捕获 messenger，避免跨异步间隙使用 BuildContext
+                  // Capture messenger before await to avoid using BuildContext across async gaps
                   final messenger = ScaffoldMessenger.of(context);
                   final savedMsg = l10n.msg360d0b37;
                   final errMsg = '${l10n.ftp2} ${l10n.msg8a0b5bf5}';
                   try {
-                    // 持久化并（若正在运行）自动重启以应用新端口
+                    // Persist the port and restart the server if it is running
                     await _ftpService.setPort(port);
                     if (mounted) {
                       messenger.showSnackBar(
@@ -223,7 +223,7 @@ class _FtpServerScreenState extends State<FtpServerScreen> {
             ElevatedButton(
               onPressed: () {
                 if (controller.text.trim().isNotEmpty) {
-                  // 匿名关闭后必须校验密码，空密码会让所有客户端被拒之门外
+                  // Password validation is required after disabling anonymous access; an empty password would reject every client
                   if (passwordController.text.trim().isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(L10n.of(context).ui_ftp_password_required)),
@@ -296,7 +296,7 @@ class _FtpServerScreenState extends State<FtpServerScreen> {
                     return;
                   }
                   if (_ftpService.anonymous) {
-                    // 切到需要认证的模式：必须先设置用户名和密码
+                    // Switching to authenticated mode requires a username and password first
                     _showUserDialog();
                   } else {
                     _ftpService.configure(

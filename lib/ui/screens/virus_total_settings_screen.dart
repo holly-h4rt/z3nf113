@@ -4,7 +4,7 @@ import 'package:z3nf113/l10n/generated/app_localizations.dart';
 import '../../services/virus_total_service.dart';
 import '../widgets/circled_back_button.dart';
 
-/// APK 安装安全扫描设置页：功能说明 + API Key 配置 + 详细获取指引。
+/// APK install security scan settings page: feature description, API key configuration, and detailed setup instructions.
 class VirusTotalSettingsScreen extends StatefulWidget {
   const VirusTotalSettingsScreen({super.key});
 

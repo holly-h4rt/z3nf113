@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../../core/icon_fonts/broken_icons.dart';
 
-/// 统一的「带圆圈背景」返回按钮。
+/// Unified back button with a circular background.
 ///
-/// 设计来源：设置子页面 AppBar 的 `leading`（Broken.arrow_left 图标按钮），
-/// 外面套一层圆形底 —— 参考图片查看器顶栏的圆圈返回按钮样式。用于：
-///  · 连接 / 设置主页的全屏头部（home_screen `_buildFullScreenHeader`）；
-///  · 设置 / 连接各子页面 AppBar 的 leading（替代裸的 IconButton）。
+/// Design origin: the `leading` of settings sub-page AppBars (a Broken.arrow_left icon button),
+/// wrapped in a circular background — modeled on the circular back button in the image viewer's top bar. Used for:
+///  · the full-screen header of the connect / settings home (home_screen `_buildFullScreenHeader`);
+///  · the leading of AppBars on settings / connect sub-pages (replacing a bare IconButton).
 ///
-/// 圆底用 6% onSurface：浅色下是极浅灰、深色下是极浅白，与主题自适应，
-/// 不依赖 surfaceTint（AppBar 透明背景时也能正确显示）。
+/// The circle uses 6% onSurface: very light gray in light mode, very light white in dark mode, adapting to the theme
+/// and independent of surfaceTint (renders correctly even with a transparent AppBar background).
 class CircledBackButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
-  /// 图标尺寸（默认 20，与 Broken.arrow_left 常规用法一致）。
+  /// Icon size (default 20, matching the usual Broken.arrow_left usage).
   final double iconSize;
 
   const CircledBackButton({super.key, this.onPressed, this.iconSize = 20});

@@ -80,7 +80,6 @@ class AudioEqualizerService {
 
   /// 当前预设
   EqPreset _currentPreset = EqPreset.flat;
-  EqPreset get currentPreset => _currentPreset;
 
   /// 是否已启用均衡器
   bool _isEnabled = false;
@@ -130,13 +129,6 @@ class AudioEqualizerService {
     // 仅低音预设需要峰值压缩保护（大幅抬升低频易削波），其余预设保持纯净链路以保留响度差异
     final needCompression = preset == EqPreset.bass;
     return _applyGains(preset.bandGainsDb, enablePeakCompression: needCompression);
-  }
-
-  /// 设置自定义频段增益。
-  /// [gainsDb] 各频段增益值（dB），对应 mpv 默认 10 频段。
-  Future<bool> setCustomGains(List<double> gainsDb) async {
-    if (!_isEnabled || _nativePlayer == null) return false;
-    return _applyGains(gainsDb);
   }
 
   /// 构建 lavfi equalizer 滤波器字符串并应用。
@@ -219,32 +211,5 @@ class AudioEqualizerService {
       // 设置所有频段增益为 0
       await _applyGains([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
     } catch (_) {}
-  }
-
-  /// 打开系统均衡器（Android 原生）。
-  /// 当 mpv lavfi 均衡器不可用时，可以回退到系统均衡器。
-  static Future<void> openSystemEqualizer() async {
-    // 系统均衡器需要通过平台通道打开
-    // 这里只是一个占位符，实际实现需要在 AudioService.java 中添加
-    debugPrint('[EQ] 打开系统均衡器');
-  }
-
-  /// 检查均衡器是否可用。
-  /// 注意：mpv lavfi 均衡器需要 libavfilter 支持，某些设备可能不可用。
-  static Future<bool> isAvailable() async {
-    // 默认返回 true，实际可用性取决于设备上的 mpv 构建
-    return true;
-  }
-
-  /// 初始化均衡器（静态方法，用于兼容旧代码）。
-  @Deprecated('Use attach() instead')
-  static Future<bool> initialize(int sessionId) async {
-    return true;
-  }
-
-  /// 释放均衡器资源（静态方法，用于兼容旧代码）。
-  @Deprecated('Use detach() instead')
-  static void release() {
-    // 空实现，实际释放由 detach() 处理
   }
 }

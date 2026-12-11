@@ -16,7 +16,6 @@
 library;
 
 import 'dart:math';
-import 'dart:typed_data';
 import 'package:pinenacl/api.dart';
 import 'package:pinenacl/src/authenticated_encryption/secret.dart';
 import 'crypt_config.dart';

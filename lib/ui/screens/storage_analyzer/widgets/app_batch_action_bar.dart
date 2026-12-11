@@ -71,14 +71,14 @@ class AppBatchActionBar extends StatelessWidget {
     if (selectedPackages.isEmpty) return;
 
     final appsToBackup = _selectedApps;
-    // 在清除选择前捕获引用，避免后续 context 失效
+    // Capture references before clearing the selection so they stay valid
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final rootContext = Navigator.of(context, rootNavigator: true).context;
     onClearSelection();
 
-    // 使用 rootNavigator 保证进度对话框始终可被关闭
-    // 避免「onClearSelection 触发 setState 后 context 脱离 navigator 树，Navigator.pop 失效」
+    // Use the root navigator so the progress dialog can always be dismissed,
+    // even after onClearSelection's setState detaches context from the navigator tree.
     showDialog(
       context: rootContext,
       barrierDismissible: false,
@@ -96,7 +96,7 @@ class AppBatchActionBar extends StatelessWidget {
     try {
       await AppManagerService.batchBackupApps(appsToBackup, (current, total) {});
       if (rootContext.mounted) {
-        Navigator.of(rootContext, rootNavigator: true).pop(); // 关闭进度框
+        Navigator.of(rootContext, rootNavigator: true).pop(); // Close the progress dialog
         scaffoldMessenger.showSnackBar(
           SnackBar(content: Text(l10n.ui_batch_backup_success(appsToBackup.length))),
         );
@@ -104,7 +104,7 @@ class AppBatchActionBar extends StatelessWidget {
       }
     } catch (e) {
       if (rootContext.mounted) {
-        Navigator.of(rootContext, rootNavigator: true).pop(); // 关闭进度框
+        Navigator.of(rootContext, rootNavigator: true).pop(); // Close the progress dialog
         scaffoldMessenger.showSnackBar(
           SnackBar(content: Text(l10n.ui_batch_backup_failed('$e'))),
         );

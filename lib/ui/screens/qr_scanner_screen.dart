@@ -317,9 +317,8 @@ class _QrScannerScreenState extends State<QrScannerScreen>
   Future<void> _pickFromGallery() async {
     final l10n = L10n.of(context);
     try {
-      final result = await FilePicker.pickFiles(type: FileType.image);
-      if (result == null || result.files.isEmpty) return;
-      final path = result.files.single.path;
+      final file = await FilePicker.pickFile(type: FileType.image);
+      final path = file?.path;
       if (path == null) return;
 
       // 暂停实时扫描，避免与图片分析冲突

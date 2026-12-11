@@ -3,8 +3,7 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // The Flutter Gradle Plugin must be applied after the Android Gradle plugin.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -25,12 +24,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-        }
     }
 
     signingConfigs {
@@ -94,6 +87,12 @@ android {
 
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 flutter {
     source = "../.."
 }
@@ -113,6 +112,10 @@ dependencies {
         exclude(group = "com.google.guava", module = "guava")
         exclude(group = "com.hierynomus", module = "smbj")
     }
+    // dcerpc pins commons-io 2.7 (CVE-2024-47554) and commons-lang3 3.4 (CVE-2025-48924);
+    // these declarations raise Gradle's resolved versions to the patched releases.
+    implementation("commons-io:commons-io:2.22.0")
+    implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("com.google.guava:guava:33.8.0-android")
     implementation("com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava")
     // xCrash: in-process native crash capture; local tombstones for analysis without USB
@@ -135,41 +138,4 @@ dependencies {
     // old and new algorithms for compatibility with older servers (see comments in
     // SshSftpService).
     implementation("com.github.mwiede:jsch:2.28.9")
-    // Fallback network stack Cronet for aggregated cloud drives (Quark / Aliyun): deliberately
-    // **not introduced** this round; only the explanation is left. The fallback logic itself
-    // still exists (lib/services/remote/netdisk/netdisk_http.dart) and will detect failure
-    // and permanently stay on dart:io — a safe no-op.
-    //
-    // ⚠️ Why not include it: measured on 2026-09-30 under **AGP 9.1.1**, introducing it
-    // always fails the build:
-    //
-    //   > Task :app:processReleaseMainManifest FAILED
-    //   Namespace 'org.chromium.net' is used in multiple modules and/or libraries:
-    //   org.chromium.net:cronet-embedded:113.5672.61,
-    //   org.chromium.net:cronet-common:113.5672.61,
-    //   org.chromium.net:cronet-api:113.5672.61
-    //
-    // Root cause: all three AARs declare package="org.chromium.net" in their AndroidManifest;
-    // AGP 8+ derives the library namespace from that attribute, so the three collide and the
-    // manifest merger’s namespace uniqueness check fails immediately. All three are
-    // **indispensable** (verified class sets are complementary:
-    //  - cronet-api      49 top-level classes: CronetEngine / CronetEngine.Builder /
-    //                    UrlRequest / CronetProvider (pure API, no implementation)
-    //  - cronet-common   3 top-level classes: CronetEngineBase / CronetEngineBuilderImpl
-    //  - cronet-embedded 88 top-level classes: NativeCronetProvider etc. + 4 ABIs of
-    //                    libcronet.113.0.5672.61.so
-    // and cronet-embedded’s POM transitively depends on cronet-common) ⇒ there is no
-    // “keep only one” workaround. Upstream only assigned distinct namespaces to this set
-    // of AARs in **143.7445.0** (confirmed available on Google Maven).
-    //
-    // Additionally, the cronet_http plugin (pinned to 1.3.0) ships a switch
-    //   --dart-define=cronetHttpNoPlay=true   (see plugin android/build.gradle:79)
-    // that merely swaps the dependency to cronet-embedded:113.5672.61 — same version,
-    // same name collision, same build failure on AGP 9, so the switch is also unusable
-    // in this project.
-    //
-    // Conclusion: first verify on a real device whether dart:io can reach Quark/Aliyun
-    // directly (the reference implementation "Wenxi Assistant" on the same device model uses pure
-    // dart:io and works). If it is indeed blocked, re-evaluate raising cronet-* to
-    // 143.7445.0.
 }

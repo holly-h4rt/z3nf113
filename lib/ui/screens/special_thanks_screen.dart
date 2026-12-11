@@ -63,10 +63,8 @@ class SpecialThanksScreen extends StatelessWidget {
     'audio_service — 后台播放与系统媒体会话',
     'on_audio_query — 媒体库查询',
     'dartssh2 — SFTP 协议实现',
-    'cronet_http — 网络传输',
     'Syncfusion — PDF / Office 文档渲染',
     'flutter_secure_storage — 凭据安全存储',
-    'audioMotion-analyzer — 音频频谱可视化算法参考 (AGPL-3.0)',
   ];
 
   @override

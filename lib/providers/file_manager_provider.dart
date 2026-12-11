@@ -7,7 +7,6 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:z3nf113/services/webdav_debug_log.dart';
 import 'package:z3nf113/services/build_trigger_counter.dart';
@@ -305,6 +304,25 @@ List<List<Object?>> _enumerateDirSubtreeIsolate(String rootPath, bool followLink
   return result;
 }
 
+/// Top-level helper: runs the whole subtree enumeration on a separate isolate.
+///
+/// The `Isolate.run` closure must be built here. Written inline in an instance
+/// method instead (e.g.
+/// `Isolate.run(() => _enumerateDirSubtreeIsolate(srcPath, false))`), the
+/// captured local is sent along with its enclosing scope's Context. If any
+/// other closure in that scope captures `this` (a ChangeNotifier / State that
+/// owns unsendable objects such as ReceivePort, Completer or Element), the
+/// spawn fails with `ArgumentError: Illegal argument in isolate message:
+/// object is unsendable`. That failure often does not reproduce in debug (JIT)
+/// because context allocation differs, but it is guaranteed in release (AOT),
+/// where copying or cutting a directory always aborts ("Directory enumerate
+/// failed").
+Future<List<List<Object?>>> _enumerateDirSubtreeInIsolate(
+  String rootPath,
+  bool followLinks,
+) =>
+    Isolate.run(() => _enumerateDirSubtreeIsolate(rootPath, followLinks));
+
 /// 远程源目录因剪切/移动等操作发生变化后广播的事件。
 /// 全屏 [RemoteExplorerScreen] 订阅此事件，当事件来源连接与自身一致时刷新
 /// 当前目录，避免“原文件残留 / 返回后页面丢失”。（远程 tab 由 provider 直接刷新。）
@@ -429,7 +447,6 @@ class FileManagerProvider extends ChangeNotifier {
     _showFolderContentsCount = PreferencesService.getShowFolderContentsCount();
     _showFolderSizes = PreferencesService.getShowFolderSizes();
     _adaptiveMultiLineNames = PreferencesService.getAdaptiveMultiLineNames();
-    _hideActionMenuButtons = PreferencesService.getHideActionMenuButtons();
     _showActionMenuButtons = PreferencesService.getShowActionMenuButtons();
     _actionMenuDisplayMode = PreferencesService.getActionMenuDisplayMode();
     _activeAppIcon = PreferencesService.getActiveAppIcon();
@@ -442,6 +459,8 @@ class FileManagerProvider extends ChangeNotifier {
     _hideActionText = PreferencesService.getHideActionText();
     _disableLeftBackGesture = PreferencesService.getDisableLeftBackGesture();
     _rememberLastFolder = PreferencesService.getRememberLastFolder();
+    _debugLoggingEnabled = PreferencesService.getDebugLoggingEnabled();
+    WebdavDebugLog.enabled = _debugLoggingEnabled;
     _hideNavLabels = PreferencesService.getHideNavLabels();
     _trailingInfoType = PreferencesService.getTrailingInfoType();
     _categoryIconShape = PreferencesService.getCategoryIconShape();
@@ -1461,6 +1480,18 @@ class FileManagerProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // 诊断日志总开关：默认关闭，与 PreferencesService 的兜底值一致。
+  bool _debugLoggingEnabled = false;
+  bool get debugLoggingEnabled => _debugLoggingEnabled;
+
+  void setDebugLoggingEnabled(bool value) {
+    if (_debugLoggingEnabled == value) return;
+    _debugLoggingEnabled = value;
+    WebdavDebugLog.enabled = value;
+    PreferencesService.saveDebugLoggingEnabled(value);
+    notifyListeners();
+  }
+
   // 默认开启（与 PreferencesService.getShowFolderFileCount 的兜底值一致）。
   bool _showFolderFileCount = true;
   bool get showFolderFileCount => _showFolderFileCount;
@@ -1929,8 +1960,6 @@ class FileManagerProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 兼容旧代码：保留 _hideActionMenuButtons 字段（不再主动使用，但部分代码可能引用）
-  bool _hideActionMenuButtons = false;
   // 新设置：是否显示三点操作按钮（默认开启）
   bool _showActionMenuButtons = true;
   bool get showActionMenuButtons => _showActionMenuButtons;
@@ -1961,12 +1990,6 @@ class FileManagerProvider extends ChangeNotifier {
   void setActionMenuDisplayMode(String mode) {
     _actionMenuDisplayMode = mode;
     PreferencesService.saveActionMenuDisplayMode(mode);
-    notifyListeners();
-  }
-
-  void toggleHideActionMenuButtons() {
-    _hideActionMenuButtons = !_hideActionMenuButtons;
-    PreferencesService.saveHideActionMenuButtons(_hideActionMenuButtons);
     notifyListeners();
   }
 
@@ -7880,14 +7903,13 @@ class FileManagerProvider extends ChangeNotifier {
     final baseName = p.basename(srcPath);
     final rootPrefix = '$destInternalPrefix$baseName/';
     bool hasChildren = false;
-    // 整树枚举移到 isolate：与粘贴路径同一 ANR 根因（issue #62）；
-    // 文件内容仍走异步 readAsBytes（每次 await 让出主线程）。
-    // followLinks 保持与原 listSync(recursive: true) 相同的默认语义。
+    // Whole-subtree enumeration runs in an isolate: same ANR root cause as the
+    // paste path (issue #62). File contents still go through async
+    // readAsBytes (each await yields the main thread). followLinks keeps the
+    // default semantics of listSync(recursive: true).
     final List<List<Object?>> entries;
     try {
-      entries = await Isolate.run(
-        () => _enumerateDirSubtreeIsolate(srcPath, true),
-      );
+      entries = await _enumerateDirSubtreeInIsolate(srcPath, true);
     } catch (_) {
       return;
     }
@@ -9646,23 +9668,25 @@ class FileManagerProvider extends ChangeNotifier {
               () => totalBytes, (v) => totalBytes = v,
             );
           } else {
-            // 整树枚举 + 逐文件 lengthSync 移到 isolate 执行：大目录下这段
-            // 同步代码曾阻塞 UI 线程 5s+ 触发 ANR（issue #62）。
+            // Whole-subtree enumeration + per-file lengthSync run in an
+            // isolate: on large directories this synchronous block used to
+            // block the UI thread for 5s+ and trigger an ANR (issue #62).
             List<List<Object?>>? entries;
             Object? enumErr;
             try {
-              entries = await Isolate.run(
-                () => _enumerateDirSubtreeIsolate(srcPath, false),
-              );
+              entries = await _enumerateDirSubtreeInIsolate(srcPath, false);
               if (_isOperationCancelled) throw Exception('Cancelled');
             } catch (e) {
               enumErr = e;
               entries = null;
             }
-            // 剪切防护：枚举失败（isolate 异常）或「枚举结果为空但源目录
-            // 实际非空」（walk 内 listSync 被拒返回空列表）时，子树不完整，
-            // 继续执行会以「目标空目录 + 删除源目录」收场 = 数据丢失。
-            // 直接终止整个粘贴：不搬移、不删源、不清剪贴板，用户可重试。
+            // Cut guard: if enumeration failed (isolate error) or returned
+            // nothing while the source directory is in fact non-empty (walk
+            // got a rejected listSync and returned an empty list), the subtree
+            // is incomplete. Continuing would end with "empty destination +
+            // deleted source", i.e. data loss. Abort the whole paste instead:
+            // nothing is moved, the source is kept, the clipboard is kept, and
+            // the user can retry.
             final bool subtreeIncomplete = entries == null ||
                 (entries.isEmpty && _dirHasChildrenSync(srcPath));
             if (subtreeIncomplete) {

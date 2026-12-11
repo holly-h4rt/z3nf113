@@ -50,8 +50,8 @@ class _AppManagerScreenState extends State<AppManagerScreen> with SingleTickerPr
       }
     });
 
-    // 先用上次的列表秒开（进程重启后立刻有内容，不必等逐包统计），
-    // 再在后台静默刷新。
+    // Open instantly with the previous list (so content is available right after a process restart, without waiting for per-package stats),
+    // then refresh silently in the background.
     final cached = PreferencesService.getInstalledAppsCache();
     if (cached.isNotEmpty) {
       final apps = cached.map((m) => AppInfoModel.fromMap(m)).toList();
@@ -72,7 +72,7 @@ class _AppManagerScreenState extends State<AppManagerScreen> with SingleTickerPr
     super.dispose();
   }
 
-  /// [silent] 为 true 时不显示整页 loading（页面上已有缓存列表）。
+  /// When [silent] is true, no full-page loading is shown (the page already has a cached list).
   Future<void> _loadApplications({bool silent = false}) async {
     if (!silent) {
       setState(() {
@@ -82,10 +82,10 @@ class _AppManagerScreenState extends State<AppManagerScreen> with SingleTickerPr
 
     try {
       final hasPermission = await AppManagerService.checkUsageStatsPermission();
-      // 原生 getInstalledApps 逐包做 queryStatsForPackage / loadLabel /
-      // getPackageInfo（每包数次 IPC），一次调用已是秒级；此前这里还要跑两遍
-      // （false + true）⇒ 白跑一轮全部包。改用一次 includeSystem:true 后
-      // 在 Dart 侧分组。
+      // The native getInstalledApps calls queryStatsForPackage / loadLabel /
+      // getPackageInfo per package (several IPCs each), so a single call already takes seconds; previously this ran twice
+      // (false + true) ⇒ wasting a full pass over all packages. After switching to a single includeSystem:true call
+      // grouping is done on the Dart side.
       final all = await AppManagerService.getInstalledApps(includeSystem: true);
       final user = all.where((app) => !app.isSystem).toList();
       final sys = all.where((app) => app.isSystem).toList();
@@ -159,7 +159,7 @@ class _AppManagerScreenState extends State<AppManagerScreen> with SingleTickerPr
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      // 解除默认 9/16 屏高限制，让菜单按内容自撑高度，常见屏高下一屏看全不滚动
+      // Remove the default 9/16 screen-height limit so the menu sizes itself to its content and fits on common screen heights without scrolling
       isScrollControlled: true,
       builder: (context) {
         return AppOptionsSheet(
@@ -213,7 +213,7 @@ class _AppManagerScreenState extends State<AppManagerScreen> with SingleTickerPr
               tooltip: L10n.of(context).ui_select_all,
             )
           else ...[
-            // 克隆应用（改包名重打包）管理入口
+            // Management entry for cloned apps (repackage under a new package name)
             IconButton(
               icon: const Icon(Broken.copy),
               onPressed: () => Navigator.push(

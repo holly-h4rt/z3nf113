@@ -9,12 +9,6 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get msg6f3e533a => 'Opening shared document...';
-
-  @override
-  String get msgbca59325 => 'Parsing secure content stream';
-
-  @override
   String get z3nf113 =>
       'Z3nF113 needs storage permission to seamlessly manage, organize, and display your media files.';
 
@@ -63,20 +57,9 @@ class L10nEn extends L10n {
   String get msg497ec49d => 'Local Folders';
 
   @override
-  String e4(Object e) {
-    return 'Failed to download remote file: $e';
-  }
-
-  @override
-  String get msg6b9ca1dd => 'Cannot move folder to itself or same location';
-
-  @override
   String e5(Object e) {
     return 'Failed to move items: $e';
   }
-
-  @override
-  String get msg5238524c => 'Cannot copy folder to itself or same location';
 
   @override
   String e6(Object e) {
@@ -108,13 +91,7 @@ class L10nEn extends L10n {
   String get msg26a1f2d9 => 'Device Gallery (Screenshots)';
 
   @override
-  String get msg39e11368 => 'Extracting APK package...';
-
-  @override
   String get apk => 'No installable APK found in package';
-
-  @override
-  String get apk1 => 'Cannot launch split APK installer';
 
   @override
   String get msg2f0138ad => 'Compressing files';
@@ -132,9 +109,6 @@ class L10nEn extends L10n {
   String get msg5fa802be => 'Operation failed';
 
   @override
-  String get msg8fccf382 => 'Yes/No';
-
-  @override
   String get msgc18fb099 => 'Extraction successful. Open location?';
 
   @override
@@ -142,25 +116,9 @@ class L10nEn extends L10n {
       'Compression successful. Open location?';
 
   @override
-  String get msg4367e85a => 'No compressible files found';
-
-  @override
-  String get msg60a4545d => 'Unsupported format';
-
-  @override
-  String get msg226519e7 => 'No archive files found';
-
-  @override
-  String get msg88d150c7 => 'No items to share.';
-
-  @override
   String e7(Object e) {
     return 'Error reading shared file: $e';
   }
-
-  @override
-  String get z3nf113smbvirtualstoragebridgen =>
-      'Z3nF113 LAN/SMB Virtual Storage Bridge\n';
 
   @override
   String get msgf3a485df => 'New Folder';
@@ -169,16 +127,7 @@ class L10nEn extends L10n {
   String get msge48a7157 => 'New File';
 
   @override
-  String get z3nf113backupssettings =>
-      'Settings backed up to Z3nF113/Backups/Settings/';
-
-  @override
   String get json => 'Please select a valid .json settings backup file';
-
-  @override
-  String e8(Object e) {
-    return 'Settings restore failed: $e';
-  }
 
   @override
   String url(Object url) {
@@ -189,71 +138,7 @@ class L10nEn extends L10n {
   String get z3nf1131 => 'About Z3nF113';
 
   @override
-  String get v1041 => 'v1.0.43 (View)';
-
-  @override
   String get ui_view_update => 'Version updates';
-
-  @override
-  String get update_github_check => 'GitHub version check';
-
-  @override
-  String update_current_version(String version) {
-    return 'Current version: $version';
-  }
-
-  @override
-  String get update_checking => 'Checking for updates…';
-
-  @override
-  String get update_latest => 'You\'re on the latest version';
-
-  @override
-  String update_new_version(String version) {
-    return 'New version available: $version';
-  }
-
-  @override
-  String get update_check_failed =>
-      'Update check failed. Check your network and try again.';
-
-  @override
-  String get update_retry => 'Retry';
-
-  @override
-  String get update_dialog_ignore => 'Ignore';
-
-  @override
-  String get update_dialog_update => 'Update';
-
-  @override
-  String get update_startup_prompt => 'Prompt on startup';
-
-  @override
-  String get update_dialog_no_remind => 'Don\'t remind again';
-
-  @override
-  String get update_prompt_off_hint =>
-      'Startup update prompts turned off. Re-enable it on the Version Update page.';
-
-  @override
-  String get update_changelog_empty => 'No changelog provided for this version';
-
-  @override
-  String get update_ignored_hint =>
-      'Startup prompt for this version is ignored';
-
-  @override
-  String get update_download_install => 'Download & Install';
-
-  @override
-  String get update_downloading => 'Downloading update…';
-
-  @override
-  String get update_download_failed => 'Download failed. Please try again.';
-
-  @override
-  String get update_view_github => 'View on GitHub';
 
   @override
   String get z3nf113flutter =>
@@ -278,29 +163,7 @@ class L10nEn extends L10n {
   String get amoled => 'AMOLED Pure Black & Vibrant Themes';
 
   @override
-  String get msge8069659 => 'Star on Repository';
-
-  @override
-  String get telegram => 'Join Telegram Channel';
-
-  @override
-  String get msg5f84adea => 'Share App with Friends';
-
-  @override
-  String get z3nf113httpsgithubcoml930203811z3nf113releases =>
-      'Recommend Z3nF113, a beautiful offline file manager and media center: https://github.com/l930203811/ZenFile/releases';
-
-  @override
   String get github => 'View GitHub Source';
-
-  @override
-  String get officialWebsite => 'Visit the Official Website';
-
-  @override
-  String get sequeldpdnsorg => 'Contact: 930203811@qq.com';
-
-  @override
-  String get msged8518d7 => 'Email copied to clipboard';
 
   @override
   String get qq => 'QQ group number copied to clipboard';
@@ -316,192 +179,11 @@ class L10nEn extends L10n {
       'Based on NFile by Senzme. Original copyright © 2026 NFile.';
 
   @override
-  String get msg138d3725 => 'Your support keeps me going ❤️';
-
-  @override
-  String get msgccd097a7 => 'Alipay';
-
-  @override
-  String get msgbffe28c8 => 'WeChat Pay';
-
-  @override
-  String get msg0537b04e =>
-      'Long press image to save to gallery. Thank you for your support!';
-
-  @override
-  String get z3nf113v1041 => 'Download Z3nF113';
-
-  @override
-  String get msg9d287020 => '123 Cloud Drive';
-
-  @override
-  String get msgb2b41b6a => '115 Cloud Drive';
-
-  @override
-  String get msg77ee718b => 'Baidu Netdisk';
-
-  @override
-  String get msgbff1432a => 'Quark Cloud Drive';
-
-  @override
-  String get msge03395d0 => 'PikPak Cloud Drive';
-
-  @override
   String get svg => 'Added full SVG support (thumbnail preview & viewing)';
-
-  @override
-  String get ziprar7ztargz =>
-      'Added archive format color coding (zip/rar/7z/tar/gz each have unique colors)';
-
-  @override
-  String get msg09a6e11b => 'Added remote file download-before-play feature';
-
-  @override
-  String get msg1c3206b8 =>
-      'Fixed issue where extraction couldn\'t jump to browse page from category page';
-
-  @override
-  String get msgb1e4da91 =>
-      'Fixed page freeze issues with \'View Cache Directory\' and \'Open Location After Extraction\'';
-
-  @override
-  String get yyyymmdd => 'Optimized file date format to yyyy-MM-dd';
-
-  @override
-  String get msg4c425252 => 'Optimized default 24-hour time display';
-
-  @override
-  String get msg1eaf4abb =>
-      'Fully optimized path bar (more compact breadcrumb buttons and arrow styles)';
-
-  @override
-  String get msgd3381817 =>
-      'Tab bar and path bar moved up to give more space for file list';
-
-  @override
-  String get msg342688b2 =>
-      'Dual-window header area streamlined (height reduced by 30%)';
-
-  @override
-  String get msg8954452f =>
-      'Remote server replaces inactive tab in dual-window mode';
-
-  @override
-  String get msgac5a0315 =>
-      'Back gesture optimized: returns clear selection instead of exiting page when items selected';
-
-  @override
-  String get msg1904388e =>
-      'Two-finger right swipe opens drawer, two-finger left swipe switches category/browse page';
-
-  @override
-  String get msg2762c070 =>
-      'Added two-finger swipe toggle (can be disabled in General & Behavior settings)';
-
-  @override
-  String get msg48dca69a =>
-      'Progress bar changed to circular ring style with percentage in center';
 
   @override
   String get windows =>
       'Remote path compatibility fix (Windows platform path separator issue)';
-
-  @override
-  String get msg65eefc98 =>
-      'Address bar toggle now controls styled path breadcrumbs';
-
-  @override
-  String get msg96a6856a =>
-      'Default home page setting (choose category or browse page as startup)';
-
-  @override
-  String get msg250213fd => 'New app installer icon (natural Zen style)';
-
-  @override
-  String get msg7f53e8b1 =>
-      'Circular percentage progress bar (shown during copy/move)';
-
-  @override
-  String get msg051469b5 =>
-      'Progress bar auto-closes after successful operation, no manual confirmation needed';
-
-  @override
-  String get msge4c4d5e2 =>
-      'File operation menu changed to bottom popup (no longer covers tab bar)';
-
-  @override
-  String get msga33dbb51 =>
-      'Selection mode action bar moved to bottom (with selected count indicator)';
-
-  @override
-  String get msge6c84f11 =>
-      'Fixed: click to enter app details after switching icon';
-
-  @override
-  String get msg46b8ca8f =>
-      'Fixed: abnormal local page switch after remote copy';
-
-  @override
-  String get msgb3dea5f5 =>
-      'Text viewer long-press menu supports copy and select all';
-
-  @override
-  String get msga4c92214 =>
-      'Drag-and-drop popup layout optimized (more compact)';
-
-  @override
-  String get msg32854144 =>
-      'Category page icons support circle/square background toggle';
-
-  @override
-  String get msg3a93e257 =>
-      'Category icon shape setting (switch in Appearance & Theme)';
-
-  @override
-  String get z3nf1133 => 'Z3nF113 First Release';
-
-  @override
-  String get msg47b760ed => 'Multi-tab Support';
-
-  @override
-  String get ftpsftpwebdavsmb =>
-      'Remote Server Connection (FTP/SFTP/WebDAV/SMB)';
-
-  @override
-  String get msg4b736dfb => 'File Encryption Vault';
-
-  @override
-  String get ftpwebdav => 'FTP/WebDAV Server Features';
-
-  @override
-  String get msg03257c2d => 'Custom Theme & Appearance Settings';
-
-  @override
-  String get msg5cce42e6 =>
-      'Remote server file drag-and-drop operation optimization';
-
-  @override
-  String get msg074f1ce7 => 'Custom app desktop icon feature improved';
-
-  @override
-  String get msg5c66ffab =>
-      'Long press in remote server file list may trigger drag-and-drop popup (will be fixed in next version)';
-
-  @override
-  String get bug1sequeldpdnsorgqq792408214 =>
-      'If you have any suggestions or find bugs, please feedback via email 930203811@qq.com or QQ group 792408214.';
-
-  @override
-  String get msgd054a84c => 'Long press to save image';
-
-  @override
-  String get msgb3b83e12 => 'Image load failed';
-
-  @override
-  String get msgc2790d54 => 'Storage permission required to save image';
-
-  @override
-  String get msg1292d351 => 'Image saved to gallery';
 
   @override
   String e9(Object e) {
@@ -509,15 +191,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get msg7a4ee0c7 => 'No files to share';
-
-  @override
   String get msg45326802 => 'Items deleted successfully';
-
-  @override
-  String e10(Object e) {
-    return 'Share error: $e';
-  }
 
   @override
   String get msg4fb42e6e => 'Copied to clipboard';
@@ -542,9 +216,6 @@ class L10nEn extends L10n {
   String get msg_rename_extension_confirm => 'Confirm Change';
 
   @override
-  String get msg53518c22 => 'Delete File';
-
-  @override
   String get msg47809e5d => 'No recent files';
 
   @override
@@ -552,29 +223,9 @@ class L10nEn extends L10n {
       'Newly created or downloaded files will appear here.';
 
   @override
-  String get msg765d1698 => 'Delete Selected Items';
-
-  @override
-  String get msg365f2f0a => 'Items deleted successfully ✓';
-
-  @override
-  String successcount(Object successCount) {
-    return 'Successfully added $successCount items to archive ✓';
-  }
-
-  @override
   String count(Object count) {
     return 'Pasted $count items to archive ✓';
   }
-
-  @override
-  String get msg39cb3352 => 'Cannot read archive';
-
-  @override
-  String get msg99abedc6 => 'Extract to Current Folder';
-
-  @override
-  String get msg8d0cfb58 => 'Add Files';
 
   @override
   String get msg5bf1fb72 => 'Lossless Audio';
@@ -589,16 +240,7 @@ class L10nEn extends L10n {
   String get msg6d16d396 => 'Background playback enabled';
 
   @override
-  String get msg3038d9b8 => 'Shuffle: Off';
-
-  @override
   String get msg29eed1da => 'Background Playback';
-
-  @override
-  String get msg4aa059f7 => 'Tap to stop background playback';
-
-  @override
-  String get msg8f7f4490 => 'Show notification with controls';
 
   @override
   String get msgb7c87215 => 'Sound Effects & Equalizer';
@@ -623,16 +265,10 @@ class L10nEn extends L10n {
   String get msg396b7d3f => 'File Size';
 
   @override
-  String get msgc047ee32 => 'Last Backup Time';
-
-  @override
   String get msg917fd6ef => 'No data to export.';
 
   @override
   String get sqlite => 'SQLite Database Reader';
-
-  @override
-  String get msg03a0d224 => 'Table Structure';
 
   @override
   String get sql => 'SQL Console';
@@ -668,17 +304,6 @@ class L10nEn extends L10n {
   String get msgd1ad9002 => 'Error executing query.';
 
   @override
-  String targetpath(Object targetPath) {
-    return 'Path copied: $targetPath';
-  }
-
-  @override
-  String get msg6ed14da7 => 'Next Level';
-
-  @override
-  String get msgcd0b9aca => 'Delete Selected';
-
-  @override
   String get msgee14ee27 => 'Are you sure you want to delete this item?';
 
   @override
@@ -692,13 +317,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get msgbd165c40 => 'Create new blank text document';
-
-  @override
   String get msg68ac91eb => 'New Archive';
-
-  @override
-  String get msg881f6a80 => 'Compress current folder contents';
 
   @override
   String get msg97301f64 => 'View & Sort Options';
@@ -832,13 +451,7 @@ class L10nEn extends L10n {
   String get msgcc51d6c2 => 'Remove Connection';
 
   @override
-  String get msg6e0f9cef => 'Home Categories';
-
-  @override
   String get msge9691076 => 'Empty Folder';
-
-  @override
-  String get msg17093362 => 'Cancel Operation';
 
   @override
   String get msg681c0f39 => 'Global Search';
@@ -934,18 +547,6 @@ class L10nEn extends L10n {
   String get ui_share => 'Share';
 
   @override
-  String get ftp1 => 'FTP server stopped successfully';
-
-  @override
-  String ftpe(Object e) {
-    return 'Error starting FTP server: $e';
-  }
-
-  @override
-  String get msg5c202e56 =>
-      'Please stop the server before changing configuration';
-
-  @override
   String get msgfca29cb3 => 'Change Port';
 
   @override
@@ -964,16 +565,7 @@ class L10nEn extends L10n {
   String get msg5ab96a6d => 'Please stop the server before editing settings';
 
   @override
-  String get msgc400f106 => 'Change Directory';
-
-  @override
-  String get msgb5eb59fc => 'Set User';
-
-  @override
   String get msg70c53afb => 'Anonymous Access';
-
-  @override
-  String get msg8e2021aa => 'Create Shortcut';
 
   @override
   String get msgd70e9bdf => 'Inactive';
@@ -1017,17 +609,7 @@ class L10nEn extends L10n {
   String get msg05cea075 => 'Press again to exit app';
 
   @override
-  String get msg7498c202 => 'Exit App';
-
-  @override
-  String get msg03247b17 =>
-      'Are you sure you want to exit? Press back again or tap exit to close the app.';
-
-  @override
   String get msg354c1c9a => 'Refresh Dashboard';
-
-  @override
-  String get msg19021d08 => 'Custom Quick Categories';
 
   @override
   String get html => 'HTML Preview';
@@ -1084,19 +666,10 @@ class L10nEn extends L10n {
   String get prop_created => 'Creation Time';
 
   @override
-  String get msg5bab3781 => 'Media Info';
-
-  @override
   String get msg880a18f3 => 'Items Selected';
 
   @override
   String get msgea9ecb93 => 'Total Size';
-
-  @override
-  String get msg5556baa3 => 'Long press to open with...';
-
-  @override
-  String get msg631cd220 => 'Confirm Delete';
 
   @override
   String name(Object name) {
@@ -1171,10 +744,6 @@ class L10nEn extends L10n {
       'Show editable Windows Explorer-style address bar at top of file list';
 
   @override
-  String get msg74e86197 =>
-      'Open image/video shortcuts directly in folder (gallery) preferred view';
-
-  @override
   String get msga1fbf3c6 => 'Hide Android Navigation Bar';
 
   @override
@@ -1238,14 +807,7 @@ class L10nEn extends L10n {
   String get msge34c23ff => 'Top';
 
   @override
-  String get msg3341e3ed => 'Navigation bar displayed at the top of the page';
-
-  @override
   String get msg8c414b06 => 'Bottom';
-
-  @override
-  String get msg5d2c8e7f =>
-      'Navigation bar displayed at the bottom of the page';
 
   @override
   String get msg9b7639ac =>
@@ -1262,10 +824,6 @@ class L10nEn extends L10n {
   @override
   String get msg1eda8a50 =>
       'Allow file names to wrap to 3 lines instead of truncating';
-
-  @override
-  String get msgc7196afd =>
-      'Hide three-dot menu button next to folders and files';
 
   @override
   String get msgad54815d =>
@@ -1297,9 +855,6 @@ class L10nEn extends L10n {
   String get msg64db4c2d => 'Folder Icon Style';
 
   @override
-  String get msgece44aa5 => 'App Drawer Button Style';
-
-  @override
   String get amoled1 => 'AMOLED Pure Black Mode';
 
   @override
@@ -1320,34 +875,7 @@ class L10nEn extends L10n {
   String get msgead3e5c5 => 'Search settings...';
 
   @override
-  String get msg2590095f => 'Settings Categories';
-
-  @override
   String get msgfdae44c3 => 'General & Behavior';
-
-  @override
-  String get msgeae34685 => 'Default screen, navigation controls and shortcuts';
-
-  @override
-  String get msg91b228b8 => 'Theme, app icon, folder style and typography';
-
-  @override
-  String get msgad6e8bb8 => 'File Browser Options';
-
-  @override
-  String get msg8ddc4963 => 'Address bar, hidden files, tabs and drag-and-drop';
-
-  @override
-  String get msg45db4e2a => 'Folder size, count and time/date format';
-
-  @override
-  String get msg09ca4d86 => 'Default gallery view and thumbnail preview';
-
-  @override
-  String get msgeb3693fb => 'Open actions and default viewer configuration';
-
-  @override
-  String get msg3a6a39ae => 'Recycle bin toggle and auto-delete duration';
 
   @override
   String get msg9edfaff3 => 'Backup or restore all app settings';
@@ -1384,9 +912,6 @@ class L10nEn extends L10n {
   String get msga4333788 => 'Media & Default Actions';
 
   @override
-  String get msg20c87c8e => 'Default Gallery Preferred View';
-
-  @override
   String get msg72b1f919 => 'All default viewer selections have been reset';
 
   @override
@@ -1399,18 +924,9 @@ class L10nEn extends L10n {
   String get msg2c3c5a35 => 'Icon Shape';
 
   @override
-  String get msg267fcd86 => 'Every 3 days';
-
-  @override
-  String get msg9104c0c5 => 'Every 2 weeks';
-
-  @override
   String days(Object days) {
     return 'Every $days days';
   }
-
-  @override
-  String get msg673ad9d4 => 'Remote server cache cleared';
 
   @override
   String get msgd9f142c4 => 'Auto Clean Cache';
@@ -1472,43 +988,7 @@ class L10nEn extends L10n {
   String get z3nf1134 => 'Broken Line Outline';
 
   @override
-  String get vuesax => 'Category Grid / Vuesax Grid';
-
-  @override
-  String get msg5dc988f4 => 'Hamburger Menu / Classic Menu';
-
-  @override
-  String get msgd06ba04f => 'M3 Expressive 1';
-
-  @override
-  String get msg5090469e => 'M3 Expressive 2';
-
-  @override
   String get d => 'M3 Expressive 3';
-
-  @override
-  String get msg67836b24 => 'Minimalist';
-
-  @override
-  String get msgf08c8dc4 => 'Glassmorphism';
-
-  @override
-  String get msgdesign6 => 'Cyberpunk';
-
-  @override
-  String get msgdesign7 => 'Neumorphism';
-
-  @override
-  String get msgdesign8 => 'Classic 2';
-
-  @override
-  String get msgdesign9 => 'Classic 3';
-
-  @override
-  String get msgdesign10 => 'User Design 1';
-
-  @override
-  String get msgdesign11 => 'User Design 2';
 
   @override
   String get msg7372dc9f => 'Custom Icon';
@@ -1572,9 +1052,6 @@ class L10nEn extends L10n {
   String get msg732630c1 => 'Choose Folder Icon Style';
 
   @override
-  String get msgf9224d98 => 'Choose Drawer Button Style';
-
-  @override
   String get msgc337ecfa => 'Choose Category Icon Shape';
 
   @override
@@ -1583,9 +1060,6 @@ class L10nEn extends L10n {
   @override
   String get logo =>
       'Choose a custom logo for the app launcher icon. Note some launchers may take a few seconds to update.';
-
-  @override
-  String get msg64a6476a => 'Default Logo';
 
   @override
   String get app_icon_classic2 => 'Classic 2';
@@ -1647,13 +1121,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get msgad76161f => 'Choose Custom Icon';
-
-  @override
   String get pngjpgwebp => 'Please select image file (PNG/JPG/WEBP)';
-
-  @override
-  String get msgb06c5c34 => 'Custom icon applied';
 
   @override
   String e12(Object e) {
@@ -1758,11 +1226,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String connectedtype(Object name) {
-    return '\"$name\" connected successfully!';
-  }
-
-  @override
   String get msgdf434415 => 'System app disabled';
 
   @override
@@ -1793,9 +1256,6 @@ class L10nEn extends L10n {
   String get msg69e3963c => 'Please enter server address/hostname';
 
   @override
-  String get msgce1ec2ce => 'Remote Connection';
-
-  @override
   String get msg25557d1f => 'Standard File Transfer Protocol';
 
   @override
@@ -1809,16 +1269,8 @@ class L10nEn extends L10n {
       'Android Storage Access Framework (SD Card / External Storage)';
 
   @override
-  String get msg8486035b => 'Choose Network Service';
-
-  @override
   String get nasz3nf113 =>
       'Mount remote server or NAS share as dynamic drive in Z3nF113 storage list.';
-
-  @override
-  String selectedtype(Object _selectedType) {
-    return '$_selectedType Settings';
-  }
 
   @override
   String get msg5c808d9a =>
@@ -1851,16 +1303,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String e14(Object e) {
-    return 'Error restoring item: $e';
-  }
-
-  @override
-  String e15(Object e) {
-    return 'Error deleting item: $e';
-  }
-
-  @override
   String get msg62187f1b =>
       'Are you sure you want to permanently delete all items in recycle bin? This action is irreversible.';
 
@@ -1883,40 +1325,7 @@ class L10nEn extends L10n {
   String get msg4c478216 => 'Original Location';
 
   @override
-  String get msgc44a57b6 => 'Downloading text...';
-
-  @override
-  String get msgd6d8292d => 'Buffering media...';
-
-  @override
-  String e16(Object e) {
-    return 'Download failed: $e';
-  }
-
-  @override
-  String get msg66d723c5 => 'Buffer timeout, please check network connection';
-
-  @override
-  String get msg53082c55 => 'Cannot paste to same location';
-
-  @override
   String get msg108feeed => 'Copying...';
-
-  @override
-  String get msg2d4b44ec => 'Items pasted successfully';
-
-  @override
-  String filenamee(Object e, Object fileName) {
-    return 'Upload \"$fileName\" failed: $e';
-  }
-
-  @override
-  String newname(Object newName) {
-    return 'Renamed to \"$newName\"';
-  }
-
-  @override
-  String get msg4b342999 => 'Delete Item';
 
   @override
   String e17(Object e) {
@@ -1924,71 +1333,16 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get msg79d7fef7 => 'New Remote Folder';
-
-  @override
   String get msga98473f2 => 'Folder Name';
 
   @override
-  String e18(Object e) {
-    return 'Failed to create folder: $e';
-  }
-
-  @override
-  String get msg5ca05a9b => 'Remote Directory';
-
-  @override
-  String get msga636c09d => 'Copy to Local Device';
-
-  @override
-  String get msga4c461a4 => 'Download file to local clipboard';
-
-  @override
-  String get msg425502fa => 'Download and delete from server';
-
-  @override
   String get msgc2b9f4b9 => 'Root Directory';
-
-  @override
-  String get msg2f7cd487 => 'Upload local clipboard to server';
-
-  @override
-  String get msg905c34fa => 'Paste Remote Clipboard';
-
-  @override
-  String get msg8439c155 => 'Connection disconnected';
-
-  @override
-  String get msgda43df27 => 'Retry Connection';
-
-  @override
-  String get msga21f6ab1 => 'Empty Directory';
-
-  @override
-  String get msge1c538b8 => 'Upload clipboard content here';
-
-  @override
-  String e19(Object e) {
-    return 'Download failed: $e';
-  }
-
-  @override
-  String get msg50eaf94d => 'Delete Confirmation';
-
-  @override
-  String get msgcb0da17b => 'Deleting...';
 
   @override
   String get msg4805c385 => 'App Management';
 
   @override
   String get msg93bc1f09 => 'Refresh List';
-
-  @override
-  String get msg32e490fe => 'Installed User Apps';
-
-  @override
-  String get apk2 => 'Backed-up APKs';
 
   @override
   String get msg8936ded6 => 'Search package name or app name...';
@@ -2001,12 +1355,6 @@ class L10nEn extends L10n {
 
   @override
   String get msg9ad67f11 => 'Sort by Backup Date';
-
-  @override
-  String get msgb0681bd4 => 'Precise Storage Calculation';
-
-  @override
-  String get msg34cd846c => 'Grant Usage Access Permission';
 
   @override
   String get msga22ddaae => 'Storage Analysis';
@@ -2028,9 +1376,6 @@ class L10nEn extends L10n {
 
   @override
   String get msgc2d3e4f5 => 'Reading system memory...';
-
-  @override
-  String get msgd3e4f5a6 => 'Calculating app storage...';
 
   @override
   String get msge4f5a6b7 =>
@@ -2087,12 +1432,6 @@ class L10nEn extends L10n {
 
   @override
   String get msgeb3d7d70 => 'Uninstall App';
-
-  @override
-  String get msg6eb319a1 => 'Backing up selected app...';
-
-  @override
-  String get msg7fbfdce6 => 'No apps found';
 
   @override
   String get msg753cdb55 => 'Launch App';
@@ -2180,45 +1519,16 @@ class L10nEn extends L10n {
   String get msg4ecba8f6 => 'Tab';
 
   @override
-  String e21(Object e) {
-    return 'Error loading vault: $e';
-  }
-
-  @override
-  String get msg4828116a => 'Hidden Files';
-
-  @override
-  String get msg3bf31dfe => 'Enter password to unlock';
-
-  @override
   String get pin => 'Enter PIN to unlock wallet';
-
-  @override
-  String get pin1 => 'Set your 4-digit wallet PIN';
-
-  @override
-  String get pin2 => 'Confirm your 4-digit PIN';
 
   @override
   String get msgbb590f19 => 'Private Vault';
 
   @override
-  String get msgaa43fa46 => 'Clear All';
-
-  @override
   String get msgc16eed0e => 'Playback Speed';
 
   @override
-  String get msg8f106217 => 'Lock Controls';
-
-  @override
   String get msg1f41f25d => 'Repeat Mode';
-
-  @override
-  String get msg4d2abc8c => 'Media path copied to clipboard.';
-
-  @override
-  String get http1 => 'Local HTTP share server stopped.';
 
   @override
   String get msg2904d894 => 'Establishing secure proxy relay...';
@@ -2257,42 +1567,22 @@ class L10nEn extends L10n {
       'Internet cloud tunnel online! Temporary link activated.';
 
   @override
-  String get msg4a5d26f4 => 'Link copied to clipboard!';
-
-  @override
   String type(Object type) {
     return 'Scan with another device to open $type immediately.';
   }
 
   @override
-  String get msgc8390d74 => 'Web Share Center';
-
-  @override
   String get msg5345cdce => 'Internet Share Link';
-
-  @override
-  String get http2 => 'HTTP Local Share Server';
 
   @override
   String get wifi =>
       'Allow other devices on the same Wi-Fi to access, view and stream your files via web browser.';
 
   @override
-  String get msg73c512df => 'Server online and streaming';
-
-  @override
   String get url1 => 'Copy URL';
 
   @override
   String get msg22b03c02 => 'QR Code';
-
-  @override
-  String sharedir(Object shareDir) {
-    return 'Share Directory: $shareDir';
-  }
-
-  @override
-  String get msge6a29aa4 => 'Server idle';
 
   @override
   String get wifi1 =>
@@ -2312,13 +1602,7 @@ class L10nEn extends L10n {
   String get msg879058ce => 'Copy Link';
 
   @override
-  String get msg7ed199f8 => 'Connected Browser Clients';
-
-  @override
   String get msgb77e4adf => 'Waiting for incoming internet downloads...';
-
-  @override
-  String get msga61778bc => 'Internet sharing not activated';
 
   @override
   String get msga3c80551 => 'Deactivate Cloud Sharing';
@@ -2365,16 +1649,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String e22(Object e) {
-    return 'Extension without dot ($e)';
-  }
-
-  @override
-  String n1(Object N) {
-    return 'Full filename with extension ($N)';
-  }
-
-  @override
   String get msg0e9dc63a => 'Name Pattern';
 
   @override
@@ -2397,9 +1671,6 @@ class L10nEn extends L10n {
 
   @override
   String get msg92642e0e => 'Back to Edit';
-
-  @override
-  String get msgde88d67a => 'File Already Exists';
 
   @override
   String get msge59e35b5 => 'Apply to All Remaining Conflicts';
@@ -2432,67 +1703,15 @@ class L10nEn extends L10n {
   String get msg4e9c344a => 'Duplicate Tab';
 
   @override
-  String get msg7716532d => 'Close Other Tabs';
-
-  @override
-  String get msgd78603eb => 'Double-tap to Close Tab';
-
-  @override
   String selectedcount(Object selectedCount) {
     return '$selectedCount items';
   }
 
   @override
-  String e23(Object e) {
-    return 'Failed to create archive: $e';
-  }
-
-  @override
-  String get msgc4d7eece => 'Extract Archive';
-
-  @override
-  String get msgf15821d0 => 'Extract to Folder';
-
-  @override
   String get msg_extract_to => 'Extract to…';
 
   @override
-  String get ui_current_directory => 'Current Directory';
-
-  @override
-  String get ui_custom_directory => 'Custom Directory';
-
-  @override
   String get msgff69affd => 'Password (if encrypted)';
-
-  @override
-  String get msg67eda5e6 => 'All Files';
-
-  @override
-  String get msg8b2fcb31 => 'Show all files and folders in this directory';
-
-  @override
-  String get pdfword => 'PDF, Word docs, spreadsheets, text and e-books';
-
-  @override
-  String get jpegpngwebp => 'JPEG, PNG, WebP and raw photo formats';
-
-  @override
-  String get mp3wavaac => 'MP3, WAV, AAC and high-fidelity audio';
-
-  @override
-  String get mp4mkvwebm => 'MP4, MKV, WebM and high-resolution video clips';
-
-  @override
-  String get zip7zrar => 'ZIP, 7Z, RAR and other compressed files';
-
-  @override
-  String get msg6d3e48cc => 'Choose a category to show only matching files';
-
-  @override
-  String e24(Object e) {
-    return 'Remote thumbnail load failed: $e';
-  }
 
   @override
   String get msg32a1bd25 => '1 item';
@@ -2506,31 +1725,10 @@ class L10nEn extends L10n {
   String get msg9d69d7a0 => 'Moving files...';
 
   @override
-  String get ui_transferring_files => 'Transferring files';
-
-  @override
   String get ui_time_remaining => 'remaining';
 
   @override
-  String get z3nf1136 => 'Z3nF113 Custom Native Experience';
-
-  @override
-  String get built_in_z3nf113_viewer => 'Built-in Z3nF113 Viewer';
-
-  @override
-  String get msg42be43e6 => 'System External App';
-
-  @override
-  String get msgd1fca831 => 'Open with third-party app on device';
-
-  @override
   String get msgdb75b769 => 'Just Once';
-
-  @override
-  String get msg959429a5 => 'Browse Device Files';
-
-  @override
-  String get msgc31116e3 => 'Add New Connection';
 
   @override
   String get msgf1d4ff50 => 'Custom';
@@ -2545,9 +1743,6 @@ class L10nEn extends L10n {
   String get msg944d5ecd => 'Add Folder/File Shortcut';
 
   @override
-  String get msg4f356348 => 'Custom Path';
-
-  @override
   String get msg94733bec => 'Delete Shortcut';
 
   @override
@@ -2558,12 +1753,6 @@ class L10nEn extends L10n {
 
   @override
   String get msg4bb81f99 => 'No custom paths added.';
-
-  @override
-  String get msgf544c399 => 'October';
-
-  @override
-  String get msgc0615eb3 => 'December';
 
   @override
   String get msg54355dd8 => 'Recent Files';
@@ -2582,20 +1771,7 @@ class L10nEn extends L10n {
   String get shizukuroot => 'Grant Shizuku Access (No Root Required)';
 
   @override
-  String selectedcount1(Object selectedCount) {
-    return '$selectedCount items selected';
-  }
-
-  @override
-  String selectedcount2(Object selectedCount) {
-    return 'Are you sure you want to delete $selectedCount items? This action cannot be undone.';
-  }
-
-  @override
   String get msga9b87614 => 'Unpinned selected items';
-
-  @override
-  String get msg84e4fac9 => 'Unpin';
 
   @override
   String get msg3be9abab => 'Calculating size...';
@@ -2609,45 +1785,9 @@ class L10nEn extends L10n {
   }
 
   @override
-  String selectedcount3(Object selectedCount) {
-    return '$selectedCount items selected';
-  }
-
-  @override
-  String get msg8b73264b => 'Files (long press to choose open with)';
-
-  @override
-  String get msgc5c0646c => 'Copy Selected';
-
-  @override
-  String get msg8e6d4604 => 'Cut Selected';
-
-  @override
-  String get msg1058354c => 'Properties & Info';
-
-  @override
-  String usedstoragestr(Object usedStorageStr) {
-    return 'Used $usedStorageStr';
-  }
-
-  @override
-  String freestoragestr(Object freeStorageStr) {
-    return '$freeStorageStr available';
-  }
-
-  @override
-  String get msgc823e21b => 'Unpin Tab';
-
-  @override
-  String get msg7d6c1284 => 'No matching directories or files found';
-
-  @override
   String path(Object path) {
     return 'Path does not exist: $path';
   }
-
-  @override
-  String get msg6cbbf7d9 => 'Enter absolute path...';
 
   @override
   String get msgf13fc21c => 'Remote';
@@ -2659,15 +1799,7 @@ class L10nEn extends L10n {
   String get msg8755e992 => 'Light Mode';
 
   @override
-  String get msg1cf6fcd3 => 'More Settings';
-
-  @override
   String get msgeef7e30c => 'Premium Media Suite';
-
-  @override
-  String msg2ad64aa7(Object urlString) {
-    return 'Cannot open link: $urlString';
-  }
 
   @override
   String get msg30d17f96 => 'Key Highlights';
@@ -2679,72 +1811,7 @@ class L10nEn extends L10n {
   String get msgd309e9ea => 'Server Center';
 
   @override
-  String get msg4a5f936c => 'Contact & Share';
-
-  @override
-  String get msg4d48a010 => 'Z3nF113 - Beautiful File Manager';
-
-  @override
-  String get msg1f4c0192 => 'Buy the author a coffee';
-
-  @override
-  String get msg2eceaa85 => 'Tip the Author';
-
-  @override
   String get msg305734ce => 'Changelog';
-
-  @override
-  String get msg1c80891a =>
-      'Added remote file thumbnail preview in browse page';
-
-  @override
-  String get msg212f8f9e => 'Fixed remote file cannot open/play issue';
-
-  @override
-  String get msgd0cf310e =>
-      'Optimized unified remote file cache directory management';
-
-  @override
-  String get msg072f2022 =>
-      'Single-finger swipe changed to two-finger swipe (to avoid accidental back gesture)';
-
-  @override
-  String get msg66517dc4 => 'Font option titles fully localized';
-
-  @override
-  String get msgacad92c8 =>
-      'Removed \'Prevent left back gesture from opening drawer\' feature';
-
-  @override
-  String get msg09d0e1b6 => 'Fixed: alternate icon switch not working';
-
-  @override
-  String get msg2d1872c8 => 'Text editor menu fully localized';
-
-  @override
-  String get msg2e35eef7 => 'Dual-panel File Browser';
-
-  @override
-  String get msge96aa2cd => 'Built-in Media Player';
-
-  @override
-  String get msg49a6c41e => 'App Icon Switch (multiple styles available)';
-
-  @override
-  String get msg4d82be7c => 'Next Version Update Plan';
-
-  @override
-  String get msg2c8957dd => 'Known Issues';
-
-  @override
-  String get msg11cb01fc => 'Remote server video playback while caching';
-
-  @override
-  String get msg60a4d643 =>
-      'Custom icon won\'t change desktop icon after upload (will be improved next version)';
-
-  @override
-  String get msg9e68ea42 => 'Save failed, please try again';
 
   @override
   String get cat_images => 'Images';
@@ -2780,16 +1847,7 @@ class L10nEn extends L10n {
   String get cat_storage => 'Space';
 
   @override
-  String get cat_service => 'Service';
-
-  @override
   String get cat_manage => 'Manage';
-
-  @override
-  String get cat_config => 'Config';
-
-  @override
-  String get cat_analyze => 'Analyze';
 
   @override
   String get cat_clean => 'Clean';
@@ -2835,9 +1893,6 @@ class L10nEn extends L10n {
 
   @override
   String get cat_vault => 'Vault';
-
-  @override
-  String get cat_vault_desc => 'Secure Storage';
 
   @override
   String get cat_quick_categories => 'Categories';
@@ -2887,27 +1942,6 @@ class L10nEn extends L10n {
 
   @override
   String get exit_fullscreen => 'Exit fullscreen';
-
-  @override
-  String get pin_tab => 'Pin tab';
-
-  @override
-  String paste_here_count(Object count) {
-    return 'Paste here ($count)';
-  }
-
-  @override
-  String items_copied_to_clipboard(Object count) {
-    return 'Copied $count items to clipboard ✓';
-  }
-
-  @override
-  String preview_image_failed(Object e) {
-    return 'Failed to preview image: $e';
-  }
-
-  @override
-  String get delete_items_failed => 'Failed to delete items';
 
   @override
   String get restricted_dir_unauthorized =>
@@ -2969,77 +2003,8 @@ class L10nEn extends L10n {
   String get ui_backup_passphrase_wrong => 'Wrong passphrase, try again';
 
   @override
-  String get ui_restore_secrets_skipped =>
-      'Sensitive data was not restored; passwords must be reconfigured manually';
-
-  @override
   String get ui_restore_passphrase_required =>
       'Restore cancelled: this backup is encrypted and requires the correct passphrase to restore.';
-
-  @override
-  String get update_err_network =>
-      'Can\'t reach the server. Check your network and try again.';
-
-  @override
-  String get update_err_timeout =>
-      'Connection timed out. Check your network or proxy and try again.';
-
-  @override
-  String get update_err_rate_limit =>
-      'GitHub rate limit reached. Please try again later.';
-
-  @override
-  String update_err_http(String code) {
-    return 'Server returned an error (HTTP $code)';
-  }
-
-  @override
-  String get update_err_malformed =>
-      'Unexpected response from the server. Please try again later.';
-
-  @override
-  String get update_err_version_unknown =>
-      'Can\'t read the current version. Restart the app and try again.';
-
-  @override
-  String update_remote_version(String version) {
-    return 'Latest: $version';
-  }
-
-  @override
-  String update_checked_at(String time) {
-    return 'Checked at $time';
-  }
-
-  @override
-  String get update_degraded_hint =>
-      'Fell back to web check — in-app download unavailable';
-
-  @override
-  String get update_source_label => 'Update source';
-
-  @override
-  String get update_source_default => 'GitHub official';
-
-  @override
-  String get update_source_custom => 'Custom source';
-
-  @override
-  String get update_source_dialog_title => 'Custom update source';
-
-  @override
-  String get update_source_dialog_desc =>
-      'Leave empty to use the official GitHub API. You can enter a mirror or your own endpoint that returns JSON in the same structure; REPO in the URL stands for the repository path.';
-
-  @override
-  String get update_source_hint => 'https://example.com/…/releases/latest';
-
-  @override
-  String get update_source_invalid =>
-      'Invalid address — it must start with http:// or https://';
-
-  @override
-  String get ui_paste_and_clear => 'Paste and clear';
 
   @override
   String get ui_cut_paste_hint => 'Cut = move; clipboard clears after paste';
@@ -3049,9 +2014,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_search_group_nav => 'Navigation';
-
-  @override
-  String get ui_home => 'Home';
 
   @override
   String get ui_recycle_bin => 'Recycle Bin';
@@ -3090,13 +2052,7 @@ class L10nEn extends L10n {
   String get ui_confirm => 'Confirm';
 
   @override
-  String get ui_move_here => 'Move Here';
-
-  @override
   String get ui_properties => 'Properties';
-
-  @override
-  String get ui_info => 'Info';
 
   @override
   String get ui_open => 'Open';
@@ -3112,12 +2068,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_list_layout_style => 'List & Layout Style';
-
-  @override
-  String get ui_media_preferences => 'Media Preferences';
-
-  @override
-  String get ui_file_actions_viewers => 'File Actions & Viewers';
 
   @override
   String get ui_no_settings_found => 'No settings found';
@@ -3155,9 +2105,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_adaptive_multiline_names => 'Adaptive Multi-line File Names';
-
-  @override
-  String get ui_hide_action_menu_buttons => 'Hide Action Menu Buttons';
 
   @override
   String get ui_show_action_menu_buttons => 'Show Action Menu Buttons';
@@ -3248,9 +2195,6 @@ class L10nEn extends L10n {
   String get ui_ssh_key_auth => 'SSH Key Authentication';
 
   @override
-  String get ui_private_key_file => 'Private Key File';
-
-  @override
   String get ui_passphrase => 'Passphrase';
 
   @override
@@ -3315,25 +2259,6 @@ class L10nEn extends L10n {
   String get ui_no_auto_clean => 'No auto clean';
 
   @override
-  String get ui_daily => 'Daily';
-
-  @override
-  String get ui_weekly => 'Weekly';
-
-  @override
-  String get ui_monthly => 'Monthly';
-
-  @override
-  String ui_every_n_days(Object days) {
-    return 'Every $days days';
-  }
-
-  @override
-  String ui_clear_cache_failed(Object e) {
-    return 'Failed to clear cache: $e';
-  }
-
-  @override
   String get ui_clear_remote_cache => 'Clear Remote Cache';
 
   @override
@@ -3341,11 +2266,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_remote_media_thumbnail => 'Remote Media Thumbnails';
-
-  @override
-  String ui_auto_clean_remote_cache(Object label) {
-    return 'Auto clean remote server cache periodically: $label';
-  }
 
   @override
   String ui_custom_font_with_name(Object name) {
@@ -3394,9 +2314,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ui_clipboard => 'Clipboard';
-
-  @override
   String get ui_clear => 'Clear';
 
   @override
@@ -3407,9 +2324,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_create => 'Create';
-
-  @override
-  String get ui_create_new_directory => 'Create new directory';
 
   @override
   String get ui_layout_mode => 'Layout Mode';
@@ -3452,12 +2366,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ui_selection_mode => 'Selection Mode';
-
-  @override
-  String get ui_storage_and_sd => 'Storage & SD Card';
-
-  @override
   String get ui_images_only => 'Images Only';
 
   @override
@@ -3468,10 +2376,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_files => 'Files';
-
-  @override
-  String get ui_delete_file_confirm =>
-      'Are you sure you want to delete this file? This action cannot be undone.';
 
   @override
   String get ui_done => 'Done';
@@ -3498,13 +2402,7 @@ class L10nEn extends L10n {
   String get ui_pin_to_top => 'Pin to Top';
 
   @override
-  String get msg_select_all => 'Select All';
-
-  @override
   String get ui_pinned_selected => 'Pinned selected items';
-
-  @override
-  String get ui_filter_by_type => 'Filter Files by Type';
 
   @override
   String get ui_default_scan_locations => 'Default scan locations:';
@@ -3533,10 +2431,6 @@ class L10nEn extends L10n {
   String get ui_close_current_tab => 'Close current tab';
 
   @override
-  String get ui_close_all_tabs_message =>
-      'Close all open tabs? This action cannot be undone.';
-
-  @override
   String ui_not_found_title(String title) {
     return 'No $title found';
   }
@@ -3549,9 +2443,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_show_player_controller => 'Show Player Controller';
-
-  @override
-  String get ui_hide_player_controller => 'Hide Player Controller';
 
   @override
   String get ui_scanning_category =>
@@ -3569,11 +2460,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String ui_permanently_delete_name(String name) {
-    return 'Permanently delete \"$name\"?';
-  }
-
-  @override
   String ui_copied_count(int count) {
     return 'Copied $count items to clipboard';
   }
@@ -3582,12 +2468,6 @@ class L10nEn extends L10n {
   String ui_cut_count(int count) {
     return 'Cut $count items to clipboard';
   }
-
-  @override
-  String get ui_read => 'Read';
-
-  @override
-  String get ui_write => 'Write';
 
   @override
   String get ui_file => 'File';
@@ -3603,9 +2483,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_backup_file => 'Backup File';
-
-  @override
-  String get ui_no_backup_file => 'No backup file';
 
   @override
   String get ui_remote_connection => 'Remote Connection';
@@ -3650,262 +2527,10 @@ class L10nEn extends L10n {
   String get ui_back => 'Back';
 
   @override
-  String get ui_connect => 'Connect';
-
-  @override
   String get ui_web_share => 'Web Share';
 
   @override
   String get ui_network => 'Remote';
-
-  @override
-  String get log_i18n_full =>
-      'Full internationalization for Chinese/English UI';
-
-  @override
-  String get log_fix_selection_count =>
-      'Fixed file selection count not displaying';
-
-  @override
-  String get log_fix_remote_title =>
-      'Fixed remote connection page title display issue';
-
-  @override
-  String get log_svg_thumbnail_category =>
-      'SVG thumbnails now display in category pages';
-
-  @override
-  String get log_language_btn_top =>
-      'Language switch button moved to top of settings';
-
-  @override
-  String get log_fix_category_missing =>
-      'Fixed some categories not showing in English mode';
-
-  @override
-  String get log_text_editor =>
-      'New text editor features: create new files, save as, undo/redo';
-
-  @override
-  String get log_text_editor_settings =>
-      'Text editor settings persistence (word wrap, line numbers, read-only mode)';
-
-  @override
-  String get log_10_languages =>
-      'Support for 10 languages (Chinese, English, Japanese, Korean, German, French, Spanish, Russian, Arabic)';
-
-  @override
-  String get log_fix_l10n_hardcode =>
-      'Fixed multiple l10n hardcoded text issues';
-
-  @override
-  String get log_language_scroll =>
-      'Optimized language selection dialog with scroll support';
-
-  @override
-  String get log_remote_media_cache =>
-      'Remote media files now open player immediately with background caching progress';
-
-  @override
-  String get log_remote_to_remote => 'Added copy/cut between remote servers';
-
-  @override
-  String get log_remote_cut_progress =>
-      'Fixed remote cut operation progress bar display issue';
-
-  @override
-  String get log_audio_scan_stable =>
-      'Improved audio category scanning stability';
-
-  @override
-  String get log_extract_dialog_redesign =>
-      'Redesigned extract dialog with current/custom directory selection';
-
-  @override
-  String get log_vault_quick_category =>
-      'Added vault shortcut to quick categories (default off)';
-
-  @override
-  String get log_vault_l10n_fix =>
-      'Fixed vault screen hardcoded English text and multi-file freeze';
-
-  @override
-  String get log_compression_path_fix =>
-      'Unified compression paths for three-dot button and long-press menu';
-
-  @override
-  String get log_compression_progress =>
-      'Improved compression progress dialog with multi-stage progress and reliable auto-close';
-
-  @override
-  String get log_web_share_category =>
-      'Web sharing portal now displays files in categorized sections (folders, videos, audio, images, documents, others)';
-
-  @override
-  String get log_web_share_l10n =>
-      'Web sharing portal now supports multi-language display based on app locale';
-
-  @override
-  String get log_music_lyrics_fullscreen_removed =>
-      'Removed lyrics fullscreen panel from music player menu';
-
-  @override
-  String get log_music_lyrics_centered =>
-      'Centered current lyrics display in music player';
-
-  @override
-  String get log_music_player_button =>
-      'Added music player button at top of music category for quick resume';
-
-  @override
-  String get log_music_remember_progress =>
-      'Music player now remembers playback position and resumes automatically';
-
-  @override
-  String get log_image_icon_redesign =>
-      'Redesigned image file icons showing format label (jpg, png, etc.)';
-
-  @override
-  String get log_doc_icon_redesign =>
-      'Redesigned document file icons showing format label';
-
-  @override
-  String get log_archive_icon_redesign =>
-      'Redesigned archive icons showing format label (zip, 7z, rar, etc.)';
-
-  @override
-  String get log_music_lrc_lyrics =>
-      'Added LRC lyrics auto-loading and manual lyrics file selection';
-
-  @override
-  String get log_remote_copy_paste_fix =>
-      'Fixed remote server copy to local showing 0% progress and files not appearing';
-
-  @override
-  String get log_navbar_position_setting =>
-      'Added navigation bar position setting, support top or bottom display';
-
-  @override
-  String get log_browse_top_area_optimize =>
-      'Optimized browse page top area layout when bottom navigation bar is enabled, increasing file list display space';
-
-  @override
-  String get log_thanks_feedback =>
-      'Thanks to the following users for feedback and suggestions: 越界, 猕猴桃, Sir Jagadeesh Chandra Bose, Silence';
-
-  @override
-  String get log_smb_native_rewrite =>
-      'Completely rewrote SMB client using native Android smbj library for real SMB protocol, with automatic share name detection';
-
-  @override
-  String get log_ftp_sftp_streaming =>
-      'Fixed FTP/SFTP streaming playback using raw Socket with independent data connection, supporting progressive caching';
-
-  @override
-  String get log_remote_l10n_fix =>
-      'Fixed hardcoded strings in remote connection page, added l10n keys for SMB protocol description and connection name suffix';
-
-  @override
-  String get log_image_viewer_menu =>
-      'Image viewer top-right menu changed to bottom sheet with 9 action items, black semi-transparent background for visibility';
-
-  @override
-  String get log_breadcrumb_border =>
-      'Added V-shaped complete border to breadcrumb buttons using CustomPaint, ensuring seamless connection and clear boundaries';
-
-  @override
-  String get log_three_dot_button_position =>
-      'Moved file/folder three-dot action buttons to top-right corner of cards to avoid accidental touches during drag';
-
-  @override
-  String get log_three_dot_button_setting =>
-      'Renamed three-dot button setting to \'Show three-dot buttons\' with three modes: all/single-window only/dual-window only';
-
-  @override
-  String get log_category_back_select =>
-      'In category multi-select mode, back button now cancels selection instead of exiting the category';
-
-  @override
-  String get log_desktop_lyric =>
-      'Added desktop lyric floating window with permission check, draggable position, and tap to toggle play/pause';
-
-  @override
-  String get log_notification_panel =>
-      'Fixed notification panel not showing playback controls, retained notification on pause, with permission denial prompts';
-
-  @override
-  String get log_lyric_word_highlight =>
-      'Floating lyric supports word-by-word highlighting using SpannableStringBuilder for karaoke effect';
-
-  @override
-  String get log_floating_window_resize =>
-      'Floating lyric window supports long-press to show resize handle, drag to adjust window and text size';
-
-  @override
-  String get log_background_play_fix =>
-      'Fixed music pausing when enabling background play, attach reuses player instance without interruption';
-
-  @override
-  String get log_category_button_sync =>
-      'Fixed category page play button showing stale audio info when background play is off, refreshes on return';
-
-  @override
-  String get log_build_stability =>
-      'Fixed R8 compilation OOM, x86_64/armv7 startup white screen, adjusted Gradle JVM memory and ABI downloads';
-
-  @override
-  String get log_lyric_scale_animation =>
-      'Added scale effect to word-by-word lyric transition animation, fixed sync issues, fixed 300ms transition duration';
-
-  @override
-  String get log_quick_action_panel =>
-      'Redesigned top navigation bar buttons, added quick action page, swipe left on browse page to open quick action panel';
-
-  @override
-  String get log_favorites =>
-      'Added favorites feature, users can bookmark local or remote files/folders to the favorites in quick action panel';
-
-  @override
-  String get log_drawer_redesign =>
-      'Redesigned drawer page, more concise and beautiful, persists all expand/collapse states, more convenient to operate';
-
-  @override
-  String get log_video_player_rotation =>
-      'Video player added clockwise rotation and zoom ratio adjustment';
-
-  @override
-  String get log_category_reorder =>
-      'Optimized category page to support long-press drag-and-drop reordering, added 3/4 column options, now supports renaming category names';
-
-  @override
-  String get log_compression_fix => 'Fixed several archive-related issues';
-
-  @override
-  String get log_progress_bar_redesign => 'Redesigned progress dialog style';
-
-  @override
-  String get log_dual_pane_status_bar =>
-      'Added status bar on top of dual-pane mode, showing active window indicator and clipboard summary';
-
-  @override
-  String get log_transfer_fixes =>
-      'Fixed FTP/SFTP/SMB/WebDAV progress bar not updating, cancel not working, remote list going blank, and missing real-time speed display';
-
-  @override
-  String get log_drawer_font_consistency =>
-      'Fixed \"Settings\" font size to match other drawer entries';
-
-  @override
-  String get log_landscape_layout =>
-      'Optimized file grid layout for tablets and car infotainment systems in landscape mode';
-
-  @override
-  String get log_progress_i18n =>
-      'Added complete multi-language support for the progress dialog';
-
-  @override
-  String get msg_remember_choice =>
-      'Remember this choice for future operations';
 
   @override
   String get ui_caching => 'Caching, please wait...';
@@ -3944,22 +2569,7 @@ class L10nEn extends L10n {
   String get ui_pick_files_folders => 'Select Files and Folders';
 
   @override
-  String get ui_secure_storage => 'Secure Storage';
-
-  @override
-  String get ui_protected_total_space => 'Protected Total Space';
-
-  @override
-  String get ui_hidden_files_count => 'Hidden Files';
-
-  @override
   String get ui_search_obfuscated => 'Search obfuscated files...';
-
-  @override
-  String get ui_vault_empty => 'Your secure vault is empty';
-
-  @override
-  String get ui_hide_files => 'Hide Files';
 
   @override
   String get ui_global_search => 'Global Search';
@@ -3981,17 +2591,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_documents => 'Documents';
-
-  @override
-  String get ui_no_matching_files => 'No matching files found';
-
-  @override
-  String get ui_try_modify_search =>
-      'Try modifying your search text to find hidden items.';
-
-  @override
-  String get ui_vault_empty_desc =>
-      'AES-256-GCM encryption keeps your files completely unopenable by the system or other apps, and hides them from the media scanner. Tap the button below to protect them.';
 
   @override
   String ui_copied_n_items(Object count) {
@@ -4040,12 +2639,6 @@ class L10nEn extends L10n {
   String get ui_select_language_desc => 'Please select your preferred language';
 
   @override
-  String get ui_language_chinese => '中文';
-
-  @override
-  String get ui_language_english => 'English';
-
-  @override
   String msgDefaultZoom(Object fontSize) {
     return 'Default Zoom (${fontSize}pt)';
   }
@@ -4055,9 +2648,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_background => 'Background';
-
-  @override
-  String get ui_overall_progress => 'Overall Progress';
 
   @override
   String get ui_archive_name => 'Archive Name';
@@ -4129,32 +2719,6 @@ class L10nEn extends L10n {
   String get msg_new_file_name => 'New File Name';
 
   @override
-  String get msg_vault_choose_mode => 'Choose Protection Mode';
-
-  @override
-  String get msg_vault_mode_desc =>
-      'Choose how to protect the selected files. Secured files are encrypted with AES-256-GCM.';
-
-  @override
-  String get ui_secure_import => 'Secure Import (Sandbox)';
-
-  @override
-  String get ui_in_place_scramble => 'In-Place Scramble (Fast)';
-
-  @override
-  String get msg_scrambling => 'Scrambling & Protecting...';
-
-  @override
-  String msg_protected_count(Object successCount) {
-    return 'Protected $successCount items successfully.';
-  }
-
-  @override
-  String msg_protect_failed_count(Object failCount) {
-    return 'Failed to lock $failCount items.';
-  }
-
-  @override
   String msg_restored(Object name) {
     return 'Restored \"$name\" to its original location.';
   }
@@ -4163,9 +2727,6 @@ class L10nEn extends L10n {
   String msg_restore_failed(Object error) {
     return 'Failed to restore file: $error';
   }
-
-  @override
-  String get msg_decrypting => 'Decrypting securely...';
 
   @override
   String get msg_security_details => 'Security Details';
@@ -4208,109 +2769,7 @@ class L10nEn extends L10n {
   String get msg_protection_mode => 'Protection Mode';
 
   @override
-  String get msg_in_place_scrambling => 'In-Place Scrambling';
-
-  @override
   String get msg_isolated_move => 'Isolated Move (Sandbox)';
-
-  @override
-  String get web_share_search => 'Search files & folders...';
-
-  @override
-  String get web_share_upload => 'Upload';
-
-  @override
-  String get web_share_drop_title => 'Drop files here to upload';
-
-  @override
-  String get web_share_drop_desc =>
-      'Your files will be uploaded instantly to this shared folder';
-
-  @override
-  String get web_share_empty_search => 'No items match your search';
-
-  @override
-  String get web_share_empty_desc =>
-      'Check the spelling or try a different search term';
-
-  @override
-  String get web_share_copy_link => 'Copy Link';
-
-  @override
-  String get web_share_download => 'Download';
-
-  @override
-  String web_share_uploading(String name) {
-    return 'Uploading $name...';
-  }
-
-  @override
-  String get web_share_upload_success => 'Upload completed successfully';
-
-  @override
-  String web_share_upload_failed(String name) {
-    return 'Failed to upload $name';
-  }
-
-  @override
-  String get web_share_preview_unsupported =>
-      'Preview is not supported for this file type';
-
-  @override
-  String get web_share_preview_download =>
-      'Click Download below to save it on your system';
-
-  @override
-  String get web_share_footer =>
-      'Securely sharing and streaming files via Z3nF113';
-
-  @override
-  String get web_share_parent_dir => 'Parent Directory';
-
-  @override
-  String get web_share_go_up => 'Go up one level';
-
-  @override
-  String web_share_items_count(int count) {
-    return '$count items';
-  }
-
-  @override
-  String get web_share_link_copied => 'Link copied to clipboard';
-
-  @override
-  String get web_share_copy_failed => 'Failed to copy link';
-
-  @override
-  String get web_share_local => 'Local Wi-Fi Share';
-
-  @override
-  String get web_share_internet => 'Internet Share';
-
-  @override
-  String get web_share_category_folders => 'Folders';
-
-  @override
-  String get web_share_category_videos => 'Videos';
-
-  @override
-  String get web_share_category_audio => 'Audio';
-
-  @override
-  String get web_share_category_images => 'Images';
-
-  @override
-  String get web_share_category_documents => 'Documents';
-
-  @override
-  String get web_share_category_others => 'Others';
-
-  @override
-  String get web_share_loading_preview => 'Loading preview...';
-
-  @override
-  String get web_share_preview_error =>
-      'Failed to stream document. You can still download it directly.';
 
   @override
   String get msg_custom_shortcut => 'Custom Icon';
@@ -4332,9 +2791,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_select_lyrics_file => 'Import local lyrics';
-
-  @override
-  String get ui_lyrics_menu => 'Lyrics menu';
 
   @override
   String get lyric_animation_style => 'Lyric animation style';
@@ -4368,18 +2824,6 @@ class L10nEn extends L10n {
       'Place an .lrc file in the same folder as the audio\n(with the same filename) to auto-load';
 
   @override
-  String get ui_lyrics_panel => 'Lyrics panel';
-
-  @override
-  String get ui_show_lyrics => 'Show lyrics';
-
-  @override
-  String get ui_hide_lyrics => 'Hide lyrics';
-
-  @override
-  String get ui_sound_effects_speed => 'Sound Effects & Speed';
-
-  @override
   String get ui_pitch_adjustment => 'Pitch adjustment';
 
   @override
@@ -4390,26 +2834,6 @@ class L10nEn extends L10n {
 
   @override
   String get eq_presets => 'EQ Presets';
-
-  @override
-  String get eq_custom => 'Custom';
-
-  @override
-  String get eq_system => 'System Equalizer';
-
-  @override
-  String get eq_unavailable => 'Equalizer not available on this device';
-
-  @override
-  String get eq_open_system => 'Open System EQ';
-
-  @override
-  String get eq_system_hint =>
-      'The built-in player uses libmpv for audio output. To apply EQ effects, please use the System Equalizer which affects all audio output.';
-
-  @override
-  String get eq_apply_hint =>
-      'Select a preset below, then tap \"Open System EQ\" to apply it in the system equalizer.';
 
   @override
   String get eq_preset_flat => 'Flat';
@@ -4428,18 +2852,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_playback_queue => 'Playback queue';
-
-  @override
-  String get ui_repeat_off => 'Repeat: Off';
-
-  @override
-  String get ui_repeat_one => 'Repeat: One';
-
-  @override
-  String get ui_repeat_all => 'Repeat: All';
-
-  @override
-  String get ui_shuffle_on => 'Shuffle: On';
 
   @override
   String get ui_play_mode_sequential => 'Sequential';
@@ -4480,15 +2892,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_sleep_timer_end => 'Sleep timer ended, playback paused';
-
-  @override
-  String get ui_close_player => 'Close player';
-
-  @override
-  String get ui_open_player => 'Open Player';
-
-  @override
-  String get ui_now_playing => 'Now Playing';
 
   @override
   String get ui_resume_playback => 'Resume Playback';
@@ -4691,18 +3094,6 @@ class L10nEn extends L10n {
   String get ui_app_restore_install => 'Restore / Install App';
 
   @override
-  String get ui_app_size_label => 'Size:';
-
-  @override
-  String get ui_app_installed_label => 'Installed:';
-
-  @override
-  String get ui_app_backup_date_label => 'Backup Date:';
-
-  @override
-  String get ui_batch_backup_progress => 'Backing up selected apps...';
-
-  @override
   String ui_batch_backup_success(int count) {
     return 'Successfully backed up $count app(s) to Z3nF113/Backups/Apps/';
   }
@@ -4788,18 +3179,8 @@ class L10nEn extends L10n {
   String get ui_lyrics_searching => 'Searching for lyrics...';
 
   @override
-  String get ui_lyrics_download_success_enhanced =>
-      'Enhanced lyrics downloaded! Word-by-word display is ready.';
-
-  @override
-  String get ui_lyrics_download_success => 'Lyrics downloaded successfully';
-
-  @override
   String get ui_lyrics_not_found_online =>
       'No matching lyrics found. Try adjusting the song info and retry.';
-
-  @override
-  String get ui_lyric_search_source => 'Lyric Search Source';
 
   @override
   String get ui_lyric_source_auto => 'Auto';
@@ -4857,15 +3238,6 @@ class L10nEn extends L10n {
 
   @override
   String get drawer_tools => 'Tools';
-
-  @override
-  String get open_with_native => 'Open with this app';
-
-  @override
-  String get open_with_external => 'Open with external app';
-
-  @override
-  String get open_once => 'Just once';
 
   @override
   String get open_always => 'Always';
@@ -4958,12 +3330,6 @@ class L10nEn extends L10n {
   String get ui_show_custom_entry => 'Custom';
 
   @override
-  String get msge8b8e9b3 => 'Common Features';
-
-  @override
-  String get msg04b7de53 => 'Quick access to common functions';
-
-  @override
   String get prop_read => 'Read';
 
   @override
@@ -4992,9 +3358,6 @@ class L10nEn extends L10n {
   String prop_items_summary(int count, int folderCount, int fileCount) {
     return '$count items ($folderCount folder(s), $fileCount file(s))';
   }
-
-  @override
-  String get prop_calc_hash => 'Calculate Hash';
 
   @override
   String get prop_md5 => 'MD5';
@@ -5115,9 +3478,6 @@ class L10nEn extends L10n {
   String get msg_no_playlist => 'No playlist';
 
   @override
-  String get msg_slide_to_unlock => 'Slide / Tap to Unlock';
-
-  @override
   String get msg_seconds_short => 's';
 
   @override
@@ -5128,9 +3488,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_open_category => 'Enable Category';
-
-  @override
-  String get msg_custom_scan_paths => 'Custom Scan Paths';
 
   @override
   String get notification_web_share_local_title => 'Z3nF113 Local Web Share';
@@ -5153,9 +3510,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ui_download_links => 'Download Links';
-
-  @override
   String get msg_editor_lines => 'lines';
 
   @override
@@ -5165,53 +3519,8 @@ class L10nEn extends L10n {
   String get go_to_path => 'Go to path';
 
   @override
-  String get copy_path => 'Copy path';
-
-  @override
-  String get enter_path_hint => 'Enter absolute path...';
-
-  @override
-  String get breadcrumb_context_title => 'Breadcrumb Options';
-
-  @override
   String get ui_instrumental_track_hint =>
       'This track has no lyrics, enjoy the music.';
-
-  @override
-  String get changelog_section_new => '✨ New Features';
-
-  @override
-  String get changelog_section_optimizations => '🔧 Optimizations';
-
-  @override
-  String get changelog_section_fixes => '🐛 Bug Fixes';
-
-  @override
-  String get changelog_section_known_issues => '⚠️ Known Issues';
-
-  @override
-  String get changelog_v1127_new_1 =>
-      'Favorites: added a \'+\' button to manually add custom paths/names as favorites, grouped by category.';
-
-  @override
-  String get changelog_v1127_new_2 =>
-      'Favorites: favorites items can now be edited (name/path/group); groups support collapse/expand with persistence.';
-
-  @override
-  String get changelog_v1127_new_3 =>
-      'Favorites: all add-to-favorites entry points (three-dot menu / long-press / top \'+\' button) can now choose a group; long-press a group to rename/delete, long-press an item to edit/delete.';
-
-  @override
-  String get changelog_v1127_opt_1 =>
-      'Systematically fixed UI lag on Android 15/16 (rendering-layer Impeller fallback avoidance + IO layer + decode-layer, three-dimensional optimization).';
-
-  @override
-  String get changelog_v1127_fix_1 =>
-      'Fixed the selection mode \'Favorite\' action not showing the group picker.';
-
-  @override
-  String get changelog_v1127_known_1 =>
-      'SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.';
 
   @override
   String get batch_rename_title => 'Batch Rename';
@@ -5292,17 +3601,6 @@ class L10nEn extends L10n {
   String get msg_pdf_detail_tuning => 'Detail Tuning Options';
 
   @override
-  String get msg_pdf_large_title => 'This PDF is large';
-
-  @override
-  String msg_pdf_large_body(Object size) {
-    return 'The file is about $size. The built-in viewer has to parse the whole document and may be flagged as \"not responding\". Opening it with another app is recommended.';
-  }
-
-  @override
-  String get msg_pdf_large_try_inline => 'Try the built-in viewer anyway';
-
-  @override
   String get msg_pdf_large_render_failed =>
       'Built-in rendering unavailable, open with another app';
 
@@ -5326,70 +3624,6 @@ class L10nEn extends L10n {
 
   @override
   String get msg_pdf_horizontal => 'Horizontal';
-
-  @override
-  String get changelog_v1125_new_1 =>
-      'The audio player\'s lyrics button now cycles through four states, and shuffle is merged into the playback-mode button.';
-
-  @override
-  String get changelog_v1125_opt_1 =>
-      'Optimized media scan scheduling at startup (concurrency and throttling) to mitigate the app freezing a few seconds after launch on some devices.';
-
-  @override
-  String get changelog_v1125_opt_2 =>
-      'The \"Network\" category now shows the number of saved servers in real time.';
-
-  @override
-  String get changelog_v1125_opt_3 =>
-      'Localized the item-count text on category pages and the \"Select Storage Drive\" title.';
-
-  @override
-  String get changelog_v1125_fix_1 =>
-      'Fixed the \"All files access\" permission prompt not reappearing after clearing app data, which then caused crashes when opening audio files.';
-
-  @override
-  String get changelog_v1125_fix_2 =>
-      'Fixed the notification media control card not showing on Android 13+ and Android 11 (create the notification channel earlier and branch playback-state logic by system version).';
-
-  @override
-  String get changelog_v1125_fix_3 =>
-      'Fixed selected items in the category grid view not being deselectable with another tap.';
-
-  @override
-  String get changelog_v1125_fix_4 =>
-      'Improved SMB / FTP / SFTP remote video streaming stability; fixed the video freezing a few seconds into playback and eventually crashing the app.';
-
-  @override
-  String get changelog_v1125_known_1 =>
-      'SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.';
-
-  @override
-  String get changelog_v1126_opt_1 =>
-      'SMB download acceleration: removed double-buffer prefetch and switched to single-threaded sequential read/write, greatly improving large-file transfer speed.';
-
-  @override
-  String get changelog_v1126_opt_2 =>
-      'Removed the backup icon set, significantly reducing the app (APK) install size.';
-
-  @override
-  String get changelog_v1126_opt_3 =>
-      'Polished details: the \'Network\' drawer list\'s three-dot button is now right-aligned, and quick-action page titles wrap automatically.';
-
-  @override
-  String get changelog_v1126_fix_1 =>
-      'Fixed FTP download speed being wrongly capped at 30-40 MB/s (caused by an overly small write-flush interval).';
-
-  @override
-  String get changelog_v1126_fix_2 =>
-      'Fixed three remote-client issues (SMB/FTP/SFTP): transfer cancellation, list stuttering, and page refresh.';
-
-  @override
-  String get changelog_v1126_fix_3 =>
-      'Fixed anomalies caused by leftover openlist references.';
-
-  @override
-  String get changelog_v1126_known_1 =>
-      'SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.';
 
   @override
   String get ui_select_backup_path => 'Custom backup path';
@@ -5418,140 +3652,10 @@ class L10nEn extends L10n {
       'Some settings require a restart to take effect. Restart the app now?';
 
   @override
-  String get ui_restart => 'Restart';
-
-  @override
-  String get ui_later => 'Later';
-
-  @override
   String get ui_parent_directory => 'Parent Directory';
 
   @override
-  String get ui_compress_progress => 'Compressing';
-
-  @override
-  String get ui_extract_progress => 'Extracting';
-
-  @override
-  String get ui_speed => 'Speed';
-
-  @override
-  String get ui_file_size => 'File Size';
-
-  @override
-  String get changelog_v1128_new_1 =>
-      'Quick Actions page adds a single/dual-window toggle, synced with Settings → File Browser → Split Screen';
-
-  @override
-  String get changelog_v1128_new_2 =>
-      'Sort & filter options support multi-select category filtering (images/videos/audio/docs/archives/packages/others, combinable) with a remember-filter option';
-
-  @override
-  String get changelog_v1128_new_3 =>
-      'Categories page adds a Backup/Restore shortcut, enabled by default';
-
-  @override
-  String get changelog_v1128_new_4 =>
-      'Remote files and folders now show a cloud badge; added a \'Show remote cloud badge\' toggle';
-
-  @override
-  String get changelog_v1128_opt_1 =>
-      'Compressing large or many files no longer crashes or freezes: switched to streaming compress/extract with ~1MB resident memory, plus memory-threshold guard and split/merge volumes';
-
-  @override
-  String get changelog_v1128_opt_2 =>
-      'Smoother remote video playback (SMB/FTP/SFTP), eliminating stuttering';
-
-  @override
-  String get changelog_v1128_opt_3 =>
-      'In dual-window mode, sorting, size/spacing and category filter now apply to both panes';
-
-  @override
-  String get changelog_v1128_opt_4 =>
-      'Category icons unified to the app theme color; each category shows its storage usage size';
-
-  @override
-  String get changelog_v1128_opt_5 =>
-      'Global search now starts from the current folder (falls back to global search at storage root)';
-
-  @override
-  String get changelog_v1128_fix_1 =>
-      'Fixed the filter persisting after \'Remember filter\' is turned off';
-
-  @override
-  String get changelog_v1128_known_1 =>
-      'Size/spacing adjustment is not yet effective in dual-window mode; to be improved in a later release';
-
-  @override
-  String get changelog_v1129_opt_1 =>
-      'Merged the separate \"Categories\" and \"Browse\" buttons in the category/browse page navigation into a single centered toggle (shows \"Browse\" on the categories page, \"Categories\" on the browse page).';
-
-  @override
-  String get changelog_v1129_opt_2 =>
-      'When renaming a file, the filename body (without extension) is now auto-selected with the cursor placed before the extension, preventing accidental extension changes. Covers all entry points: 3-dot menu, long-press menu, image viewer, global search, selection mode, remote, and conflict dialog.';
-
-  @override
-  String get changelog_v1129_opt_3 =>
-      'Fixed preview of large archive images (>4MB) and added swipe-to-switch between images; a single failed preview no longer breaks the whole group.';
-
-  @override
-  String get changelog_v1129_opt_4 =>
-      'Remote media thumbnails now use concurrency throttling and unique temp filenames for more stable loading without cross-mixing.';
-
-  @override
-  String get changelog_v1129_opt_5 =>
-      'Hide the remote cloud badge in split-screen (dual-pane) mode for a cleaner UI.';
-
-  @override
-  String get changelog_v1129_opt_6 =>
-      'Swapped the icons of the \"Images\" and \"Screenshots\" categories (Images now shows a camera icon, Screenshots shows an image icon).';
-
-  @override
-  String get changelog_v1129_fix_1 =>
-      'Fixed thumbnails not refreshing for same-named files, and cross-mixing of thumbnails between remote and local same-named files.';
-
-  @override
-  String get changelog_v1129_fix_2 =>
-      'Fixed the issue where tapping \"OK\" after extracting an archive did not navigate to the extracted folder.';
-
-  @override
-  String get changelog_v1129_fix_3 =>
-      'Fixed the remote folder \"item count\" always showing 0.';
-
-  @override
-  String get changelog_v1129_fix_4 =>
-      'Fixed single-pane mode overwriting an already-open remote connection when opening a new one, and the remote tab title not being fixed to the connection name.';
-
-  @override
-  String get changelog_v1129_fix_5 =>
-      'Fixed breadcrumb horizontal swipe accidentally triggering page switching in the browse page.';
-
-  @override
-  String get changelog_v1129_fix_6 =>
-      'Fixed long-press dragging of category tiles accidentally triggering left/right page switching.';
-
-  @override
-  String get changelog_v1129_fix_7 =>
-      'Fixed screenshots disappearing after drilling into a folder under the Images category\'s folder view.';
-
-  @override
-  String get changelog_v1129_fix_8 =>
-      'Fixed archive image preview failing entirely due to name normalization mismatch, and missing feedback on extraction failure.';
-
-  @override
-  String get changelog_v1129_fix_9 =>
-      'Global search empty state and delete confirmation texts now support multiple languages (removed hardcoded English).';
-
-  @override
-  String get changelog_v1129_known_1 =>
-      'SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.';
-
-  @override
   String get ui_global_search_hint => 'Search files, apps and settings';
-
-  @override
-  String get ui_delete_item_confirm =>
-      'Are you sure you want to delete this item? This cannot be undone.';
 
   @override
   String ui_delete_items_confirm(int count) {
@@ -5559,93 +3663,11 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get changelog_v1130_new_1 =>
-      'Remote Protection PIN: Set a 4-digit PIN to protect access to saved remote servers, edit pages, and remote scope in category pages';
-
-  @override
-  String get changelog_v1130_new_2 =>
-      'Category page \"Local/Remote\" toggle: All categories with remote directory support can independently switch local/remote content';
-
-  @override
-  String get changelog_v1130_new_3 =>
-      'Backup (Local→Remote): Auto-backup and manual backup with new file detection, only backs up files of the category\'s format';
-
-  @override
-  String get changelog_v1130_new_4 =>
-      'Remote connection wizard adds \"Test\" button to verify connection before saving';
-
-  @override
-  String get changelog_v1130_new_5 =>
-      'Video/Audio category menu adds \"Player Controller Visibility\" toggle';
-
-  @override
-  String get changelog_v1130_new_6 =>
-      'Unified \"Open With\" dialog: Browse/Recent/Category pages all show in-app selection popup';
-
-  @override
-  String get changelog_v1130_new_7 =>
-      'Unknown format files show type picker (Text/Audio/Video/Image) when \"Open with App\" is selected';
-
-  @override
-  String get changelog_v1130_opt_1 =>
-      'Category/Browse page buttons merged into single centered toggle';
-
-  @override
-  String get changelog_v1130_opt_2 =>
-      'Rename auto-selects filename body (without extension), cursor placed before extension';
-
-  @override
-  String get changelog_v1130_opt_3 =>
-      'Grid/List view toggle integrated into sort menu';
-
-  @override
-  String get changelog_v1130_opt_4 =>
-      'Each category independently remembers \"Folder/All Items\" view mode; Video/Audio default to Folder view';
-
-  @override
-  String get changelog_v1130_opt_5 =>
-      'Download category supports remote backup';
-
-  @override
-  String get changelog_v1130_opt_6 =>
-      'Remote image/video thumbnails downloaded on demand';
-
-  @override
-  String get changelog_v1130_opt_7 =>
-      'Local scan excludes app cache directory, fixing duplicate images after enabling remote thumbnails';
-
-  @override
-  String get changelog_v1130_opt_8 =>
-      'Remote file 3-dot menu and long-press batch delete/rename/copy/cut/location operations now work';
-
-  @override
-  String get changelog_v1130_opt_9 =>
-      'Remote folder drill-down preserves directory structure (DCIM/Pictures etc.)';
-
-  @override
-  String get changelog_v1130_fix_1 =>
-      'Fixed MIUI storage permission false positive causing startup popup loop';
-
-  @override
-  String get changelog_v1130_fix_2 =>
-      'Fixed category page long-press drag accidentally triggering page switch';
-
-  @override
-  String get changelog_v1130_fix_3 =>
-      'Fixed screenshots disappearing after drilling into folder in Images category';
-
-  @override
   String get ui_remote_guard => 'Remote Guard';
 
   @override
   String get ui_remote_guard_desc =>
       'Set a password to protect remote server access. Enter it after app launch or manual lock.';
-
-  @override
-  String get ui_remote_guard_enabled => 'Enabled';
-
-  @override
-  String get ui_remote_guard_disabled => 'Disabled';
 
   @override
   String get ui_remote_guard_set_pin => 'Set PIN';
@@ -5671,13 +3693,6 @@ class L10nEn extends L10n {
       'Password (letters, digits or symbols)';
 
   @override
-  String get ui_remote_guard_lock_now => 'Lock Now';
-
-  @override
-  String get ui_remote_guard_lock_now_desc =>
-      'After locking, you must enter your PIN to access remote servers.';
-
-  @override
   String get ui_security_settings => 'Security';
 
   @override
@@ -5690,9 +3705,6 @@ class L10nEn extends L10n {
   @override
   String get ui_app_lock_desc =>
       'Require your password to unlock the app each time it launches';
-
-  @override
-  String get ui_app_lock_set_pin_first => 'Set a password before enabling';
 
   @override
   String get ui_remote_guard_enter_current_pin => 'Enter current PIN';
@@ -5755,185 +3767,6 @@ class L10nEn extends L10n {
   String get ui_show_remote_files => 'Show Remote Files';
 
   @override
-  String get ui_hide_remote_files => 'Hide Remote Files';
-
-  @override
-  String get changelog_v1130_new_8 =>
-      'Video player adds a Soft/Hard decode toggle, letting you balance quality and performance based on device decode capability.';
-
-  @override
-  String get changelog_v1130_new_9 =>
-      'Category page now shows a \"Refresh complete\" toast after refresh, with multilingual support.';
-
-  @override
-  String get changelog_v1130_opt_10 =>
-      'Images/Videos/Screenshots now use a disk cache: categories appear instantly on launch without re-scanning the media library every time (fixes ~1-minute wait on large-storage devices with many files).';
-
-  @override
-  String get changelog_v1130_opt_11 =>
-      'Category counts are now accurate immediately: counts and lists refresh right after cache restore, no longer showing stale numbers from the previous launch.';
-
-  @override
-  String get changelog_v1130_opt_12 =>
-      'Audio loading is now exclusive-first: audio loads before video/images, preventing the media library contention on large devices from wiping audio to zero.';
-
-  @override
-  String get changelog_v1130_opt_13 =>
-      'Audio index cache now uses atomic writes + isolated-thread decoding: a killed-mid-write won\'t corrupt the cache, and the main thread no longer stutters or OOMs on huge caches.';
-
-  @override
-  String get changelog_v1130_opt_14 =>
-      'Audio load retries now keep the largest result set, preventing a partial result (during media-library busy) from overwriting already-shown content.';
-
-  @override
-  String get changelog_v1130_fix_4 =>
-      'Fixed large-storage devices (e.g. 512 GB, tens of thousands of media files) where the audio category was emptied after launch and disappeared once video/image loading finished.';
-
-  @override
-  String get changelog_v1130_fix_5 =>
-      'Fixed release build compile errors (SongModel.getMap usage, VideoController has no dispose()).';
-
-  @override
-  String get changelog_v1131_fix_1 =>
-      'Fixed residual blank icons on category page after deleting files from browse page or other apps (new pruneDeletedMediaPaths + pruneDeletedMedia instant pruning mechanism)';
-
-  @override
-  String get changelog_v1131_fix_2 =>
-      'Fixed residual blank icons for non-media categories (Documents/Archives/Downloads/APKs) after delete or move in browse page';
-
-  @override
-  String get changelog_v1131_fix_3 =>
-      'Fixed category total size \"shows ~1 second → zeros out → reload restores\" flicker on startup';
-
-  @override
-  String get changelog_v1131_fix_4 =>
-      'Fixed category \"Select All\" mixing remote/local files (local page selects local only, remote page selects remote only)';
-
-  @override
-  String get changelog_v1131_fix_5 =>
-      'Fixed remote file deletion not refreshing the list';
-
-  @override
-  String get changelog_v1131_fix_6 =>
-      'Fixed image viewer residual siblingItems preview after delete, list not refreshing after 3-dot menu delete, and local delete thumbnail cache invalidation';
-
-  @override
-  String get changelog_v1131_fix_7 =>
-      'Fixed remote image residual thumbnail after delete, \"Show in Location\" navigating to local cache path instead of remote, and delete only removing local cache not remote original';
-
-  @override
-  String get changelog_v1131_fix_8 =>
-      'Fixed image viewer 3-dot menu \"Show in Location\" not navigating';
-
-  @override
-  String get changelog_v1131_fix_9 =>
-      'Fixed long-press batch backup APK SnackBar not showing, progress dialog stuck (multiple iterations, final solution uses rootNavigator + backupDialogOpen flag), and unable to cancel via back key';
-
-  @override
-  String get changelog_v1131_fix_10 =>
-      'Added \"Open Location\" button to backed-up APK popup; fixed issue requiring manual back press to see navigation (now popUntil(isFirst) then switch Tab)';
-
-  @override
-  String get changelog_v1131_fix_11 =>
-      'Changed batch action bar \"Clear\" button to \"Cancel\"; backup/share/uninstall buttons now use multilingual translations instead of hardcoded Chinese';
-
-  @override
-  String get changelog_v1131_fix_12 =>
-      'Fixed refresh button not scanning non-media files (APK not loading), corrected category branch logic and added onlyApk parameter for supplementary scan';
-
-  @override
-  String get changelog_v1131_fix_13 =>
-      'Simplified \"Change PIN\" entry: tap on vault home goes directly to number pad, removed redundant \"Remote Guard\" toggle and \"Lock Now\" from remote guard page';
-
-  @override
-  String get changelog_v1131_fix_14 =>
-      'Fixed auto-backup toggle not taking effect (new _autoSyncTriggered guard); fixed remote delete-then-backup falsely reporting success';
-
-  @override
-  String get changelog_v1131_fix_15 =>
-      'Fixed browse page Tab bar horizontal swipe accidentally triggering page switch (new tabBarInteracting flag + Listener protection)';
-
-  @override
-  String get changelog_v1131_fix_16 =>
-      'Added ui_app_open_location, ui_batch_backup, ui_batch_share, ui_batch_uninstall, ui_batch_uninstall_confirm translation keys, all 10 languages covered';
-
-  @override
-  String get changelog_v1132_new_1 =>
-      'Wake on LAN (WOL): New entry in Drawer → Tools. Add/Edit/Delete devices (name, MAC address, broadcast address, port), send magic packets to wake devices on LAN. Device list persisted locally. Full 10-language localization.';
-
-  @override
-  String get changelog_v1132_new_2 =>
-      'Image Editor: New \'Edit\' button on image viewer page (top toolbar + 3-dot menu). 5 editing tabs: Adjust (brightness/contrast/saturation), Filters (original/B&W/sepia/vintage/cool/warm), Resize (exact dimensions + lock aspect ratio + 6 ID-photo presets: Passport 413×531, 1-inch 295×413, 2-inch 413×579, Small 1-inch 260×378, Large 1-inch 390×567, US Visa 600×600), Rotate & Flip (90°/180°/270° + horizontal/vertical), Crop (handle gestures + aspect ratio constraints).';
-
-  @override
-  String get changelog_v1132_new_3 =>
-      'One-tap Metadata Removal: New \'Remove Metadata\' option in image viewer 3-dot menu. Re-encodes image stripping EXIF/GPS/ICC metadata, saves as new file.';
-
-  @override
-  String get changelog_v1132_new_4 =>
-      'Immersive Info Bar: Image viewer shows filename·dimensions·size·format on touch; Properties dialog adds Dimensions row.';
-
-  @override
-  String get changelog_v1132_fix_1 =>
-      'Fixed Select All button in category page cross-selecting files from other folders when browsing by folder: Images/Videos/Audios/Screenshots/Documents/Archives/Downloads/APKs — 8 categories now only select files within the current folder when in folder view; Select All selects all files only in \'All Items\' view.';
-
-  @override
-  String get changelog_v1132_fix_2 =>
-      'Fixed Select All button failing to select files in the Screenshots folder (DCIM/Screenshots) when browsing by folder in the Images category.';
-
-  @override
-  String get changelog_v1132_fix_3 =>
-      'Fixed \'Show in Location\' not navigating to the browse page for images/screenshots (works for both local and remote paths).';
-
-  @override
-  String get changelog_v1132_fix_4 =>
-      'Fixed batch operation backup button title showing \'Backing up...\' (changed to \'Backup\', updated across all 10 languages).';
-
-  @override
-  String get changelog_v1132_fix_5 =>
-      'Fixed image viewer Dismissible widget missing closing bracket causing compile errors.';
-
-  @override
-  String get changelog_v1132_fix_6 =>
-      'Fixed Select All in category page mixing remote/local files (now filters by current scope).';
-
-  @override
-  String get changelog_v1132_fix_7 =>
-      'Fixed residual blank icons on category page after deleting or moving files in non-media categories (Documents/Archives/Downloads/APKs).';
-
-  @override
-  String get changelog_v1132_fix_8 =>
-      'Fixed residual thumbnails and unsynchronized siblingItems after deleting remote images.';
-
-  @override
-  String get changelog_v1132_fix_9 =>
-      'Fixed category total size flickering \'shows ~1s → zeros out → reload restores\' on startup.';
-
-  @override
-  String get changelog_v1132_fix_10 =>
-      'Fixed tab bar horizontal swipe accidentally triggering page switch (new tabBarInteracting flag).';
-
-  @override
-  String get changelog_v1132_fix_11 =>
-      'Fixed auto-backup toggle not taking effect (new _autoSyncTriggered guard + isLoaded check).';
-
-  @override
-  String get changelog_v1132_fix_12 =>
-      'Fixed backup logic errors (re-uploads missing remote files instead of discarding records).';
-
-  @override
-  String get changelog_v1132_fix_13 =>
-      'Fixed \'Open Location\' requiring manual back press to see navigation (now uses popUntil(isFirst) to navigate home directly).';
-
-  @override
-  String get changelog_v1132_fix_14 =>
-      'Fixed refresh button not scanning non-media files (APKs not loading), corrected category branch logic and added onlyApk parameter.';
-
-  @override
-  String get changelog_v1132_fix_15 =>
-      'Fixed batch backup progress dialog stuck and not dismissing (switched to rootNavigator mode + backupDialogOpen flag).';
-
-  @override
   String get ui_batch_backup => 'Backup';
 
   @override
@@ -5954,9 +3787,6 @@ class L10nEn extends L10n {
   String get img_dimensions => 'Dimensions';
 
   @override
-  String get edit_image => 'Edit Image';
-
-  @override
   String get editor_adjust => 'Adjust';
 
   @override
@@ -5973,12 +3803,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_edit => 'Edit';
-
-  @override
-  String get ui_color => 'Color';
-
-  @override
-  String get ui_width => 'Thickness';
 
   @override
   String get ui_text => 'Text';
@@ -6002,9 +3826,6 @@ class L10nEn extends L10n {
   String get ui_arrow => 'Arrow';
 
   @override
-  String get ui_brush_size => 'Brush size';
-
-  @override
   String get editor_rotate_flip => 'Rotate & Flip';
 
   @override
@@ -6023,34 +3844,10 @@ class L10nEn extends L10n {
   String get editor_exact_dimensions => 'Exact Dimensions';
 
   @override
-  String get editor_width => 'Width';
-
-  @override
-  String get editor_height => 'Height';
-
-  @override
   String get editor_lock_ratio => 'Lock aspect ratio';
 
   @override
   String get editor_passport_413_531 => 'Passport';
-
-  @override
-  String get editor_preset_1inch => '1-inch';
-
-  @override
-  String get editor_preset_2inch => '2-inch';
-
-  @override
-  String get editor_preset_small_1inch => 'Small 1-inch';
-
-  @override
-  String get editor_preset_large_1inch => 'Large 1-inch';
-
-  @override
-  String get editor_preset_us_visa => 'US Visa';
-
-  @override
-  String get editor_id_presets => 'ID photo presets';
 
   @override
   String get editor_quality => 'Quality (file size)';
@@ -6154,9 +3951,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get editor_processing => 'Processing...';
-
-  @override
   String get editor_aspect_free => 'Free';
 
   @override
@@ -6167,9 +3961,6 @@ class L10nEn extends L10n {
 
   @override
   String get editor_aspect_3_4 => '3:4';
-
-  @override
-  String get editor_scale => 'Scale';
 
   @override
   String get menu_edit_image => 'Edit';
@@ -6184,49 +3975,10 @@ class L10nEn extends L10n {
   String get img_info_file_time => 'Time';
 
   @override
-  String get img_info_file_info => 'File Info';
-
-  @override
-  String get img_info_save_path => 'Save Path';
-
-  @override
   String get img_info_shoot_location => 'Shoot Location';
 
   @override
   String get img_info_camera_params => 'Camera Parameters';
-
-  @override
-  String get img_info_device => 'Device';
-
-  @override
-  String get img_info_shutter => 'Shutter';
-
-  @override
-  String get img_info_iso => 'ISO';
-
-  @override
-  String get img_info_ev => 'EV';
-
-  @override
-  String get img_info_aperture => 'Aperture';
-
-  @override
-  String get img_info_focal_length => 'Focal Length';
-
-  @override
-  String get img_info_flash => 'Flash';
-
-  @override
-  String get img_info_histogram => 'Histogram';
-
-  @override
-  String get img_info_no_exif => 'No EXIF Info';
-
-  @override
-  String get img_info_no_location => 'No Location Info';
-
-  @override
-  String get menu_remove_metadata => 'Remove Metadata';
 
   @override
   String get editor_downloading => 'Downloading image...';
@@ -6241,77 +3993,6 @@ class L10nEn extends L10n {
 
   @override
   String get quick_transfer => 'Quick Transfer';
-
-  @override
-  String get quick_transfer_send => 'Send';
-
-  @override
-  String get quick_transfer_receive => 'Receive';
-
-  @override
-  String get quick_transfer_send_hint =>
-      'Pick a folder to share; nearby devices on the same Wi-Fi can open the address in a browser to download.';
-
-  @override
-  String get quick_transfer_receive_hint =>
-      'Pick a save folder; nearby devices on the same Wi-Fi can open the address in a browser to upload files to this device.';
-
-  @override
-  String get quick_transfer_share_dir => 'Share folder';
-
-  @override
-  String get quick_transfer_save_dir => 'Save to';
-
-  @override
-  String get quick_transfer_default_share => 'Default: internal storage root';
-
-  @override
-  String get quick_transfer_default_save => 'Default: internal storage root';
-
-  @override
-  String get quick_transfer_online => 'Active';
-
-  @override
-  String get quick_transfer_address => 'This device address';
-
-  @override
-  String get quick_transfer_copy => 'Copy';
-
-  @override
-  String get quick_transfer_copied => 'Address copied';
-
-  @override
-  String get quick_transfer_send_tip =>
-      'Send the address above to the other party; they open it in a browser to download files from the selected folder.';
-
-  @override
-  String get quick_transfer_receive_tip =>
-      'Send the address above to the other party; they open it in a browser and upload files to the selected folder on this device.';
-
-  @override
-  String get quick_transfer_connected => 'Connected devices';
-
-  @override
-  String quick_transfer_started(Object url) {
-    return 'Quick Transfer started: $url';
-  }
-
-  @override
-  String get quick_transfer_stopped => 'Quick Transfer stopped';
-
-  @override
-  String get quick_transfer_running =>
-      'Quick Transfer is running, please stop it first';
-
-  @override
-  String quick_transfer_running_at(Object url) {
-    return 'Running: $url';
-  }
-
-  @override
-  String quick_transfer_failed(Object error) {
-    return 'Failed to start Quick Transfer: $error';
-  }
 
   @override
   String get wol_title => 'Wake on LAN';
@@ -6382,38 +4063,10 @@ class L10nEn extends L10n {
   String get quick_transfer_scanning => 'Scanning for nearby devices…';
 
   @override
-  String get quick_transfer_scan_hint =>
-      'Both devices must open Quick Transfer and keep this page in foreground';
-
-  @override
   String get quick_transfer_tap_to_connect => 'Tap a device name to connect';
 
   @override
-  String quick_transfer_connecting(Object name) {
-    return 'Connecting to $name…';
-  }
-
-  @override
-  String quick_transfer_connected_as(Object role) {
-    return 'Connected (this device is $role)';
-  }
-
-  @override
-  String get quick_transfer_role_owner => 'sender';
-
-  @override
-  String get quick_transfer_role_client => 'receiver';
-
-  @override
   String get quick_transfer_select_files => 'Select files / folders to send';
-
-  @override
-  String quick_transfer_selected_summary(Object count, Object size) {
-    return '$count items, $size total';
-  }
-
-  @override
-  String get quick_transfer_begin_send => 'Start sending';
 
   @override
   String quick_transfer_incoming(Object name) {
@@ -6466,9 +4119,6 @@ class L10nEn extends L10n {
   String get quick_transfer_cancel => 'Cancel';
 
   @override
-  String get quick_transfer_save_to => 'Save to';
-
-  @override
   String get quick_transfer_send_mode => 'Send';
 
   @override
@@ -6487,10 +4137,6 @@ class L10nEn extends L10n {
   String get quick_transfer_open_settings => 'Open Settings';
 
   @override
-  String get quick_transfer_wifi_required =>
-      'Please turn on WLAN (WiFi) first. Quick Transfer needs WiFi Direct to create a group.';
-
-  @override
   String get quick_transfer_create_group_failed =>
       'Failed to establish Quick Transfer connection. Please make sure WLAN is on and location/nearby device permission is granted.';
 
@@ -6498,16 +4144,10 @@ class L10nEn extends L10n {
   String get quick_transfer_receive_path => 'Receive path';
 
   @override
-  String get quick_transfer_change_path => 'Change';
-
-  @override
   String get quick_transfer_back => 'Back';
 
   @override
   String get quick_transfer_send_button => 'Send';
-
-  @override
-  String get quick_transfer_receive_button => 'Receive';
 
   @override
   String get quick_transfer_open_location => 'Open file location';
@@ -6527,141 +4167,13 @@ class L10nEn extends L10n {
   String get quick_transfer_connected_btn => 'Connected';
 
   @override
-  String get quick_transfer_forget_device => 'Forget device';
-
-  @override
   String get quick_transfer_peer_unreachable =>
       'Unable to connect to this device. Please make sure the other party has opened Quick Transfer and is nearby.';
-
-  @override
-  String get quick_transfer_available_peers => 'Available devices';
 
   @override
   String quick_transfer_selected_count(Object count) {
     return 'Selected $count item(s)';
   }
-
-  @override
-  String get changelog_v1133_new_1 =>
-      'Quick Transfer (LAN): independent send/receive modes, nearby-device radar discovery, connection states, pre-transfer confirmation, one-tap open in app browser after receiving, with permission hints. Fully localized in 10 languages.';
-
-  @override
-  String get changelog_v1133_new_2 => 'Category icon label visibility toggle.';
-
-  @override
-  String get changelog_v1133_new_3 => 'AMOLED full-page pure-black theme.';
-
-  @override
-  String get changelog_v1133_new_4 =>
-      'Background playback anti-sleep (battery-optimization whitelist + wake lock).';
-
-  @override
-  String get changelog_v1133_new_5 =>
-      'Image editor: physical dimensions (mm + DPI), preset templates (ID photo / passport / US visa), file size limit.';
-
-  @override
-  String get changelog_v1133_new_6 =>
-      'Audio equalizer with 5 presets (Original / HD Vocals / Bass / Live / Jazz).';
-
-  @override
-  String get changelog_v1133_new_7 =>
-      'Video player: built-in multi audio/subtitle track selection; gesture optimization (double-tap to pause/play, long-press for speed, swipe left/right to seek).';
-
-  @override
-  String get changelog_v1133_new_8 =>
-      'Drawer / Custom shortcuts: added Quick Transfer entry.';
-
-  @override
-  String get changelog_v1133_opt_1 =>
-      'Image viewer: top info bar rebuilt (dimensions/time/format/size/EXIF), rotate changed to preview-only (no save), live EXIF display, filename title restored.';
-
-  @override
-  String get changelog_v1133_opt_2 =>
-      'Video player: bottom button layout/ordering, portrait overflow fix, auto landscape on system rotation, scale (fill screen / cover), landscape camera black-bar fix.';
-
-  @override
-  String get changelog_v1133_opt_3 =>
-      'Audio player: equalizer preset switching takes effect, bass/vocal distortion fixed.';
-
-  @override
-  String get changelog_v1133_opt_4 =>
-      'Video volume: player slider now syncs in real time with system media volume.';
-
-  @override
-  String get changelog_v1133_opt_5 =>
-      'Audio playback mode: now persisted across app restarts.';
-
-  @override
-  String get changelog_v1133_opt_6 =>
-      'Image editing: crop ratio fix (square / 4:3 / 3:4 / ID photo).';
-
-  @override
-  String get changelog_v1133_fix_1 =>
-      'Text editor: hardcoded error toast when opening unknown files via \'Open as text\' is now localized.';
-
-  @override
-  String get changelog_v1133_fix_2 =>
-      'Desktop lyrics: hardcoded Chinese permission Toast is now localized.';
-
-  @override
-  String get changelog_v1133_fix_3 =>
-      'Directory picker: hardcoded Chinese \'Pin selection\' button is now localized.';
-
-  @override
-  String get changelog_v1133_fix_4 =>
-      'Restricted directories (Android/data | obb): fixed copy-to-local/remote errors (second fix).';
-
-  @override
-  String get changelog_v1133_fix_5 =>
-      'Long-press menu: restored v1.1.32 layout with high-contrast background and stroke.';
-
-  @override
-  String get changelog_v1134_fix_1 =>
-      'Fixed the app UI freezing when Web Sharing was accessed by another device — the whole-storage scan is now asynchronous and no longer blocks the UI thread.';
-
-  @override
-  String get changelog_v1134_fix_2 =>
-      'Fixed FTP failing to connect or picking the wrong network interface — local IP selection now prefers wlan/eth and skips Docker/VPN/virtual adapters.';
-
-  @override
-  String get changelog_v1134_fix_3 =>
-      'FTP sharing now supports a custom port — configurable and persisted in settings, with live apply and auto-restart of the listener while running.';
-
-  @override
-  String get changelog_v1134_fix_4 =>
-      'Fixed FTP control-port binding & PASV: the control port is now bound to the concrete LAN IP and PASV resolution is simplified, fixing connection failures behind VPN/proxy.';
-
-  @override
-  String get changelog_v1134_fix_5 =>
-      'Added an \'FTP server stopped\' notification that replaces the previous incorrect \'port changed / not active\' message when the server stops.';
-
-  @override
-  String get changelog_v1134_fix_6 =>
-      'Text editor save/save-as merged into a single Save button that opens a menu to choose Save or Save As.';
-
-  @override
-  String get changelog_v1134_new_1 =>
-      'Added a Toolbox entry on the Categories page.';
-
-  @override
-  String get changelog_v1134_new_2 =>
-      'Consolidated the Encrypted Vault, Wake-on-LAN, and Quick Transfer into the Toolbox for centralized access.';
-
-  @override
-  String get changelog_v1134_new_3 =>
-      'Quick Transfer now remembers connected devices — reconnect with one tap next time, and remove a remembered device individually from the list.';
-
-  @override
-  String get changelog_v1134_opt_1 =>
-      'Quick Transfer is now symmetric — after connecting, either side can initiate sending; the send/receive mode toggle and top switch button were removed.';
-
-  @override
-  String get changelog_v1134_opt_2 =>
-      'Quick Transfer UI fully refreshed — section cards, device-row cards, icon badges, filled selection boxes, and a circular progress badge for a more unified look.';
-
-  @override
-  String get changelog_v1134_opt_3 =>
-      'Quick Transfer main screen tightened — reduced card padding and spacing to minimize first-screen scrolling so the radar/device list is visible immediately.';
 
   @override
   String get ftp_server_stopped => 'FTP server stopped';
@@ -6680,15 +4192,6 @@ class L10nEn extends L10n {
   @override
   String get quick_transfer_ask_peer_connect =>
       'Ask the other device to also tap the Connect button for this device in Quick Transfer';
-
-  @override
-  String get ui_scan_shares => 'Scan Shares';
-
-  @override
-  String get ui_scanning_shares => 'Scanning shares…';
-
-  @override
-  String get ui_select_share_to_fill => 'Tap a share name to fill it in';
 
   @override
   String get ui_no_shares_found => 'No shares found';
@@ -6715,37 +4218,16 @@ class L10nEn extends L10n {
       'Tap a device to fill its address and share name';
 
   @override
-  String get ui_enter_host_first => 'Enter the host address and port first';
-
-  @override
   String get vault_enter_password => 'Enter password to unlock';
 
   @override
-  String get vault_set_password => 'Set a password';
-
-  @override
-  String get vault_confirm_password => 'Re-enter to confirm';
-
-  @override
-  String get vault_pins_mismatch => 'Passwords do not match';
-
-  @override
   String get vault_incorrect_password => 'Incorrect password';
-
-  @override
-  String get vault_password_set => 'Password set';
 
   @override
   String get vault_next => 'Next';
 
   @override
   String get vault_unlock => 'Unlock';
-
-  @override
-  String get vault_use_keypad => 'Use numeric keypad';
-
-  @override
-  String get vault_use_text_input => 'Use alphanumeric';
 
   @override
   String get vault_fingerprint => 'Unlock with fingerprint';
@@ -6781,9 +4263,6 @@ class L10nEn extends L10n {
 
   @override
   String get vault_import_backup_desc => 'Restore vault from a backup (.zip)';
-
-  @override
-  String get vault_uninstall_warning_title => 'Uninstall warning';
 
   @override
   String get vault_uninstall_warning =>
@@ -6829,10 +4308,6 @@ class L10nEn extends L10n {
   String get vault_import_only_zip => 'Only .zip backup files are supported';
 
   @override
-  String get vault_import_password_hint =>
-      'This backup uses a different password. Please re-unlock the vault with the password used when the backup was created';
-
-  @override
   String get vault_open_backup_location =>
       'Open the folder where the backup is saved?';
 
@@ -6854,15 +4329,6 @@ class L10nEn extends L10n {
   @override
   String get share_permission_message =>
       'Z3nF113 does not have permission to access this file. Please share it again or grant permission and retry.';
-
-  @override
-  String get qqGroup => 'QQ Group: 792408214';
-
-  @override
-  String get emailCopied => 'Email copied to clipboard';
-
-  @override
-  String get vt_scanning => 'Scanning with VirusTotal (hash lookup)...';
 
   @override
   String get vt_uploading =>
@@ -6907,10 +4373,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get vt_no_key_msg =>
-      'No VirusTotal API Key configured. Skipped scan and installed directly. Configure it in Settings to enable pre-install scanning.';
-
-  @override
   String get vt_continue_install => 'Install anyway';
 
   @override
@@ -6920,37 +4382,13 @@ class L10nEn extends L10n {
   String get vt_open_report => 'View full report';
 
   @override
-  String get vt_apikey_title => 'VirusTotal API Key';
-
-  @override
-  String get vt_apikey_subtitle =>
-      'Scan APKs for safety before installing (free key at virustotal.com)';
-
-  @override
-  String get vt_apikey_dialog_title => 'Configure VirusTotal API Key';
-
-  @override
-  String get vt_apikey_hint => 'Paste your API key (free tier: 4 requests/min)';
-
-  @override
-  String get vt_save => 'Save';
-
-  @override
   String get vt_key_saved => 'VirusTotal API key saved';
 
   @override
   String get vt_key_invalid => 'Invalid API key, please check and retry';
 
   @override
-  String vt_key_masked(Object mask) {
-    return 'Configured ($mask)';
-  }
-
-  @override
   String get vt_scan_before_install => 'Scanning APK with VirusTotal...';
-
-  @override
-  String get vt_skip => 'Skip';
 
   @override
   String get vt_retry => 'Retry';
@@ -7074,10 +4512,6 @@ class L10nEn extends L10n {
   String get vt_install_settings_title => 'APK Install Settings';
 
   @override
-  String get vt_install_settings_subtitle =>
-      'Silent install, keep installer, security scan';
-
-  @override
   String get ui_noise_filter_images_subtitle =>
       'Hide icons & tiny images (<30KB)';
 
@@ -7107,13 +4541,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_noise_filter_apks_subtitle => 'Hide broken/tiny APKs (<100KB)';
-
-  @override
-  String get ui_media_filter_title => 'Filter Settings';
-
-  @override
-  String get ui_media_filter_description =>
-      'Customize file filtering conditions for this category';
 
   @override
   String get ui_media_filter_master_switch => 'Enable Smart Filter';
@@ -7272,122 +4699,6 @@ class L10nEn extends L10n {
   String get remote_download_progress => 'Downloading to local cache';
 
   @override
-  String get cl211_features => 'New';
-
-  @override
-  String get cl211_feat_1 =>
-      'Custom app icon from your own image: Settings → Appearance & Theme → App Icon. After picking an image you can add it to the home screen as a shortcut or as a 1x1 widget. Also fixed the case where it reported \"added\" without actually adding anything; if your launcher blocks shortcuts, use the widget instead.';
-
-  @override
-  String get cl211_feat_2 =>
-      'Delete confirmation can now be disabled: the delete dialog has a \"Don\'t ask again\" checkbox, and Settings → File Operations & Viewers has a \"Confirm before deleting\" switch.';
-
-  @override
-  String get cl211_ui => 'UI & Interaction';
-
-  @override
-  String get cl211_ui_1 =>
-      'All progress dialogs now use a dual ring: outer ring for overall progress, inner green ring for the current file. Covers copy/cut, compress/extract, encrypt/decrypt, vault import & restore, and category backup.';
-
-  @override
-  String get cl211_ui_2 =>
-      'Video playback controls are smaller and moved down just above the progress bar, so they no longer cover the center of the picture.';
-
-  @override
-  String get cl211_ui_3 =>
-      'Vault in-place encryption list gains a \"Remove\" action — it only hides the entry, the encrypted file on disk is untouched.';
-
-  @override
-  String get cl211_fixes => 'Fixes';
-
-  @override
-  String get cl211_fix_1 =>
-      'Fixed black screen (audio only, no picture) on some devices, caused by a renderer compatibility issue introduced in 1.1.42. Rendering now uses the universally compatible path, and playback automatically falls back to software decoding when hardware decoding misbehaves.';
-
-  @override
-  String get cl211_fix_2 =>
-      'Fixed remote video playback over SMB / FTP / SFTP that stalled every few seconds, and the progress bar jumping back to the start after seeking.';
-
-  @override
-  String get cl211_fix_3 =>
-      'Fixed FTP occasionally taking a very long time to open or go up a directory.';
-
-  @override
-  String get cl211_fix_4 =>
-      'Fixed compression of large or many files hanging at 100%: ZIP compression is now streamed file by file, greatly reducing memory use while progress keeps advancing.';
-
-  @override
-  String get cl211_fix_5 =>
-      'Fixed the music player showing every track as \"FLAC x 24-bit\"; the real format is shown now, plus actual bit depth for lossless formats.';
-
-  @override
-  String get cl211_fix_6 =>
-      'Fixed plain (unencrypted) files wrongly asking for the vault password after configuring the vault or encrypting in place.';
-
-  @override
-  String get cl211_fix_7 =>
-      'Fixed two vault messages: a wrong password used to say \"please set the master password first\"; encrypt/decrypt result toasts were still Chinese in non-Chinese locales.';
-
-  @override
-  String get cl212_features => 'New';
-
-  @override
-  String get cl212_feat_1 =>
-      'Switchable APK open method: Settings -> APK Install Settings gains an \"APK open method\" option to choose between the built-in installer and the system chooser. With the system chooser, Z3nF113 no longer intercepts APK opens, so Shizuku-based third-party installers such as InstallerX and InstallWithOptions can take over - no more long-pressing each file to pick \"Open with\" when installing in bulk.';
-
-  @override
-  String get cl212_ui => 'UI & Interaction';
-
-  @override
-  String get cl212_ui_1 =>
-      'Wider \"Size & Spacing\" range: the card spacing slider now goes down to -50% (previously 40% minimum). At 0% card borders touch; negative values overlap adjacent card borders into a single line. The default is now 0% (new installs start flush; existing settings are kept).';
-
-  @override
-  String get cl212_ui_2 =>
-      'Custom shortcut dialog: \"Icon shape\" and \"Columns per row\" are now dropdowns instead of side-by-side buttons, for a more compact layout.';
-
-  @override
-  String get cl212_fixes => 'Fixes';
-
-  @override
-  String get cl212_fix_1 =>
-      'Fingerprint unlock now defaults to off: after install, fingerprint unlock under Settings -> Security is off until you turn it on, so biometric unlock is no longer enabled automatically.';
-
-  @override
-  String get cl212_fix_2 =>
-      'Fixed being unable to reconfigure the APK security-scan API key: previously, once a key was saved, turning the switch off then on would not reopen the config page. The config page now opens both from the switch and by tapping the card.';
-
-  @override
-  String get cl212_fix_3 =>
-      'Fixed \"permission denied\" from silent install even with Shizuku authorized: the Shizuku path now installs through a system PackageInstaller session instead of the shell install command that some systems block; the root path no longer passes an unnecessary downgrade flag.';
-
-  @override
-  String get cl213_fixes => 'Bug fixes';
-
-  @override
-  String get cl213_feat_2 =>
-      'Remote “always open with” choice is now remembered: once you choose to always open remote files with this app or an external app, files of the same type open directly without asking again.';
-
-  @override
-  String get cl213_fix_1 =>
-      'Fixed: swiping left/right in the remote image viewer only cycled through already downloaded images. It now browses the other images of the current remote folder and downloads them on demand.';
-
-  @override
-  String get cl213_fix_2 =>
-      'Fixed: some screens (e.g. the connection test dialog) showed Chinese text in Korean, Japanese, German and other languages because those values were never translated. All are now translated.';
-
-  @override
-  String get cl213_fix_3 =>
-      'Fixed: Traditional Chinese (Taiwan) displayed Simplified Chinese for many texts.';
-
-  @override
-  String get cl213_features => 'Remote browsing & error messages';
-
-  @override
-  String get cl213_feat_1 =>
-      'Remote client errors (FTP / WebDAV / SFTP / SMB) now show clear, localized messages instead of raw English exceptions - e.g. connection failed, login failed, timeout, permission denied, file not found - so failures are easier to understand.';
-
-  @override
   String get remote_err_cancelled => 'Operation cancelled';
 
   @override
@@ -7505,147 +4816,6 @@ class L10nEn extends L10n {
 
   @override
   String get vault_removed_from_list => 'Removed from list';
-
-  @override
-  String get cl210_feat_6 =>
-      'Decibel meter: open it from the toolbox or the side drawer to measure ambient noise in real time, with a live noise curve, a verdict for your surroundings and notes on how the level affects hearing.';
-
-  @override
-  String get cl210_features => 'New features';
-
-  @override
-  String get cl210_feat_1 =>
-      'Background video playback: a new \"Play in background\" entry keeps playback running after you leave the player, with play, pause and progress controls in the notification.';
-
-  @override
-  String get cl210_feat_2 =>
-      'Video sleep timer: stop playback after 15, 30, 45 or 60 minutes; a set timer can be cancelled at any time.';
-
-  @override
-  String get cl210_feat_3 =>
-      'Open with for folders: this entry used to appear for files only, and now works in grid, list and dual-pane views.';
-
-  @override
-  String get cl210_feat_4 =>
-      'Properties everywhere: the three-dot menu in the browser, in Recents and in the category pages can all show the properties of a file or folder.';
-
-  @override
-  String get cl210_feat_5 =>
-      'The home folder can be cleared: a folder already set as home shows \"Cancel set as home\" in its menu.';
-
-  @override
-  String get cl210_ui => 'Interface and interaction';
-
-  @override
-  String get cl210_ui_1 =>
-      'The three-dot menu is now an icon grid: the icon sits above the label, long labels wrap to two lines, and items are laid out in three or four columns depending on their number.';
-
-  @override
-  String get cl210_ui_2 =>
-      'The browser and category menus now share one order, with \"Set as home\" sitting where \"Show in location\" is.';
-
-  @override
-  String get cl210_ui_3 =>
-      'Better alignment in the icon grid: when long translated labels wrap, the icons in a row still stay on the same horizontal line.';
-
-  @override
-  String get cl210_ui_4 =>
-      'The three-dot button on files and folders is now vertical, in grid, list and compact views.';
-
-  @override
-  String get cl210_ui_5 =>
-      'Video playback: swiping to seek no longer interrupts playback, and the lock button moved to the middle of the left edge where it stays visible.';
-
-  @override
-  String get cl210_fixes => 'Fixes';
-
-  @override
-  String get cl210_fix_1 =>
-      'Fixed files, folders and archives not being created inside restricted Android/data and Android/obb folders: the write path strategy was corrected and permission is now granted per app folder.';
-
-  @override
-  String get cl210_fix_2 =>
-      'Creation no longer fails silently: the reason is now shown, and creating directly in Android/data prompts you to open a specific app folder first.';
-
-  @override
-  String get cl210_fix_3 =>
-      'Fixed \"Pin to top\" in the category page multi-select menu doing nothing (the pin was saved but the list was never re-ordered), and corrected the menu label to \"Unpin\".';
-
-  @override
-  String get cl210_fix_4 =>
-      'Fixed \"Cancel set as home\" not working: the home setting was not actually cleared.';
-
-  @override
-  String get cl210_fix_5 =>
-      'Fixed \"Properties\" not responding on some pages.';
-
-  @override
-  String get cl200_notice => 'Version and package name change (please read)';
-
-  @override
-  String get cl200_notice_1 =>
-      'This release is 2.0.0 and the package name (application ID) changes from com.sequl.zenfile to com.sequl.zenfile2. Version 2.0 installs as a separate app and will not overwrite 1.x.';
-
-  @override
-  String get cl200_notice_2 =>
-      'Why: the vault encryption architecture has been reworked and is no longer compatible with vault data from older versions. A new package name lets both versions coexist, so an overwriting install cannot destroy your old vault data.';
-
-  @override
-  String get cl200_notice_3 =>
-      'Back up first: in the old version open Vault, then Backup / Restore, then Export backup; then in the new version open Vault, then Backup / Restore, then Import backup.';
-
-  @override
-  String get cl200_notice_4 =>
-      'Uninstall the old version only after you have confirmed the new one is complete. Sandbox-encrypted files live in the private app directory and are erased when the app is uninstalled, so never uninstall first.';
-
-  @override
-  String get cl200_notice_5 =>
-      'Because the package name changed, permissions granted per package such as Shizuku must be granted again in the new version.';
-
-  @override
-  String get cl200_vault => 'Vault';
-
-  @override
-  String get cl200_vault_1 =>
-      'Multiple password profiles: bind a different password profile to each folder. Encryption and decryption happen entirely on this device, and the master password and salt never leave it.';
-
-  @override
-  String get cl200_vault_2 =>
-      'Remote encrypted folders: link an rclone crypt folder on your cloud drive and browse it with plain names, with streaming playback for audio and video and no need to download the whole file.';
-
-  @override
-  String get cl200_vault_3 =>
-      'In-place encryption: files are encrypted where they are, so the location and folder structure stay unchanged. The browser adds a lock badge and other apps only see ciphertext names.';
-
-  @override
-  String get cl200_vault_4 =>
-      'Help page: the \"Activated\" badge in the top-right corner of the vault is replaced by a \"Help\" button that explains the highlights, basic operations and compatibility.';
-
-  @override
-  String get cl200_settings => 'Settings changes';
-
-  @override
-  String get cl200_settings_1 =>
-      'Security settings has moved from the vault home page to the Settings page, so every entry is now in one place.';
-
-  @override
-  String get cl200_fixes => 'Fixes and improvements';
-
-  @override
-  String get cl200_fix_1 =>
-      'Fixed all files in a remote encrypted folder showing the unknown-format icon in the browser.';
-
-  @override
-  String get cl200_fix_2 =>
-      'Fixed remote encrypted audio and video failing to stream and images failing to render, which happened when a cloud drive does not report the file size and the decrypted size became 0.';
-
-  @override
-  String get cl200_fix_3 =>
-      'Fixed thumbnails never loading in remote encrypted folders.';
-
-  @override
-  String get cl200_fix_4 =>
-      'Improved streaming performance by removing a redundant network request per chunk, making playback and seeking of remote encrypted media much smoother.';
 
   @override
   String get vault_help => 'Help';
@@ -7797,27 +4967,6 @@ class L10nEn extends L10n {
   String get vault_remote_encrypt => 'Remote Encryption';
 
   @override
-  String get vault_import_source_title => 'Choose encryption source';
-
-  @override
-  String get vault_import_source_remote => 'Remote';
-
-  @override
-  String get vault_import_source_remote_desc =>
-      'Link a remote encrypted folder, or encrypt local files and upload';
-
-  @override
-  String get vault_link_remote_crypt_desc =>
-      'Link an existing rclone crypt folder on the server (decrypted on device)';
-
-  @override
-  String get vault_encrypt_upload => 'Encrypt and upload to remote';
-
-  @override
-  String get vault_encrypt_upload_desc =>
-      'Pick local files, encrypt them and upload to the remote server';
-
-  @override
   String get vault_encrypt_uploading => 'Encrypting and uploading...';
 
   @override
@@ -7828,12 +4977,6 @@ class L10nEn extends L10n {
 
   @override
   String get crypt_remote_upload => 'Encrypt and upload';
-
-  @override
-  String get crypt_remote_download => 'Decrypt and download';
-
-  @override
-  String get crypt_remote_downloading => 'Decrypting and downloading...';
 
   @override
   String get crypt_remote_download_done => 'Decrypted download complete';
@@ -7889,10 +5032,6 @@ class L10nEn extends L10n {
   String vault_load_error(Object error) {
     return 'Failed to load vault: $error';
   }
-
-  @override
-  String get vault_restore_folder_hint =>
-      'For folders, long-press and choose \"Restore\" to view them at the original location';
 
   @override
   String vault_decrypt_open_failed(Object error) {
@@ -7990,45 +5129,10 @@ class L10nEn extends L10n {
       'The sandbox uses one profile as a whole. Other sandbox files may show as ciphertext after switching. Continue?';
 
   @override
-  String get crypt_mount_section => 'Encrypted locations';
-
-  @override
-  String get crypt_settings_subtitle =>
-      'Manage encrypted folders and mount points';
-
-  @override
-  String get crypt_add_mount => 'Add Encrypted Folder';
-
-  @override
-  String get crypt_edit_mount => 'Edit Encrypted Folder';
-
-  @override
-  String get crypt_no_mounts_title => 'No Encrypted Folders';
-
-  @override
-  String get crypt_no_mounts_subtitle =>
-      'Tap the button below to add your first encrypted folder';
-
-  @override
-  String get crypt_field_name => 'Name';
-
-  @override
-  String get crypt_field_name_hint => 'Optional, uses folder name if empty';
-
-  @override
-  String get crypt_field_path => 'Folder Path';
-
-  @override
-  String get crypt_field_path_hint => 'Select folder to encrypt';
-
-  @override
   String get crypt_field_password => 'Password';
 
   @override
   String get crypt_field_confirm_password => 'Confirm Password';
-
-  @override
-  String get crypt_error_path_required => 'Please select a folder path';
 
   @override
   String get crypt_error_password_required => 'Please enter a password';
@@ -8039,9 +5143,6 @@ class L10nEn extends L10n {
 
   @override
   String get crypt_error_password_mismatch => 'Passwords do not match';
-
-  @override
-  String get crypt_section_mode => 'Encryption Mode';
 
   @override
   String get crypt_mode_inplace => 'In-place Encryption';
@@ -8056,12 +5157,6 @@ class L10nEn extends L10n {
   @override
   String get crypt_mode_sandbox_desc =>
       'Files moved to sandbox, more secure but slightly slower';
-
-  @override
-  String get crypt_section_advanced => 'Advanced Options';
-
-  @override
-  String get crypt_advanced_toggle => 'Show advanced encryption options';
 
   @override
   String get crypt_field_filename_enc => 'Filename Encryption';
@@ -8085,70 +5180,14 @@ class L10nEn extends L10n {
   String get crypt_action_browse => 'Browse';
 
   @override
-  String get crypt_delete_title => 'Delete Encrypted Folder';
-
-  @override
-  String crypt_delete_message(Object name) {
-    return 'Delete encryption config for \"$name\"? Files will not be deleted.';
-  }
-
-  @override
   String get crypt_filename_enc => 'Filename Enc';
-
-  @override
-  String get crypt_share_title => 'Share Encrypted Folder';
-
-  @override
-  String get crypt_share_hint =>
-      'Scan the QR code to import encryption config. Password is required to decrypt files.';
-
-  @override
-  String get crypt_action_share => 'Share';
-
-  @override
-  String get crypt_share_password_note =>
-      'Password is NOT included in the QR code. Share it separately via a secure channel.';
-
-  @override
-  String get crypt_action_encrypt => 'Encrypt Now';
 
   @override
   String get crypt_action_decrypt => 'Decrypt';
 
   @override
-  String get crypt_encrypt_title => 'Encryption Confirmation';
-
-  @override
-  String get crypt_encrypt_message =>
-      'This will encrypt all files and subfolders. After encryption, other file managers cannot view file contents or names. Continue?';
-
-  @override
-  String get crypt_encrypting => 'Encrypting...';
-
-  @override
-  String get crypt_encrypt_success => 'Encryption completed';
-
-  @override
   String crypt_encrypt_failed(Object error) {
     return 'Encryption failed: $error';
-  }
-
-  @override
-  String get crypt_decrypt_title => 'Decryption Confirmation';
-
-  @override
-  String get crypt_decrypt_message =>
-      'This will decrypt all files and subfolders. After decryption, files will be restored to normal. Continue?';
-
-  @override
-  String get crypt_decrypting => 'Decrypting...';
-
-  @override
-  String get crypt_decrypt_success => 'Decryption completed';
-
-  @override
-  String crypt_decrypt_failed(Object error) {
-    return 'Decryption failed: $error';
   }
 
   @override
@@ -8190,9 +5229,6 @@ class L10nEn extends L10n {
       'New files encrypted and merged into this folder';
 
   @override
-  String get vault_encrypt_files => '+ Encrypt Files';
-
-  @override
   String get vault_select_encryption_method => 'Select Encryption Method';
 
   @override
@@ -8223,24 +5259,9 @@ class L10nEn extends L10n {
   String get vault_encrypting => 'Encrypting...';
 
   @override
-  String get vault_encrypting_desc =>
-      'Encrypting selected files/folders, please wait...';
-
-  @override
-  String vault_inplace_encrypt_done(Object count) {
-    return 'In-place encryption completed, $count files/folders encrypted';
-  }
-
-  @override
   String vault_encrypt_failed(Object error) {
     return 'Encryption failed: $error';
   }
-
-  @override
-  String get vault_inplace_section => 'In-place Encryption';
-
-  @override
-  String get vault_open_location => 'Open Location';
 
   @override
   String get vault_decrypt_action => 'Decrypt';
@@ -8263,15 +5284,6 @@ class L10nEn extends L10n {
 
   @override
   String get crypt_set_master_password => 'Set Encryption Master Password';
-
-  @override
-  String get vault_section_unencrypted => 'Unencrypted files';
-
-  @override
-  String get vault_section_inplace_files => 'In-place encrypted files';
-
-  @override
-  String get vault_section_sandbox_files => 'Sandbox encrypted files';
 
   @override
   String get vault_import_files => 'Import files/folders';
@@ -8414,9 +5426,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ui_open_with_text_editor => 'Open with text editor';
-
-  @override
   String get ui_delete_confirm_dont_ask => 'Don\'t ask again';
 
   @override
@@ -8449,12 +5458,6 @@ class L10nEn extends L10n {
   String get ui_transfers => 'Connections';
 
   @override
-  String get ui_profile => 'Profile';
-
-  @override
-  String get msg_coming_soon => 'Coming soon';
-
-  @override
   String get toolbox_text_editor => 'Text Editor';
 
   @override
@@ -8480,9 +5483,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_text_editor_import => 'Import text file';
-
-  @override
-  String get ui_bottom_tab_bar => 'Navigation Bar';
 
   @override
   String get ui_nav_bar_settings => 'Navigation Bar Settings';
@@ -8541,46 +5541,6 @@ class L10nEn extends L10n {
   String get paste_keep_clipboard => 'Keep clipboard after paste';
 
   @override
-  String get paste_keep_clipboard_desc =>
-      'Clipboard is cleared after paste when unchecked';
-
-  @override
-  String get netdisk => 'Netdisk';
-
-  @override
-  String get netdisk_add => 'Add Netdisk';
-
-  @override
-  String get netdisk_quark => 'Quark Netdisk';
-
-  @override
-  String get netdisk_alipan => 'Aliyun Drive';
-
-  @override
-  String get netdisk_logged_in => 'Logged in';
-
-  @override
-  String get netdisk_empty => 'No netdisk added';
-
-  @override
-  String get netdisk_empty_hint =>
-      'Add a netdisk to browse, download and play cloud files';
-
-  @override
-  String get netdisk_login_hint =>
-      'Sign in on the opened official page; you will return automatically after signing in';
-
-  @override
-  String get netdisk_login_loading => 'Loading sign-in page…';
-
-  @override
-  String get netdisk_auth_expired => 'Sign-in expired. Please sign in again';
-
-  @override
-  String get netdisk_unsupported =>
-      'This operation is not supported for this netdisk';
-
-  @override
   String get share_normal_share => 'Normal share';
 
   @override
@@ -8633,10 +5593,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ui_web_share_password_required_for_tunnel =>
-      'An access password is required for internet sharing';
-
-  @override
   String get crypt_auto_encrypt_section => 'Auto associate';
 
   @override
@@ -8645,11 +5601,6 @@ class L10nEn extends L10n {
   @override
   String get crypt_auto_encrypt_desc =>
       'When on, browsing a local folder detects ciphertext, registers it in the vault \"In-place encryption\" list and shows plaintext names right away; when off, the browser shows files exactly as they are on disk (encrypted files appear under their ciphertext names, but still open and decrypt normally); off by default';
-
-  @override
-  String crypt_auto_encrypt_watching(Object count) {
-    return '$count local encrypted folder(s) associated';
-  }
 
   @override
   String get crypt_auto_remote_title => 'Auto-associate remote encrypted files';
@@ -8718,9 +5669,6 @@ class L10nEn extends L10n {
 
   @override
   String get lyric_settings => 'Lyric settings';
-
-  @override
-  String get audioSpectrumToggle => 'Spectrum visualization';
 
   @override
   String get lyric_style_pv => 'Text PV';
@@ -8800,9 +5748,6 @@ class L10nEn extends L10n {
   String get lyric_color_played_desc => 'Lyrics already sung';
 
   @override
-  String get lyric_color_default => 'Default';
-
-  @override
   String get lyric_color_reset => 'Reset to default';
 
   @override
@@ -8859,10 +5804,6 @@ class L10nEn extends L10n {
 
   @override
   String get ui_settings_nav_and_bar => 'Navigation Bar Settings';
-
-  @override
-  String get ui_settings_nav_and_bar_desc =>
-      'Show/hide, position, opacity and labels';
 
   @override
   String get ui_settings_appearance_desc =>
@@ -8924,9 +5865,6 @@ class L10nEn extends L10n {
   String ui_clone_done_many(int n) {
     return 'Generated $n clone packages';
   }
-
-  @override
-  String get ui_clone_view => 'View';
 
   @override
   String get ui_clone_split_unsupported =>
@@ -9029,10 +5967,6 @@ class L10nEn extends L10n {
       'Storage permission (manage all files / media): used to browse, organize, transfer, and classify local files and your audio/video library. File data stays on your device only.';
 
   @override
-  String get privacy_perm_mic =>
-      'Microphone permission: used solely for the spectrum visualizer in the audio player. The app never records, stores, or transmits microphone audio to any server.';
-
-  @override
   String get privacy_perm_location =>
       'Location permission (precise location on Android 12 or below; nearby devices on Android 13+): used only for Quick Transfer to discover nearby devices on the local network. The app never tracks your GPS location.';
 
@@ -9113,10 +6047,6 @@ class L10nEn extends L10n {
       'Thanks to the following users for their valuable suggestions and bug reports that made Z3nF113 better:';
 
   @override
-  String get thanks_github_note =>
-      'As well as everyone who reported issues via GitHub Issues:';
-
-  @override
   String get dup_files_title => 'Duplicate files';
 
   @override
@@ -9180,91 +6110,51 @@ class L10nEn extends L10n {
       'Cleanup failed, please check permissions and try again';
 
   @override
-  String get smb_share_enum_failed_title => 'Can\'t fetch the share list';
+  String get ui_settings_diagnostics => 'Diagnostics';
 
   @override
-  String get smb_share_enum_failed_body =>
-      'The server refused the share list query (common on Windows with a standard account). You can enter the share name manually to connect directly.';
+  String get ui_debug_logs => 'Debug logs';
 
   @override
-  String get smb_share_manual_btn => 'Enter share name';
+  String get ui_debug_logs_desc => 'View app output and Android logcat';
 
   @override
-  String get smb_share_input_title => 'Share name';
+  String get ui_debug_logging => 'Debug logging';
 
   @override
-  String get smb_share_input_body =>
-      'Enter the share\'s own name (e.g. Share, D, Documents) — no IP address and no slashes.';
+  String get ui_debug_logging_desc =>
+      'Write verbose diagnostics to Z3nF113/webdav_debug.log';
 
   @override
-  String get smb_share_input_hint => 'e.g. Share or D';
+  String get debug_logs_app_tab => 'App';
 
   @override
-  String get smb_share_input_ok => 'Connect';
+  String get debug_logs_logcat_tab => 'Logcat';
 
   @override
-  String get smb_share_input_cancel => 'Cancel';
+  String get debug_logs_filter_hint => 'Filter logs';
 
   @override
-  String docSheetPreviewTruncated(int shown) {
-    return 'This sheet is large; only the first $shown rows are previewed. Tap the button in the top-right corner to open it in an external app for the full content';
+  String get debug_logs_auto_refresh => 'Auto refresh';
+
+  @override
+  String get debug_logs_warning =>
+      'Logs can contain file paths and other sensitive data. Review before sharing.';
+
+  @override
+  String get debug_logs_empty => 'No log entries yet.';
+
+  @override
+  String get debug_logs_copied => 'Logs copied to clipboard.';
+
+  @override
+  String get debug_logs_share_subject => 'Z3nF113 debug logs';
+
+  @override
+  String debug_logs_export_failed(String error) {
+    return 'Could not export logs: $error';
   }
 
   @override
-  String get msg_permission_request_title => 'Permission Request';
-
-  @override
-  String get msg_permission_request_desc =>
-      'To access files on your device, you need to manually grant Z3nF113 the [All files access] permission. Tap OK to open Settings, select [Z3nF113] and enable the permission.';
-
-  @override
-  String get fusebypass => 'One-tap compatible access';
-
-  @override
-  String get log_v1_1_1_line1 => '📹 Video Player';
-
-  @override
-  String get log_v1_1_1_line2 =>
-      'External subtitles: automatically detects subtitle files (e.g. .srt, .ass) with the same name in the same folder as the video, while keeping the option to load subtitle files manually.';
-
-  @override
-  String get log_v1_1_1_line3 =>
-      'Added custom aspect-ratio scaling to fit notched and non-standard screens.';
-
-  @override
-  String get log_v1_1_1_line4 => '🎵 Audio Player';
-
-  @override
-  String get log_v1_1_1_line5 =>
-      'Fixed UI display issues on landscape devices such as tablets and car head units for a better large-screen experience.';
-
-  @override
-  String get log_v1_1_1_line6 => '📂 File Browsing & Operations';
-
-  @override
-  String get log_v1_1_1_line7 =>
-      'Unified the width of the side drawer and the quick-action popup for a more consistent look.';
-
-  @override
-  String get log_v1_1_1_line8 =>
-      'Common actions in the quick-action panel can now be collapsed/expanded, and the state is remembered for next time.';
-
-  @override
-  String get log_v1_1_1_line9 =>
-      'Changed file opening: tapping a file now opens it in this app by default; to use another app, select the file and choose \"Open with\" from the top three-dot menu or the \"More\" option in the bottom action bar.';
-
-  @override
-  String get log_v1_1_1_line10 => '🗂️ Category Page';
-
-  @override
-  String get log_v1_1_1_line11 =>
-      'Default layout changed to 4 columns per row for a more compact view.';
-
-  @override
-  String get log_v1_1_1_line12 =>
-      'You can switch between 3 and 4 columns per row in the \"Custom shortcuts\" settings.';
-
-  @override
-  String get log_v1_1_1_line13 =>
-      'Long-press and drag category icons to reorder categories freely.';
+  String get debug_logs_cleared => 'Logs cleared.';
 }

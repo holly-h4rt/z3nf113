@@ -23,6 +23,7 @@ import 'core/navigator_key.dart';
 import 'providers/file_manager_provider.dart';
 import 'providers/media_provider.dart';
 import 'services/preferences_service.dart';
+import 'services/debug_log_service.dart';
 import 'services/startup_gate.dart';
 import 'services/webdav_debug_log.dart';
 import 'services/thumb_byte_cache.dart';
@@ -98,6 +99,7 @@ void main() {
   runZonedGuarded(
     () async {
       Z3nF113Binding.ensureInitialized();
+      DebugLogService.instance.addAppLine('[boot] in-app log capture started');
       final messenger = ServicesBinding.instance.defaultBinaryMessenger;
       if (messenger is InputTraceMessenger) {
         messenger.verifyInstalled();
@@ -146,14 +148,15 @@ void main() {
       // 崩溃现场保全：把上一次运行的日志另存为 `webdav_debug.log.prev`，
       // 再开始写本次的 `[boot]` 序列（否则现场会被本进程的日志淹没）。
       // 同步 IO 且已有上限（2MB），放在 MediaKit 初始化之后、首条日志之前。
-      WebdavDebugLog.snapshotPrevious();
-      WebdavDebugLog.log('[boot] MediaKit ok');
-
+      // 诊断日志开关由用户在设置里控制，需先读取偏好再决定是否保全现场。
       try {
         await PreferencesService.init();
       } catch (e) {
         debugPrint('[Z3nF113] PreferencesService.init failed: $e');
       }
+      WebdavDebugLog.enabled = PreferencesService.getDebugLoggingEnabled();
+      WebdavDebugLog.snapshotPrevious();
+      WebdavDebugLog.log('[boot] MediaKit ok');
       WebdavDebugLog.log('[boot] prefs ok');
 
       // 启动里程碑哨兵（**诊断版专用**）。
@@ -276,6 +279,14 @@ void main() {
       _logRuntimeError('异步错误', error, stackTrace);
       CrashForensicsService.recordError('runZonedGuarded', error, stackTrace);
     },
+    // Mirror print/debugPrint into the in-app log viewer. debugPrint routes
+    // through print, so this single hook captures both without duplicates.
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) {
+        DebugLogService.instance.addAppLine(line);
+        parent.print(zone, line);
+      },
+    ),
   );
 }
 

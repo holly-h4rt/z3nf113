@@ -45,6 +45,7 @@ class PreferencesService {
   static const String _keyHideActionText = 'hide_action_text';
   static const String _keyMenuIconStyle = 'menu_icon_style';
   static const String _keyRememberLastFolder = 'remember_last_folder';
+  static const String _keyDebugLoggingEnabled = 'debug_logging_enabled';
   static const String _keyEditorWordWrap = 'editor_word_wrap';
   static const String _keyEditorShowLineNumbers = 'editor_show_line_numbers';
   static const String _keyEditorReadOnly = 'editor_read_only';
@@ -115,6 +116,17 @@ class PreferencesService {
 
   static Future<void> saveRememberLastFolder(bool val) async {
     await _prefs?.setBool(_keyRememberLastFolder, val);
+  }
+
+  /// 诊断日志总开关：默认关闭（与发版红线一致）。
+  /// 开启后 `WebdavDebugLog.log()` 才会把详细诊断写入
+  /// `/storage/emulated/0/Z3nF113/webdav_debug.log`。
+  static bool getDebugLoggingEnabled() {
+    return _prefs?.getBool(_keyDebugLoggingEnabled) ?? false;
+  }
+
+  static Future<void> saveDebugLoggingEnabled(bool val) async {
+    await _prefs?.setBool(_keyDebugLoggingEnabled, val);
   }
 
   static bool getShowHiddenFiles() {
@@ -1158,16 +1170,6 @@ class PreferencesService {
     await _prefs?.setBool(_keyAdaptiveMultiLineNames, val);
   }
 
-  static const String _keyHideActionMenuButtons = 'hide_action_menu_buttons';
-
-  static bool getHideActionMenuButtons() {
-    return _prefs?.getBool(_keyHideActionMenuButtons) ?? true;
-  }
-
-  static Future<void> saveHideActionMenuButtons(bool val) async {
-    await _prefs?.setBool(_keyHideActionMenuButtons, val);
-  }
-
   // 显示三点操作按钮（与 hide_action_menu_buttons 语义相反，默认开启显示）
   static const String _keyShowActionMenuButtons = 'show_action_menu_buttons';
 
@@ -1235,19 +1237,6 @@ class PreferencesService {
     await _prefs?.setBool(_keyDesktopLyricEnabled, val);
   }
 
-  // --- 音频频谱可视化 ---
-  /// 播放页频谱可视化开关（默认**开启**）。关闭后频谱区不渲染，
-  /// Visualizer 也会随之释放（省电，且不再产生原生采集回调）。
-  static const String _keyAudioSpectrumEnabled = 'audio_spectrum_enabled';
-
-  static bool getAudioSpectrumEnabled() {
-    return _prefs?.getBool(_keyAudioSpectrumEnabled) ?? true;
-  }
-
-  static Future<void> saveAudioSpectrumEnabled(bool val) async {
-    await _prefs?.setBool(_keyAudioSpectrumEnabled, val);
-  }
-
   // --- 自动下载歌词 ---
   /// 本地找不到歌词时自动在线搜索（默认**开启**：用户要的是「打开就有歌词」）。
   /// 只控制「自动」这一路；手动「在线搜索歌词」不受此开关影响。
@@ -1308,17 +1297,6 @@ class PreferencesService {
   /// 用来判断「公共目录里少掉的那份是不是用户删的」—— 是的话就不再补回来。
   static const String _keyDeliveredCrashReports = 'crash_delivered_reports';
 
-
-  /// 获取自动清理天数，0表示不自动清理
-  /// @deprecated 保留兼容旧版本，新代码使用 getRemoteCacheAutoCleanMinutes
-  static int getRemoteCacheAutoCleanDays() {
-    return _prefs?.getInt(_keyRemoteCacheAutoCleanDays) ?? 0;
-  }
-
-  /// @deprecated 保留兼容旧版本
-  static Future<void> saveRemoteCacheAutoCleanDays(int days) async {
-    await _prefs?.setInt(_keyRemoteCacheAutoCleanDays, days);
-  }
 
   /// 获取自动清理间隔（分钟）。
   /// 默认 0（不自动清理）。

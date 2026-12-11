@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart' as crypto;
 
-/// 文件哈希计算结果（十六进制字符串）。
+/// File hash result (hexadecimal strings).
 class FileHashResult {
   final String md5;
   final String sha1;
@@ -12,20 +12,21 @@ class FileHashResult {
   const FileHashResult(this.md5, this.sha1, this.sha256);
 }
 
-/// 进度回调：已读取字节数 / 文件总字节数。
+/// Progress callback: bytes processed and total file size.
 typedef HashProgressCallback = void Function(int processed, int total);
 
-/// 文件 MD5 / SHA-1 / SHA-256 计算服务。
+/// MD5 / SHA-1 / SHA-256 file hash service.
 ///
-/// 采用流式分块读取，避免大文件把整文件读进内存；磁盘只扫一遍，同一批
-/// 数据块同时喂给三条 digest 管线。
+/// Streams the file in chunks so large files are not loaded into memory, reads
+/// the disk once, and feeds each chunk to all three digest pipelines.
 class FileHashService {
   FileHashService._();
 
-  /// 计算本地文件 [filePath] 的 MD5、SHA-1 与 SHA-256。
-  /// 文件不存在时抛出 [FileSystemException]。
+  /// Compute MD5, SHA-1, and SHA-256 for the local file at [filePath].
+  /// Throws [FileSystemException] if the file does not exist.
   ///
-  /// [onProgress] 按「百分比每变化 1%」节流回调一次，避免大文件刷爆 UI。
+  /// [onProgress] is throttled to one callback per 1% change so large files do
+  /// not flood the UI.
   static Future<FileHashResult> compute(
     String filePath, {
     HashProgressCallback? onProgress,

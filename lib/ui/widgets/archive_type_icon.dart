@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/icon_fonts/broken_icons.dart';
 
-/// 压缩包格式图标：复用「捆绑包」图标（Broken.box）在上，格式标签（ZIP、7Z、RAR 等）在图标下方。
+/// Archive format icon: reuses the bundle icon (Broken.box) on top with the format label (ZIP, 7Z, RAR, etc.) below.
 class ArchiveTypeIcon extends StatelessWidget {
   final String label;
   final Color color;
@@ -52,7 +52,7 @@ class ArchiveTypeIcon extends StatelessWidget {
     );
   }
 
-  /// 根据标签长度自适应字号
+  /// Adapt the font size to the label length.
   double _labelFontSize(String label) {
     switch (label.length) {
       case 1:

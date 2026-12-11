@@ -74,7 +74,6 @@ Future<bool?> _showPrivacyPolicyDialog(
                     children: [
                       _para(l10n.privacy_intro),
                       _para(l10n.privacy_perm_storage),
-                      _para(l10n.privacy_perm_mic),
                       _para(l10n.privacy_perm_location),
                       _para(l10n.privacy_perm_others),
                       _para(l10n.privacy_logs),
@@ -251,7 +250,6 @@ class PrivacyGateScreen extends StatelessWidget {
                       const SizedBox(height: 18),
                       _para(l10n.privacy_intro),
                       _para(l10n.privacy_perm_storage),
-                      _para(l10n.privacy_perm_mic),
                       _para(l10n.privacy_perm_location),
                       _para(l10n.privacy_perm_others),
                       _para(l10n.privacy_logs),
