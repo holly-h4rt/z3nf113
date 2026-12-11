@@ -710,6 +710,8 @@ class MainActivity : AudioServiceFragmentActivity() {
         // Safe HEIC/HEIF decoding (issue #61): bypass the engine's AndroidImageGenerator,
         // otherwise a Java decoding exception makes the engine SIGABRT at FML_CHECK.
         HeifDecoderBridge.registerChannel(flutterEngine.dartExecutor.binaryMessenger)
+        // In-app logcat reader for the debug log screen.
+        DebugLogcatBridge.registerChannel(flutterEngine.dartExecutor.binaryMessenger)
         pdfRendererChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PDF_RENDERER_CHANNEL)
         pdfRendererChannel?.setMethodCallHandler { call, rawResult ->
             val result = rawResult.replyOnce()

@@ -9556,5 +9556,62 @@
   "@log_v1_1_1_line13": {
     "description": "Changelog v1.1.1 line 13"
   },
-  "log_v1_1_1_line13": "Long-press and drag category icons to reorder categories freely."
+  "log_v1_1_1_line13": "Long-press and drag category icons to reorder categories freely.",
+  "ui_settings_diagnostics": "Diagnostics",
+  "@ui_settings_diagnostics": {
+    "description": "Settings section header for diagnostic tools"
+  },
+  "ui_debug_logs": "Debug logs",
+  "@ui_debug_logs": {
+    "description": "Title of the in-app log viewer screen"
+  },
+  "ui_debug_logs_desc": "View app output and Android logcat",
+  "@ui_debug_logs_desc": {
+    "description": "Subtitle of the debug logs settings entry"
+  },
+  "debug_logs_app_tab": "App",
+  "@debug_logs_app_tab": {
+    "description": "Tab label for captured Dart and Flutter output"
+  },
+  "debug_logs_logcat_tab": "Logcat",
+  "@debug_logs_logcat_tab": {
+    "description": "Tab label for Android logcat output"
+  },
+  "debug_logs_filter_hint": "Filter logs",
+  "@debug_logs_filter_hint": {
+    "description": "Hint text of the debug log filter field"
+  },
+  "debug_logs_auto_refresh": "Auto refresh",
+  "@debug_logs_auto_refresh": {
+    "description": "Label of the auto-refresh switch in the debug log screen"
+  },
+  "debug_logs_warning": "Logs can contain file paths and other sensitive data. Review before sharing.",
+  "@debug_logs_warning": {
+    "description": "Warning shown at the top of the debug log screen"
+  },
+  "debug_logs_empty": "No log entries yet.",
+  "@debug_logs_empty": {
+    "description": "Empty state of the debug log screen"
+  },
+  "debug_logs_copied": "Logs copied to clipboard.",
+  "@debug_logs_copied": {
+    "description": "Snackbar shown after copying debug logs"
+  },
+  "debug_logs_share_subject": "Z3nF113 debug logs",
+  "@debug_logs_share_subject": {
+    "description": "Subject line when sharing debug logs"
+  },
+  "debug_logs_export_failed": "Could not export logs: {error}",
+  "@debug_logs_export_failed": {
+    "description": "Snackbar shown when exporting debug logs fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "debug_logs_cleared": "Logs cleared.",
+  "@debug_logs_cleared": {
+    "description": "Snackbar shown after clearing the displayed logs"
+  }
 }
