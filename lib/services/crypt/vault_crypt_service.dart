@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../archive_service.dart';
 import 'crypt.dart';
 
 /// 保险箱 Crypt 整合服务
@@ -784,6 +785,17 @@ class VaultCryptService {
 
     final sandboxDir = Directory(await getSandboxDir());
 
+    // 先校验所有沙盒条目名，再动现有沙盒：恶意备份里的 `../` / 绝对路径
+    // 不能把文件写出 vault_crypt/（Zip Slip），也不能先清空用户现有密文
+    // 才在写入途中报错。
+    for (final f in archive) {
+      if (!f.isFile || !f.name.startsWith(_kBackupSandboxPrefix)) continue;
+      final rel = f.name.substring(_kBackupSandboxPrefix.length);
+      if (ArchiveService.safeExtractPath(sandboxDir.path, rel) == null) {
+        throw ArchiveUnsafeEntryException(f.name);
+      }
+    }
+
     // 恢复语义：清空当前沙盒内容，避免旧密文（可能由另一组主密码加密）残留，
     // 导致列表里出现永远解不开的条目。
     if (await sandboxDir.exists()) {
@@ -810,7 +822,12 @@ class VaultCryptService {
       }
       if (!name.startsWith(_kBackupSandboxPrefix)) continue;
       final rel = name.substring(_kBackupSandboxPrefix.length);
-      final outFile = File(p.join(sandboxDir.path, rel));
+      final outPath = ArchiveService.safeExtractPath(sandboxDir.path, rel);
+      if (outPath == null) {
+        // 上面的预校验已拦截，这里保留兜底防止逻辑回退。
+        throw ArchiveUnsafeEntryException(name);
+      }
+      final outFile = File(outPath);
       await outFile.parent.create(recursive: true);
       await outFile.writeAsBytes(f.content as List<int>);
       imported++;

@@ -1,9 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:archive/archive_io.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:z3nf113/services/archive_service.dart';
 import 'package:z3nf113/services/crypt/crypt_mount.dart';
 import 'package:z3nf113/services/crypt/crypt_mount_service.dart';
 import 'package:z3nf113/services/crypt/crypt_operations.dart';
@@ -119,6 +122,29 @@ void main() {
     );
     expect(await VaultCryptService.instance.importBackup(zip), 0);
     expect(await sandboxCipherFiles(), isEmpty);
+  });
+
+  test('恶意备份条目不能写出沙盒（Zip Slip）', () async {
+    // 先放一份合法密文，确认被拒绝的导入不会先清空现有保险箱。
+    final src = File(p.join(tmp.path, 'keep.txt'));
+    await src.writeAsString('keep');
+    await VaultCryptService.instance.encryptToSandbox(sourcePath: src.path);
+    expect(await sandboxCipherFiles(), hasLength(1));
+
+    final evil = Archive()
+      ..addFile(ArchiveFile('sandbox/../escaped.txt', 4, utf8.encode('evil')));
+    final zipPath = p.join(tmp.path, 'evil.zip');
+    await File(zipPath).writeAsBytes(ZipEncoder().encode(evil)!);
+
+    await expectLater(
+      VaultCryptService.instance.importBackup(zipPath),
+      throwsA(isA<ArchiveUnsafeEntryException>()),
+    );
+
+    expect(File(p.join(tmp.path, 'escaped.txt')).existsSync(), isFalse,
+        reason: '../ 条目不能写到沙盒之外');
+    expect(await sandboxCipherFiles(), hasLength(1),
+        reason: '条目校验发生在清空沙盒之前，现有密文必须保留');
   });
 
   test('恢复后主密码换成备份里的那一组（挂载点重建用的是新密码）', () async {
