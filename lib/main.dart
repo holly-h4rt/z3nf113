@@ -148,14 +148,15 @@ void main() {
       // 崩溃现场保全：把上一次运行的日志另存为 `webdav_debug.log.prev`，
       // 再开始写本次的 `[boot]` 序列（否则现场会被本进程的日志淹没）。
       // 同步 IO 且已有上限（2MB），放在 MediaKit 初始化之后、首条日志之前。
-      WebdavDebugLog.snapshotPrevious();
-      WebdavDebugLog.log('[boot] MediaKit ok');
-
+      // 诊断日志开关由用户在设置里控制，需先读取偏好再决定是否保全现场。
       try {
         await PreferencesService.init();
       } catch (e) {
         debugPrint('[Z3nF113] PreferencesService.init failed: $e');
       }
+      WebdavDebugLog.enabled = PreferencesService.getDebugLoggingEnabled();
+      WebdavDebugLog.snapshotPrevious();
+      WebdavDebugLog.log('[boot] MediaKit ok');
       WebdavDebugLog.log('[boot] prefs ok');
 
       // 启动里程碑哨兵（**诊断版专用**）。

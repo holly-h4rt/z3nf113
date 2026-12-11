@@ -1560,6 +1560,7 @@ class GeneralSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final fileManager = context.watch<FileManagerProvider>();
     // 「导航栏常驻其他页面」：开启时本页（全屏路由）也显示与首页同款的底部
     // 4-tab —— 点击经 HomeScreen.pendingTabSwitch 回首页并切换到对应 tab；
     // 开关关闭时原样返回本页，行为与接入前一致。
@@ -1626,6 +1627,23 @@ class GeneralSettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _buildSectionHeader(theme, L10n.of(context).ui_settings_diagnostics),
+            SettingsTile(
+              icon: Broken.code,
+              title: L10n.of(context).ui_debug_logging,
+              subtitle: L10n.of(context).ui_debug_logging_desc,
+              trailing: Transform.scale(
+                scale: 0.85,
+                child: Switch(
+                  value: fileManager.debugLoggingEnabled,
+                  activeColor: theme.colorScheme.primary,
+                  onChanged: fileManager.setDebugLoggingEnabled,
+                ),
+              ),
+              trailingInteractive: true,
+              onTap: () => fileManager.setDebugLoggingEnabled(
+                !fileManager.debugLoggingEnabled,
+              ),
+            ),
             SettingsGroupEntryCard(
               icon: Broken.document_text,
               title: L10n.of(context).ui_debug_logs,

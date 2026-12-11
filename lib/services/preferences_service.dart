@@ -45,6 +45,7 @@ class PreferencesService {
   static const String _keyHideActionText = 'hide_action_text';
   static const String _keyMenuIconStyle = 'menu_icon_style';
   static const String _keyRememberLastFolder = 'remember_last_folder';
+  static const String _keyDebugLoggingEnabled = 'debug_logging_enabled';
   static const String _keyEditorWordWrap = 'editor_word_wrap';
   static const String _keyEditorShowLineNumbers = 'editor_show_line_numbers';
   static const String _keyEditorReadOnly = 'editor_read_only';
@@ -115,6 +116,17 @@ class PreferencesService {
 
   static Future<void> saveRememberLastFolder(bool val) async {
     await _prefs?.setBool(_keyRememberLastFolder, val);
+  }
+
+  /// 诊断日志总开关：默认关闭（与发版红线一致）。
+  /// 开启后 `WebdavDebugLog.log()` 才会把详细诊断写入
+  /// `/storage/emulated/0/Z3nF113/webdav_debug.log`。
+  static bool getDebugLoggingEnabled() {
+    return _prefs?.getBool(_keyDebugLoggingEnabled) ?? false;
+  }
+
+  static Future<void> saveDebugLoggingEnabled(bool val) async {
+    await _prefs?.setBool(_keyDebugLoggingEnabled, val);
   }
 
   static bool getShowHiddenFiles() {

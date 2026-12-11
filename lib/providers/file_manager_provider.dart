@@ -440,6 +440,8 @@ class FileManagerProvider extends ChangeNotifier {
     _hideActionText = PreferencesService.getHideActionText();
     _disableLeftBackGesture = PreferencesService.getDisableLeftBackGesture();
     _rememberLastFolder = PreferencesService.getRememberLastFolder();
+    _debugLoggingEnabled = PreferencesService.getDebugLoggingEnabled();
+    WebdavDebugLog.enabled = _debugLoggingEnabled;
     _hideNavLabels = PreferencesService.getHideNavLabels();
     _trailingInfoType = PreferencesService.getTrailingInfoType();
     _categoryIconShape = PreferencesService.getCategoryIconShape();
@@ -1456,6 +1458,18 @@ class FileManagerProvider extends ChangeNotifier {
   void toggleRememberLastFolder() {
     _rememberLastFolder = !_rememberLastFolder;
     PreferencesService.saveRememberLastFolder(_rememberLastFolder);
+    notifyListeners();
+  }
+
+  // 诊断日志总开关：默认关闭，与 PreferencesService 的兜底值一致。
+  bool _debugLoggingEnabled = false;
+  bool get debugLoggingEnabled => _debugLoggingEnabled;
+
+  void setDebugLoggingEnabled(bool value) {
+    if (_debugLoggingEnabled == value) return;
+    _debugLoggingEnabled = value;
+    WebdavDebugLog.enabled = value;
+    PreferencesService.saveDebugLoggingEnabled(value);
     notifyListeners();
   }
 

@@ -6119,6 +6119,13 @@ class L10nEn extends L10n {
   String get ui_debug_logs_desc => 'View app output and Android logcat';
 
   @override
+  String get ui_debug_logging => 'Debug logging';
+
+  @override
+  String get ui_debug_logging_desc =>
+      'Write verbose diagnostics to Z3nF113/webdav_debug.log';
+
+  @override
   String get debug_logs_app_tab => 'App';
 
   @override
