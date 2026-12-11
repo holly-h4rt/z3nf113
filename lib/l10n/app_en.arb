@@ -6663,6 +6663,14 @@
   "@ui_debug_logs_desc": {
     "description": "Subtitle of the debug logs settings entry"
   },
+  "ui_debug_logging": "Debug logging",
+  "@ui_debug_logging": {
+    "description": "Label of the debug logging switch"
+  },
+  "ui_debug_logging_desc": "Write verbose diagnostics to Z3nF113/webdav_debug.log",
+  "@ui_debug_logging_desc": {
+    "description": "Subtitle of the debug logging switch"
+  },
   "debug_logs_app_tab": "App",
   "@debug_logs_app_tab": {
     "description": "Tab label for captured Dart and Flutter output"

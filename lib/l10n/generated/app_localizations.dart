@@ -11046,6 +11046,18 @@ abstract class L10n {
   /// **'View app output and Android logcat'**
   String get ui_debug_logs_desc;
 
+  /// Label of the debug logging switch
+  ///
+  /// In en, this message translates to:
+  /// **'Debug logging'**
+  String get ui_debug_logging;
+
+  /// Subtitle of the debug logging switch
+  ///
+  /// In en, this message translates to:
+  /// **'Write verbose diagnostics to Z3nF113/webdav_debug.log'**
+  String get ui_debug_logging_desc;
+
   /// Tab label for captured Dart and Flutter output
   ///
   /// In en, this message translates to:
