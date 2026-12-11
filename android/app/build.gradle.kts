@@ -112,6 +112,10 @@ dependencies {
         exclude(group = "com.google.guava", module = "guava")
         exclude(group = "com.hierynomus", module = "smbj")
     }
+    // dcerpc pins commons-io 2.7 (CVE-2024-47554) and commons-lang3 3.4 (CVE-2025-48924);
+    // these declarations raise Gradle's resolved versions to the patched releases.
+    implementation("commons-io:commons-io:2.22.0")
+    implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("com.google.guava:guava:33.8.0-android")
     implementation("com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava")
     // xCrash: in-process native crash capture; local tombstones for analysis without USB
