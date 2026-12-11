@@ -44,8 +44,6 @@ RELEASE_NOTES.md
 # Android Kotlin build cache (not version-controlled)
 android/.kotlin/
 
-# PDF editor debug artifacts (editor removed; related samples/render comparison images/diagnostic scripts not tracked)
-pdf_test/
 # Flutter tool internal state and temporary l10n generation output (not tracked)
 .flutter_tool_state
 gen_err.txt

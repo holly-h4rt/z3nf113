@@ -93,7 +93,6 @@ class MainActivity : AudioServiceFragmentActivity() {
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var safPermissionResult: MethodChannel.Result? = null
     private val SAF_REQUEST_CODE = 10002
-    private var equalizer: Equalizer? = null
 
     // System file-picker (ACTION_GET_CONTENT / ACTION_PICK) bridge: when another app launches file selection,
     // it converts the file chosen on the Dart side into a document URI and returns it. See SystemFilePickerBridge.kt.
@@ -2973,125 +2972,6 @@ class MainActivity : AudioServiceFragmentActivity() {
                         } catch (e: Exception) {
                             runOnUiThread { result.error("ERROR", e.message, null) }
                         }
-                    }
-                }
-                else -> result.notImplemented()
-            }
-        }
-
-        // Audio equalizer channel: uses the native Android Equalizer API
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.n1g31.z3nf113/audio_equalizer").setMethodCallHandler { call, rawResult ->
-            val result = rawResult.replyOnce()
-            when (call.method) {
-                "isEqualizerAvailable" -> {
-                    result.success(true)
-                }
-                "initEqualizer" -> {
-                    try {
-                        val audioSessionId = call.argument<Int>("audioSessionId") ?: 0
-                        equalizer?.release()
-                        // If audioSessionId <= 0 (media_kit does not expose the session), try the output mix session (sessionId=0)
-                        val sid = if (audioSessionId > 0) audioSessionId else 0
-                        equalizer = Equalizer(0, sid)
-                        equalizer?.enabled = true
-                        result.success(true)
-                    } catch (e: Exception) {
-                        result.error("ERROR", e.message, null)
-                    }
-                }
-                "openSystemEqualizer" -> {
-                    try {
-                        val intent = Intent(android.media.audiofx.AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL)
-                        intent.putExtra(android.media.audiofx.AudioEffect.EXTRA_PACKAGE_NAME, packageName)
-                        intent.putExtra(android.media.audiofx.AudioEffect.EXTRA_CONTENT_TYPE, android.media.audiofx.AudioEffect.CONTENT_TYPE_MUSIC)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        val resolved = intent.resolveActivity(packageManager)
-                        if (resolved != null) {
-                            startActivity(intent)
-                            result.success(true)
-                        } else {
-                            result.success(false)
-                        }
-                    } catch (e: Exception) {
-                        result.error("ERROR", e.message, null)
-                    }
-                }
-                "releaseEqualizer" -> {
-                    try {
-                        equalizer?.enabled = false
-                        equalizer?.release()
-                        equalizer = null
-                        result.success(true)
-                    } catch (e: Exception) {
-                        result.success(false)
-                    }
-                }
-                "applyPreset" -> {
-                    try {
-                        val eq = equalizer
-                        if (eq == null) {
-                            result.success(false)
-                            return@setMethodCallHandler
-                        }
-                        val gains = call.argument<List<Number>>("gains")
-                        if (gains != null) {
-                            val bandCount = eq.numberOfBands.toInt()
-                            for (i in 0 until minOf(bandCount, gains.size)) {
-                                val gainMB = (gains[i].toInt() * 100).toShort() // dB → millibell
-                                eq.setBandLevel(i.toShort(), gainMB)
-                            }
-                            result.success(true)
-                        } else {
-                            result.success(false)
-                        }
-                    } catch (e: Exception) {
-                        result.error("ERROR", e.message, null)
-                    }
-                }
-                "setCustomGains" -> {
-                    try {
-                        val eq = equalizer
-                        if (eq == null) {
-                            result.success(false)
-                            return@setMethodCallHandler
-                        }
-                        val gains = call.argument<List<Number>>("gains")
-                        if (gains != null) {
-                            val bandCount = eq.numberOfBands.toInt()
-                            for (i in 0 until minOf(bandCount, gains.size)) {
-                                val gainMB = (gains[i].toInt() * 100).toShort()
-                                eq.setBandLevel(i.toShort(), gainMB)
-                            }
-                            result.success(true)
-                        } else {
-                            result.success(false)
-                        }
-                    } catch (e: Exception) {
-                        result.error("ERROR", e.message, null)
-                    }
-                }
-                "getBandCount" -> {
-                    try {
-                        val eq = equalizer
-                        result.success(eq?.numberOfBands?.toInt() ?: 5)
-                    } catch (e: Exception) {
-                        result.success(5)
-                    }
-                }
-                "getBandFrequencies" -> {
-                    try {
-                        val eq = equalizer
-                        if (eq != null) {
-                            val freqs = mutableListOf<Int>()
-                            for (i in 0 until eq.numberOfBands) {
-                                freqs.add(eq.getCenterFreq(i.toShort()) / 1000) // Hz
-                            }
-                            result.success(freqs)
-                        } else {
-                            result.success(listOf(60, 230, 910, 3600, 14000))
-                        }
-                    } catch (e: Exception) {
-                        result.success(listOf(60, 230, 910, 3600, 14000))
                     }
                 }
                 else -> result.notImplemented()

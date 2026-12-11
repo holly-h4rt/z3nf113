@@ -9,7 +9,6 @@
 library;
 
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:pinenacl/api.dart';
 import 'package:pinenacl/src/authenticated_encryption/secret.dart';
 import '../remote/remote_client.dart';

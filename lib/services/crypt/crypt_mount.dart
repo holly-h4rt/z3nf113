@@ -7,7 +7,6 @@ library;
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'crypt_config.dart';
 import 'rclone_crypt.dart';
 
 /// 加密挂载点
