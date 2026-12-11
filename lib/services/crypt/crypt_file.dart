@@ -5,11 +5,8 @@
 library;
 
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:pinenacl/api.dart';
 import 'package:pinenacl/src/authenticated_encryption/secret.dart';
-import 'crypt_config.dart';
-import 'stream_cipher.dart';
 import 'rclone_crypt.dart';
 
 /// 加密文件打开模式

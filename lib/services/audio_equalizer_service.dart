@@ -80,7 +80,6 @@ class AudioEqualizerService {
 
   /// 当前预设
   EqPreset _currentPreset = EqPreset.flat;
-  EqPreset get currentPreset => _currentPreset;
 
   /// 是否已启用均衡器
   bool _isEnabled = false;
@@ -130,13 +129,6 @@ class AudioEqualizerService {
     // 仅低音预设需要峰值压缩保护（大幅抬升低频易削波），其余预设保持纯净链路以保留响度差异
     final needCompression = preset == EqPreset.bass;
     return _applyGains(preset.bandGainsDb, enablePeakCompression: needCompression);
-  }
-
-  /// 设置自定义频段增益。
-  /// [gainsDb] 各频段增益值（dB），对应 mpv 默认 10 频段。
-  Future<bool> setCustomGains(List<double> gainsDb) async {
-    if (!_isEnabled || _nativePlayer == null) return false;
-    return _applyGains(gainsDb);
   }
 
   /// 构建 lavfi equalizer 滤波器字符串并应用。

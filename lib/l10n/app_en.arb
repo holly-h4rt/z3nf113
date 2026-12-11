@@ -1,13 +1,5 @@
 {
   "@@locale": "en",
-  "@msg6f3e533a": {
-    "description": "main.dart"
-  },
-  "msg6f3e533a": "Opening shared document...",
-  "@msgbca59325": {
-    "description": "main.dart"
-  },
-  "msgbca59325": "Parsing secure content stream",
   "@z3nf113": {
     "description": "main.dart"
   },
@@ -60,22 +52,10 @@
     "description": "providers\\file_manager_provider.dart"
   },
   "msg497ec49d": "Local Folders",
-  "@e4": {
-    "type": "text"
-  },
-  "e4": "Failed to download remote file: {e}",
-  "@msg6b9ca1dd": {
-    "description": "providers\\file_manager_provider.dart"
-  },
-  "msg6b9ca1dd": "Cannot move folder to itself or same location",
   "@e5": {
     "type": "text"
   },
   "e5": "Failed to move items: {e}",
-  "@msg5238524c": {
-    "description": "providers\\file_manager_provider.dart"
-  },
-  "msg5238524c": "Cannot copy folder to itself or same location",
   "@e6": {
     "type": "text"
   },
@@ -112,18 +92,10 @@
     "description": "providers\\media_provider.dart"
   },
   "msg26a1f2d9": "Device Gallery (Screenshots)",
-  "@msg39e11368": {
-    "description": "services\\apk_installer_service.dart"
-  },
-  "msg39e11368": "Extracting APK package...",
   "@apk": {
     "description": "services\\apk_installer_service.dart"
   },
   "apk": "No installable APK found in package",
-  "@apk1": {
-    "description": "services\\apk_installer_service.dart"
-  },
-  "apk1": "Cannot launch split APK installer",
   "@msg2f0138ad": {
     "description": "services\\background_archive_service.dart"
   },
@@ -144,10 +116,6 @@
     "description": "services\\background_archive_service.dart"
   },
   "msg5fa802be": "Operation failed",
-  "@msg8fccf382": {
-    "description": "services\\background_archive_service.dart"
-  },
-  "msg8fccf382": "Yes/No",
   "@msgc18fb099": {
     "description": "services\\background_archive_service.dart"
   },
@@ -156,30 +124,10 @@
     "description": "services\\background_archive_service.dart"
   },
   "msg_compress_open_location": "Compression successful. Open location?",
-  "@msg4367e85a": {
-    "description": "services\\background_archive_service.dart"
-  },
-  "msg4367e85a": "No compressible files found",
-  "@msg60a4545d": {
-    "description": "services\\background_archive_service.dart"
-  },
-  "msg60a4545d": "Unsupported format",
-  "@msg226519e7": {
-    "description": "services\\background_archive_service.dart"
-  },
-  "msg226519e7": "No archive files found",
-  "@msg88d150c7": {
-    "description": "services\\folder_share_service.dart"
-  },
-  "msg88d150c7": "No items to share.",
   "@e7": {
     "type": "text"
   },
   "e7": "Error reading shared file: {e}",
-  "@z3nf113smbvirtualstoragebridgen": {
-    "description": "services\\remote\\lan_client.dart"
-  },
-  "z3nf113smbvirtualstoragebridgen": "Z3nF113 LAN/SMB Virtual Storage Bridge\n",
   "@msgf3a485df": {
     "description": "services\\remote\\saf_client.dart"
   },
@@ -188,18 +136,10 @@
     "description": "services\\remote\\saf_client.dart"
   },
   "msge48a7157": "New File",
-  "@z3nf113backupssettings": {
-    "description": "services\\settings_backup_service.dart"
-  },
-  "z3nf113backupssettings": "Settings backed up to Z3nF113/Backups/Settings/",
   "@json": {
     "description": "services\\settings_backup_service.dart"
   },
   "json": "Please select a valid .json settings backup file",
-  "@e8": {
-    "type": "text"
-  },
-  "e8": "Settings restore failed: {e}",
   "@url": {
     "type": "text"
   },
@@ -208,43 +148,7 @@
     "description": "ui\\screens\\about_screen.dart"
   },
   "z3nf1131": "About Z3nF113",
-  "@v1041": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "v1041": "v1.0.43 (View)",
   "ui_view_update": "Version updates",
-  "update_github_check": "GitHub version check",
-  "@update_current_version": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "update_current_version": "Current version: {version}",
-  "update_checking": "Checking for updates…",
-  "update_latest": "You're on the latest version",
-  "@update_new_version": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "update_new_version": "New version available: {version}",
-  "update_check_failed": "Update check failed. Check your network and try again.",
-  "update_retry": "Retry",
-  "update_dialog_ignore": "Ignore",
-  "update_dialog_update": "Update",
-  "update_startup_prompt": "Prompt on startup",
-  "update_dialog_no_remind": "Don't remind again",
-  "update_prompt_off_hint": "Startup update prompts turned off. Re-enable it on the Version Update page.",
-  "update_changelog_empty": "No changelog provided for this version",
-  "update_ignored_hint": "Startup prompt for this version is ignored",
-  "update_download_install": "Download & Install",
-  "update_downloading": "Downloading update…",
-  "update_download_failed": "Download failed. Please try again.",
-  "update_view_github": "View on GitHub",
   "@ui_view_update": {
     "description": "Button label to view changelog on the about screen"
   },
@@ -276,35 +180,10 @@
     "description": "ui\\screens\\about_screen.dart"
   },
   "amoled": "AMOLED Pure Black & Vibrant Themes",
-  "@msge8069659": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msge8069659": "Star on Repository",
-  "@telegram": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "telegram": "Join Telegram Channel",
-  "@msg5f84adea": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg5f84adea": "Share App with Friends",
-  "@z3nf113httpsgithubcoml930203811z3nf113releases": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "z3nf113httpsgithubcoml930203811z3nf113releases": "Recommend Z3nF113, a beautiful offline file manager and media center: https://github.com/l930203811/ZenFile/releases",
   "@github": {
     "description": "ui\\screens\\about_screen.dart"
   },
   "github": "View GitHub Source",
-  "officialWebsite": "Visit the Official Website",
-  "@sequeldpdnsorg": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "sequeldpdnsorg": "Contact: 930203811@qq.com",
-  "@msged8518d7": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msged8518d7": "Email copied to clipboard",
   "@qq": {
     "description": "ui\\screens\\about_screen.dart"
   },
@@ -321,234 +200,22 @@
     "description": "About screen derived-from-NFile attribution"
   },
   "based_on_nfile": "Based on NFile by Senzme. Original copyright © 2026 NFile.",
-  "@msg138d3725": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg138d3725": "Your support keeps me going ❤️",
-  "@msgccd097a7": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgccd097a7": "Alipay",
-  "@msgbffe28c8": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgbffe28c8": "WeChat Pay",
-  "@msg0537b04e": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg0537b04e": "Long press image to save to gallery. Thank you for your support!",
-  "@z3nf113v1041": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "z3nf113v1041": "Download Z3nF113",
-  "@msg9d287020": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg9d287020": "123 Cloud Drive",
-  "@msgb2b41b6a": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgb2b41b6a": "115 Cloud Drive",
-  "@msg77ee718b": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg77ee718b": "Baidu Netdisk",
-  "@msgbff1432a": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgbff1432a": "Quark Cloud Drive",
-  "@msge03395d0": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msge03395d0": "PikPak Cloud Drive",
   "@svg": {
     "description": "ui\\screens\\about_screen.dart"
   },
   "svg": "Added full SVG support (thumbnail preview & viewing)",
-  "@ziprar7ztargz": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "ziprar7ztargz": "Added archive format color coding (zip/rar/7z/tar/gz each have unique colors)",
-  "@msg09a6e11b": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg09a6e11b": "Added remote file download-before-play feature",
-  "@msg1c3206b8": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg1c3206b8": "Fixed issue where extraction couldn't jump to browse page from category page",
-  "@msgb1e4da91": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgb1e4da91": "Fixed page freeze issues with 'View Cache Directory' and 'Open Location After Extraction'",
-  "@yyyymmdd": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "yyyymmdd": "Optimized file date format to yyyy-MM-dd",
-  "@msg4c425252": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg4c425252": "Optimized default 24-hour time display",
-  "@msg1eaf4abb": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg1eaf4abb": "Fully optimized path bar (more compact breadcrumb buttons and arrow styles)",
-  "@msgd3381817": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgd3381817": "Tab bar and path bar moved up to give more space for file list",
-  "@msg342688b2": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg342688b2": "Dual-window header area streamlined (height reduced by 30%)",
-  "@msg8954452f": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg8954452f": "Remote server replaces inactive tab in dual-window mode",
-  "@msgac5a0315": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgac5a0315": "Back gesture optimized: returns clear selection instead of exiting page when items selected",
-  "@msg1904388e": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg1904388e": "Two-finger right swipe opens drawer, two-finger left swipe switches category/browse page",
-  "@msg2762c070": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg2762c070": "Added two-finger swipe toggle (can be disabled in General & Behavior settings)",
-  "@msg48dca69a": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg48dca69a": "Progress bar changed to circular ring style with percentage in center",
   "@windows": {
     "description": "ui\\screens\\about_screen.dart"
   },
   "windows": "Remote path compatibility fix (Windows platform path separator issue)",
-  "@msg65eefc98": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg65eefc98": "Address bar toggle now controls styled path breadcrumbs",
-  "@msg96a6856a": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg96a6856a": "Default home page setting (choose category or browse page as startup)",
-  "@msg250213fd": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg250213fd": "New app installer icon (natural Zen style)",
-  "@msg7f53e8b1": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg7f53e8b1": "Circular percentage progress bar (shown during copy/move)",
-  "@msg051469b5": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg051469b5": "Progress bar auto-closes after successful operation, no manual confirmation needed",
-  "@msge4c4d5e2": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msge4c4d5e2": "File operation menu changed to bottom popup (no longer covers tab bar)",
-  "@msga33dbb51": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msga33dbb51": "Selection mode action bar moved to bottom (with selected count indicator)",
-  "@msge6c84f11": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msge6c84f11": "Fixed: click to enter app details after switching icon",
-  "@msg46b8ca8f": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg46b8ca8f": "Fixed: abnormal local page switch after remote copy",
-  "@msgb3dea5f5": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgb3dea5f5": "Text viewer long-press menu supports copy and select all",
-  "@msga4c92214": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msga4c92214": "Drag-and-drop popup layout optimized (more compact)",
-  "@msg32854144": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg32854144": "Category page icons support circle/square background toggle",
-  "@msg3a93e257": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg3a93e257": "Category icon shape setting (switch in Appearance & Theme)",
-  "@z3nf1133": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "z3nf1133": "Z3nF113 First Release",
-  "@msg47b760ed": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg47b760ed": "Multi-tab Support",
-  "@ftpsftpwebdavsmb": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "ftpsftpwebdavsmb": "Remote Server Connection (FTP/SFTP/WebDAV/SMB)",
-  "@msg4b736dfb": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg4b736dfb": "File Encryption Vault",
-  "@ftpwebdav": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "ftpwebdav": "FTP/WebDAV Server Features",
-  "@msg03257c2d": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg03257c2d": "Custom Theme & Appearance Settings",
-  "@msg5cce42e6": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg5cce42e6": "Remote server file drag-and-drop operation optimization",
-  "@msg074f1ce7": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg074f1ce7": "Custom app desktop icon feature improved",
-  "@msg5c66ffab": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg5c66ffab": "Long press in remote server file list may trigger drag-and-drop popup (will be fixed in next version)",
-  "@bug1sequeldpdnsorgqq792408214": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "bug1sequeldpdnsorgqq792408214": "If you have any suggestions or find bugs, please feedback via email 930203811@qq.com or QQ group 792408214.",
-  "@msgd054a84c": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgd054a84c": "Long press to save image",
-  "@msgb3b83e12": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgb3b83e12": "Image load failed",
-  "@msgc2790d54": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msgc2790d54": "Storage permission required to save image",
-  "@msg1292d351": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
-  "msg1292d351": "Image saved to gallery",
   "@e9": {
     "type": "text"
   },
   "e9": "Save failed: {e}",
-  "@msg7a4ee0c7": {
-    "description": "ui\\screens\\all_recent_files_screen.dart"
-  },
-  "msg7a4ee0c7": "No files to share",
   "@msg45326802": {
     "description": "ui\\screens\\all_recent_files_screen.dart"
   },
   "msg45326802": "Items deleted successfully",
-  "@e10": {
-    "type": "text"
-  },
-  "e10": "Share error: {e}",
   "@msg4fb42e6e": {
     "description": "ui\\screens\\all_recent_files_screen.dart"
   },
@@ -577,10 +244,6 @@
   "@msg_rename_extension_confirm": {
     "description": "Confirm button text in extension change warning dialog"
   },
-  "@msg53518c22": {
-    "description": "ui\\screens\\all_recent_files_screen.dart"
-  },
-  "msg53518c22": "Delete File",
   "@msg47809e5d": {
     "description": "ui\\screens\\all_recent_files_screen.dart"
   },
@@ -589,34 +252,10 @@
     "description": "ui\\screens\\all_recent_files_screen.dart"
   },
   "msg7a7e6c25": "Newly created or downloaded files will appear here.",
-  "@msg765d1698": {
-    "description": "ui\\screens\\archive_viewer_screen.dart"
-  },
-  "msg765d1698": "Delete Selected Items",
-  "@msg365f2f0a": {
-    "description": "ui\\screens\\archive_viewer_screen.dart"
-  },
-  "msg365f2f0a": "Items deleted successfully ✓",
-  "@successcount": {
-    "type": "text"
-  },
-  "successcount": "Successfully added {successCount} items to archive ✓",
   "@count": {
     "type": "text"
   },
   "count": "Pasted {count} items to archive ✓",
-  "@msg39cb3352": {
-    "description": "ui\\screens\\archive_viewer_screen.dart"
-  },
-  "msg39cb3352": "Cannot read archive",
-  "@msg99abedc6": {
-    "description": "ui\\screens\\archive_viewer_screen.dart"
-  },
-  "msg99abedc6": "Extract to Current Folder",
-  "@msg8d0cfb58": {
-    "description": "ui\\screens\\archive_viewer_screen.dart"
-  },
-  "msg8d0cfb58": "Add Files",
   "@msg5bf1fb72": {
     "description": "ui\\screens\\audio_player\\audio_artwork_widget.dart"
   },
@@ -633,22 +272,10 @@
     "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
   },
   "msg6d16d396": "Background playback enabled",
-  "@msg3038d9b8": {
-    "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
-  },
-  "msg3038d9b8": "Shuffle: Off",
   "@msg29eed1da": {
     "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
   },
   "msg29eed1da": "Background Playback",
-  "@msg4aa059f7": {
-    "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
-  },
-  "msg4aa059f7": "Tap to stop background playback",
-  "@msg8f7f4490": {
-    "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
-  },
-  "msg8f7f4490": "Show notification with controls",
   "@msgb7c87215": {
     "description": "ui\\screens\\audio_player\\audio_player_screen.dart"
   },
@@ -677,10 +304,6 @@
     "description": "ui\\screens\\backup_settings_screen.dart"
   },
   "msg396b7d3f": "File Size",
-  "@msgc047ee32": {
-    "description": "ui\\screens\\backup_settings_screen.dart"
-  },
-  "msgc047ee32": "Last Backup Time",
   "@msg917fd6ef": {
     "description": "ui\\screens\\database_reader_screen.dart"
   },
@@ -689,10 +312,6 @@
     "description": "ui\\screens\\database_reader_screen.dart"
   },
   "sqlite": "SQLite Database Reader",
-  "@msg03a0d224": {
-    "description": "ui\\screens\\database_reader_screen.dart"
-  },
-  "msg03a0d224": "Table Structure",
   "@sql": {
     "description": "ui\\screens\\database_reader_screen.dart"
   },
@@ -737,18 +356,6 @@
     "description": "ui\\screens\\database_reader_screen.dart"
   },
   "msgd1ad9002": "Error executing query.",
-  "@targetpath": {
-    "type": "text"
-  },
-  "targetpath": "Path copied: {targetPath}",
-  "@msg6ed14da7": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msg6ed14da7": "Next Level",
-  "@msgcd0b9aca": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msgcd0b9aca": "Delete Selected",
   "@msgee14ee27": {
     "description": "ui\\screens\\directory_screen.dart"
   },
@@ -761,18 +368,10 @@
     "type": "text"
   },
   "foldernamecreatedname": "\"{folderName}\" already exists, created \"{createdName}\".",
-  "@msgbd165c40": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msgbd165c40": "Create new blank text document",
   "@msg68ac91eb": {
     "description": "ui\\screens\\directory_screen.dart"
   },
   "msg68ac91eb": "New Archive",
-  "@msg881f6a80": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msg881f6a80": "Compress current folder contents",
   "@msg97301f64": {
     "description": "ui\\screens\\directory_screen.dart"
   },
@@ -943,18 +542,10 @@
     "description": "ui\\screens\\directory_screen.dart"
   },
   "msgcc51d6c2": "Remove Connection",
-  "@msg6e0f9cef": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msg6e0f9cef": "Home Categories",
   "@msge9691076": {
     "description": "ui\\screens\\directory_screen.dart"
   },
   "msge9691076": "Empty Folder",
-  "@msg17093362": {
-    "description": "ui\\screens\\directory_screen.dart"
-  },
-  "msg17093362": "Cancel Operation",
   "@msg681c0f39": {
     "description": "ui\\screens\\directory_screen.dart"
   },
@@ -1071,18 +662,6 @@
   "@ui_share": {
     "description": "ui\\screens\\document_viewer_screen.dart"
   },
-  "@ftp1": {
-    "description": "ui\\screens\\ftp_server_screen.dart"
-  },
-  "ftp1": "FTP server stopped successfully",
-  "@ftpe": {
-    "type": "text"
-  },
-  "ftpe": "Error starting FTP server: {e}",
-  "@msg5c202e56": {
-    "description": "ui\\screens\\ftp_server_screen.dart"
-  },
-  "msg5c202e56": "Please stop the server before changing configuration",
   "@msgfca29cb3": {
     "description": "ui\\screens\\ftp_server_screen.dart"
   },
@@ -1107,22 +686,10 @@
     "description": "ui\\screens\\ftp_server_screen.dart"
   },
   "msg5ab96a6d": "Please stop the server before editing settings",
-  "@msgc400f106": {
-    "description": "ui\\screens\\ftp_server_screen.dart"
-  },
-  "msgc400f106": "Change Directory",
-  "@msgb5eb59fc": {
-    "description": "ui\\screens\\ftp_server_screen.dart"
-  },
-  "msgb5eb59fc": "Set User",
   "@msg70c53afb": {
     "description": "ui\\screens\\ftp_server_screen.dart"
   },
   "msg70c53afb": "Anonymous Access",
-  "@msg8e2021aa": {
-    "description": "ui\\screens\\ftp_server_screen.dart"
-  },
-  "msg8e2021aa": "Create Shortcut",
   "@msgd70e9bdf": {
     "description": "ui\\screens\\ftp_server_screen.dart"
   },
@@ -1175,22 +742,10 @@
     "description": "ui\\screens\\home_screen.dart"
   },
   "msg05cea075": "Press again to exit app",
-  "@msg7498c202": {
-    "description": "ui\\screens\\home_screen.dart"
-  },
-  "msg7498c202": "Exit App",
-  "@msg03247b17": {
-    "description": "ui\\screens\\home_screen.dart"
-  },
-  "msg03247b17": "Are you sure you want to exit? Press back again or tap exit to close the app.",
   "@msg354c1c9a": {
     "description": "ui\\screens\\home_screen.dart"
   },
   "msg354c1c9a": "Refresh Dashboard",
-  "@msg19021d08": {
-    "description": "ui\\screens\\home_screen.dart"
-  },
-  "msg19021d08": "Custom Quick Categories",
   "@html": {
     "description": "ui\\screens\\html_viewer_screen.dart"
   },
@@ -1255,10 +810,6 @@
   "@prop_created": {
     "description": "Creation time of the file or folder"
   },
-  "@msg5bab3781": {
-    "description": "ui\\screens\\media_category_screen.dart"
-  },
-  "msg5bab3781": "Media Info",
   "@msg880a18f3": {
     "description": "ui\\screens\\media_category_screen.dart"
   },
@@ -1267,14 +818,6 @@
     "description": "ui\\screens\\media_category_screen.dart"
   },
   "msgea9ecb93": "Total Size",
-  "@msg5556baa3": {
-    "description": "ui\\screens\\media_category_screen.dart"
-  },
-  "msg5556baa3": "Long press to open with...",
-  "@msg631cd220": {
-    "description": "ui\\screens\\media_category_screen.dart"
-  },
-  "msg631cd220": "Confirm Delete",
   "@name": {
     "type": "text"
   },
@@ -1371,10 +914,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "windows1": "Show editable Windows Explorer-style address bar at top of file list",
-  "@msg74e86197": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg74e86197": "Open image/video shortcuts directly in folder (gallery) preferred view",
   "@msga1fbf3c6": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1447,18 +986,10 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msge34c23ff": "Top",
-  "@msg3341e3ed": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg3341e3ed": "Navigation bar displayed at the top of the page",
   "@msg8c414b06": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msg8c414b06": "Bottom",
-  "@msg5d2c8e7f": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg5d2c8e7f": "Navigation bar displayed at the bottom of the page",
   "@msg9b7639ac": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1475,10 +1006,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msg1eda8a50": "Allow file names to wrap to 3 lines instead of truncating",
-  "@msgc7196afd": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgc7196afd": "Hide three-dot menu button next to folders and files",
   "@msgad54815d": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1511,10 +1038,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msg64db4c2d": "Folder Icon Style",
-  "@msgece44aa5": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgece44aa5": "App Drawer Button Style",
   "@amoled1": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1539,46 +1062,10 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msgead3e5c5": "Search settings...",
-  "@msg2590095f": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg2590095f": "Settings Categories",
   "@msgfdae44c3": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msgfdae44c3": "General & Behavior",
-  "@msgeae34685": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgeae34685": "Default screen, navigation controls and shortcuts",
-  "@msg91b228b8": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg91b228b8": "Theme, app icon, folder style and typography",
-  "@msgad6e8bb8": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgad6e8bb8": "File Browser Options",
-  "@msg8ddc4963": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg8ddc4963": "Address bar, hidden files, tabs and drag-and-drop",
-  "@msg45db4e2a": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg45db4e2a": "Folder size, count and time/date format",
-  "@msg09ca4d86": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg09ca4d86": "Default gallery view and thumbnail preview",
-  "@msgeb3693fb": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgeb3693fb": "Open actions and default viewer configuration",
-  "@msg3a6a39ae": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg3a6a39ae": "Recycle bin toggle and auto-delete duration",
   "@msg9edfaff3": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1623,10 +1110,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msga4333788": "Media & Default Actions",
-  "@msg20c87c8e": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg20c87c8e": "Default Gallery Preferred View",
   "@msg72b1f919": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1643,22 +1126,10 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msg2c3c5a35": "Icon Shape",
-  "@msg267fcd86": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg267fcd86": "Every 3 days",
-  "@msg9104c0c5": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg9104c0c5": "Every 2 weeks",
   "@days": {
     "type": "text"
   },
   "days": "Every {days} days",
-  "@msg673ad9d4": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg673ad9d4": "Remote server cache cleared",
   "@msgd9f142c4": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1735,58 +1206,10 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "z3nf1134": "Broken Line Outline",
-  "@vuesax": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "vuesax": "Category Grid / Vuesax Grid",
-  "@msg5dc988f4": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg5dc988f4": "Hamburger Menu / Classic Menu",
-  "@msgd06ba04f": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgd06ba04f": "M3 Expressive 1",
-  "@msg5090469e": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg5090469e": "M3 Expressive 2",
   "@d": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "d": "M3 Expressive 3",
-  "@msg67836b24": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg67836b24": "Minimalist",
-  "@msgf08c8dc4": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgf08c8dc4": "Glassmorphism",
-  "msgdesign6": "Cyberpunk",
-  "@msgdesign6": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgdesign7": "Neumorphism",
-  "@msgdesign7": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgdesign8": "Classic 2",
-  "@msgdesign8": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgdesign9": "Classic 3",
-  "@msgdesign9": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgdesign10": "User Design 1",
-  "@msgdesign10": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgdesign11": "User Design 2",
-  "@msgdesign11": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
   "@msg7372dc9f": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1863,10 +1286,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "msg732630c1": "Choose Folder Icon Style",
-  "@msgf9224d98": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgf9224d98": "Choose Drawer Button Style",
   "@msgc337ecfa": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
@@ -1879,10 +1298,6 @@
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "logo": "Choose a custom logo for the app launcher icon. Note some launchers may take a few seconds to update.",
-  "@msg64a6476a": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msg64a6476a": "Default Logo",
   "app_icon_classic2": "Classic 2",
   "@app_icon_classic2": {
     "description": "ui\\screens\\more_settings_screen.dart"
@@ -1959,18 +1374,10 @@
     "type": "text"
   },
   "title": "App icon switched to {title}",
-  "@msgad76161f": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgad76161f": "Choose Custom Icon",
   "@pngjpgwebp": {
     "description": "ui\\screens\\more_settings_screen.dart"
   },
   "pngjpgwebp": "Please select image file (PNG/JPG/WEBP)",
-  "@msgb06c5c34": {
-    "description": "ui\\screens\\more_settings_screen.dart"
-  },
-  "msgb06c5c34": "Custom icon applied",
   "@e12": {
     "type": "text"
   },
@@ -2091,10 +1498,6 @@
   "@name1": {
     "type": "text"
   },
-  "@connectedtype": {
-    "type": "text"
-  },
-  "connectedtype": "\"{name}\" connected successfully!",
   "@msgdf434415": {
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
@@ -2127,10 +1530,6 @@
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
   "msg69e3963c": "Please enter server address/hostname",
-  "@msgce1ec2ce": {
-    "description": "ui\\screens\\network_connection_wizard_screen.dart"
-  },
-  "msgce1ec2ce": "Remote Connection",
   "@msg25557d1f": {
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
@@ -2147,18 +1546,10 @@
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
   "androidsd": "Android Storage Access Framework (SD Card / External Storage)",
-  "@msg8486035b": {
-    "description": "ui\\screens\\network_connection_wizard_screen.dart"
-  },
-  "msg8486035b": "Choose Network Service",
   "@nasz3nf113": {
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
   "nasz3nf113": "Mount remote server or NAS share as dynamic drive in Z3nF113 storage list.",
-  "@selectedtype": {
-    "type": "text"
-  },
-  "selectedtype": "{_selectedType} Settings",
   "@msg5c808d9a": {
     "description": "ui\\screens\\network_connection_wizard_screen.dart"
   },
@@ -2195,14 +1586,6 @@
     "type": "text"
   },
   "selectedtype1": "Please wait, we are establishing a reliable connection to the {_selectedType} server.",
-  "@e14": {
-    "type": "text"
-  },
-  "e14": "Error restoring item: {e}",
-  "@e15": {
-    "type": "text"
-  },
-  "e15": "Error deleting item: {e}",
   "@msg62187f1b": {
     "description": "ui\\screens\\recycle_bin_screen.dart"
   },
@@ -2231,118 +1614,22 @@
     "description": "ui\\screens\\recycle_bin_screen.dart"
   },
   "msg4c478216": "Original Location",
-  "@msgc44a57b6": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msgc44a57b6": "Downloading text...",
-  "@msgd6d8292d": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msgd6d8292d": "Buffering media...",
-  "@e16": {
-    "type": "text"
-  },
-  "e16": "Download failed: {e}",
-  "@msg66d723c5": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg66d723c5": "Buffer timeout, please check network connection",
-  "@msg53082c55": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg53082c55": "Cannot paste to same location",
   "@msg108feeed": {
     "description": "ui\\screens\\remote_explorer_screen.dart"
   },
   "msg108feeed": "Copying...",
-  "@msg2d4b44ec": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg2d4b44ec": "Items pasted successfully",
-  "@filenamee": {
-    "type": "text"
-  },
-  "filenamee": "Upload \"{fileName}\" failed: {e}",
-  "@newname": {
-    "type": "text"
-  },
-  "newname": "Renamed to \"{newName}\"",
-  "@msg4b342999": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg4b342999": "Delete Item",
   "@e17": {
     "type": "text"
   },
   "e17": "Delete failed: {e}",
-  "@msg79d7fef7": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg79d7fef7": "New Remote Folder",
   "@msga98473f2": {
     "description": "ui\\screens\\remote_explorer_screen.dart"
   },
   "msga98473f2": "Folder Name",
-  "@e18": {
-    "type": "text"
-  },
-  "e18": "Failed to create folder: {e}",
-  "@msg5ca05a9b": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg5ca05a9b": "Remote Directory",
-  "@msga636c09d": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msga636c09d": "Copy to Local Device",
-  "@msga4c461a4": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msga4c461a4": "Download file to local clipboard",
-  "@msg425502fa": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg425502fa": "Download and delete from server",
   "@msgc2b9f4b9": {
     "description": "ui\\screens\\remote_explorer_screen.dart"
   },
   "msgc2b9f4b9": "Root Directory",
-  "@msg2f7cd487": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg2f7cd487": "Upload local clipboard to server",
-  "@msg905c34fa": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg905c34fa": "Paste Remote Clipboard",
-  "@msg8439c155": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg8439c155": "Connection disconnected",
-  "@msgda43df27": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msgda43df27": "Retry Connection",
-  "@msga21f6ab1": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msga21f6ab1": "Empty Directory",
-  "@msge1c538b8": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msge1c538b8": "Upload clipboard content here",
-  "@e19": {
-    "type": "text"
-  },
-  "e19": "Download failed: {e}",
-  "@msg50eaf94d": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msg50eaf94d": "Delete Confirmation",
-  "@msgcb0da17b": {
-    "description": "ui\\screens\\remote_explorer_screen.dart"
-  },
-  "msgcb0da17b": "Deleting...",
   "@msg4805c385": {
     "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
   },
@@ -2351,14 +1638,6 @@
     "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
   },
   "msg93bc1f09": "Refresh List",
-  "@msg32e490fe": {
-    "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
-  },
-  "msg32e490fe": "Installed User Apps",
-  "@apk2": {
-    "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
-  },
-  "apk2": "Backed-up APKs",
   "@msg8936ded6": {
     "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
   },
@@ -2375,14 +1654,6 @@
     "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
   },
   "msg9ad67f11": "Sort by Backup Date",
-  "@msgb0681bd4": {
-    "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
-  },
-  "msgb0681bd4": "Precise Storage Calculation",
-  "@msg34cd846c": {
-    "description": "ui\\screens\\storage_analyzer\\app_manager_screen.dart"
-  },
-  "msg34cd846c": "Grant Usage Access Permission",
   "@msga22ddaae": {
     "description": "ui\\screens\\storage_analyzer\\storage_analyzer_screen.dart"
   },
@@ -2411,10 +1682,6 @@
     "description": "ui\\screens\\storage_analyzer\\storage_analyzer_screen.dart"
   },
   "msgc2d3e4f5": "Reading system memory...",
-  "@msgd3e4f5a6": {
-    "description": "ui\\screens\\storage_analyzer\\storage_analyzer_screen.dart"
-  },
-  "msgd3e4f5a6": "Calculating app storage...",
   "@msge4f5a6b7": {
     "description": "ui\\screens\\storage_analyzer\\storage_analyzer_screen.dart"
   },
@@ -2496,14 +1763,6 @@
     "description": "ui\\screens\\storage_analyzer\\widgets\\app_batch_action_bar.dart"
   },
   "msgeb3d7d70": "Uninstall App",
-  "@msg6eb319a1": {
-    "description": "ui\\screens\\storage_analyzer\\widgets\\app_batch_action_bar.dart"
-  },
-  "msg6eb319a1": "Backing up selected app...",
-  "@msg7fbfdce6": {
-    "description": "ui\\screens\\storage_analyzer\\widgets\\app_list_tab.dart"
-  },
-  "msg7fbfdce6": "No apps found",
   "@msg753cdb55": {
     "description": "ui\\screens\\storage_analyzer\\widgets\\app_options_sheet.dart"
   },
@@ -2605,58 +1864,22 @@
     "description": "ui\\screens\\text_editor_screen.dart"
   },
   "msg4ecba8f6": "Tab",
-  "@e21": {
-    "type": "text"
-  },
-  "e21": "Error loading vault: {e}",
-  "@msg4828116a": {
-    "description": "ui\\screens\\vault_explorer_screen.dart"
-  },
-  "msg4828116a": "Hidden Files",
-  "@msg3bf31dfe": {
-    "description": "ui\\screens\\vault_lock_screen.dart"
-  },
-  "msg3bf31dfe": "Enter password to unlock",
   "@pin": {
     "description": "ui\\screens\\vault_lock_screen.dart"
   },
   "pin": "Enter PIN to unlock wallet",
-  "@pin1": {
-    "description": "ui\\screens\\vault_lock_screen.dart"
-  },
-  "pin1": "Set your 4-digit wallet PIN",
-  "@pin2": {
-    "description": "ui\\screens\\vault_lock_screen.dart"
-  },
-  "pin2": "Confirm your 4-digit PIN",
   "@msgbb590f19": {
     "description": "ui\\screens\\vault_lock_screen.dart"
   },
   "msgbb590f19": "Private Vault",
-  "@msgaa43fa46": {
-    "description": "ui\\screens\\vault_lock_screen.dart"
-  },
-  "msgaa43fa46": "Clear All",
   "@msgc16eed0e": {
     "description": "ui\\screens\\video_player\\video_controls_overlay.dart"
   },
   "msgc16eed0e": "Playback Speed",
-  "@msg8f106217": {
-    "description": "ui\\screens\\video_player\\video_controls_overlay.dart"
-  },
-  "msg8f106217": "Lock Controls",
   "@msg1f41f25d": {
     "description": "ui\\screens\\video_player\\video_controls_overlay.dart"
   },
   "msg1f41f25d": "Repeat Mode",
-  "@msg4d2abc8c": {
-    "description": "ui\\screens\\video_player\\video_controls_overlay.dart"
-  },
-  "msg4d2abc8c": "Media path copied to clipboard.",
-  "@http1": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "http1": "Local HTTP share server stopped.",
   "@msg2904d894": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
@@ -2701,34 +1924,18 @@
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "msg2c146598": "Internet cloud tunnel online! Temporary link activated.",
-  "@msg4a5d26f4": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msg4a5d26f4": "Link copied to clipboard!",
   "@type": {
     "type": "text"
   },
   "type": "Scan with another device to open {type} immediately.",
-  "@msgc8390d74": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msgc8390d74": "Web Share Center",
   "@msg5345cdce": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "msg5345cdce": "Internet Share Link",
-  "@http2": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "http2": "HTTP Local Share Server",
   "@wifi": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "wifi": "Allow other devices on the same Wi-Fi to access, view and stream your files via web browser.",
-  "@msg73c512df": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msg73c512df": "Server online and streaming",
   "@url1": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
@@ -2737,14 +1944,6 @@
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "msg22b03c02": "QR Code",
-  "@sharedir": {
-    "type": "text"
-  },
-  "sharedir": "Share Directory: {shareDir}",
-  "@msge6a29aa4": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msge6a29aa4": "Server idle",
   "@wifi1": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
@@ -2765,18 +1964,10 @@
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "msg879058ce": "Copy Link",
-  "@msg7ed199f8": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msg7ed199f8": "Connected Browser Clients",
   "@msgb77e4adf": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
   "msgb77e4adf": "Waiting for incoming internet downloads...",
-  "@msga61778bc": {
-    "description": "ui\\screens\\web_sharing_screen.dart"
-  },
-  "msga61778bc": "Internet sharing not activated",
   "@msga3c80551": {
     "description": "ui\\screens\\web_sharing_screen.dart"
   },
@@ -2835,14 +2026,6 @@
     "description": "ui\\widgets\\batch_rename_dialog.dart"
   },
   "de": "Extension with dot ({de})",
-  "@e22": {
-    "description": "ui\\widgets\\batch_rename_dialog.dart"
-  },
-  "e22": "Extension without dot ({e})",
-  "@n1": {
-    "description": "ui\\widgets\\batch_rename_dialog.dart"
-  },
-  "n1": "Full filename with extension ({N})",
   "@msg0e9dc63a": {
     "description": "ui\\widgets\\batch_rename_dialog.dart"
   },
@@ -2875,10 +2058,6 @@
     "description": "ui\\widgets\\batch_rename_dialog.dart"
   },
   "msg92642e0e": "Back to Edit",
-  "@msgde88d67a": {
-    "description": "ui\\widgets\\conflict_dialog.dart"
-  },
-  "msgde88d67a": "File Already Exists",
   "@msge59e35b5": {
     "description": "ui\\widgets\\conflict_dialog.dart"
   },
@@ -2919,30 +2098,10 @@
     "description": "ui\\widgets\\directory_tab_bar.dart"
   },
   "msg4e9c344a": "Duplicate Tab",
-  "@msg7716532d": {
-    "description": "ui\\widgets\\directory_tab_bar.dart"
-  },
-  "msg7716532d": "Close Other Tabs",
-  "@msgd78603eb": {
-    "description": "ui\\widgets\\directory_tab_bar.dart"
-  },
-  "msgd78603eb": "Double-tap to Close Tab",
   "@selectedcount": {
     "type": "text"
   },
   "selectedcount": "{selectedCount} items",
-  "@e23": {
-    "type": "text"
-  },
-  "e23": "Failed to create archive: {e}",
-  "@msgc4d7eece": {
-    "description": "ui\\widgets\\extract_archive_dialog.dart"
-  },
-  "msgc4d7eece": "Extract Archive",
-  "@msgf15821d0": {
-    "description": "ui\\widgets\\extract_archive_dialog.dart"
-  },
-  "msgf15821d0": "Extract to Folder",
   "@msgff69affd": {
     "description": "ui\\widgets\\extract_archive_dialog.dart"
   },
@@ -2950,51 +2109,7 @@
   "@msg_extract_to": {
     "description": "Extract archive dialog title"
   },
-  "ui_current_directory": "Current Directory",
-  "@ui_current_directory": {
-    "description": "Extract to current directory checkbox"
-  },
-  "ui_custom_directory": "Custom Directory",
-  "@ui_custom_directory": {
-    "description": "Extract to custom directory checkbox"
-  },
   "msgff69affd": "Password (if encrypted)",
-  "@msg67eda5e6": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "msg67eda5e6": "All Files",
-  "@msg8b2fcb31": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "msg8b2fcb31": "Show all files and folders in this directory",
-  "@pdfword": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "pdfword": "PDF, Word docs, spreadsheets, text and e-books",
-  "@jpegpngwebp": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "jpegpngwebp": "JPEG, PNG, WebP and raw photo formats",
-  "@mp3wavaac": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "mp3wavaac": "MP3, WAV, AAC and high-fidelity audio",
-  "@mp4mkvwebm": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "mp4mkvwebm": "MP4, MKV, WebM and high-resolution video clips",
-  "@zip7zrar": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "zip7zrar": "ZIP, 7Z, RAR and other compressed files",
-  "@msg6d3e48cc": {
-    "description": "ui\\widgets\\file_filter_bottom_sheet.dart"
-  },
-  "msg6d3e48cc": "Choose a category to show only matching files",
-  "@e24": {
-    "type": "text"
-  },
-  "e24": "Remote thumbnail load failed: {e}",
   "@msg32a1bd25": {
     "description": "ui\\widgets\\file_item.dart"
   },
@@ -3007,42 +2122,14 @@
     "description": "ui\\widgets\\file_operation_progress_dialog.dart"
   },
   "msg9d69d7a0": "Moving files...",
-  "@ui_transferring_files": {
-    "description": "ui\\widgets\\file_operation_progress_dialog.dart"
-  },
-  "ui_transferring_files": "Transferring files",
   "@ui_time_remaining": {
     "description": "ui\\widgets\\file_operation_progress_dialog.dart"
   },
   "ui_time_remaining": "remaining",
-  "@z3nf1136": {
-    "description": "ui\\widgets\\open_with_sheet.dart"
-  },
-  "z3nf1136": "Z3nF113 Custom Native Experience",
-  "built_in_z3nf113_viewer": "Built-in Z3nF113 Viewer",
-  "@built_in_z3nf113_viewer": {
-    "description": "ui\\widgets\\open_with_sheet.dart"
-  },
-  "@msg42be43e6": {
-    "description": "ui\\widgets\\open_with_sheet.dart"
-  },
-  "msg42be43e6": "System External App",
-  "@msgd1fca831": {
-    "description": "ui\\widgets\\open_with_sheet.dart"
-  },
-  "msgd1fca831": "Open with third-party app on device",
   "@msgdb75b769": {
     "description": "ui\\widgets\\open_with_sheet.dart"
   },
   "msgdb75b769": "Just Once",
-  "@msg959429a5": {
-    "description": "ui\\widgets\\premium_storage_overview.dart"
-  },
-  "msg959429a5": "Browse Device Files",
-  "@msgc31116e3": {
-    "description": "ui\\widgets\\quick_categories_grid.dart"
-  },
-  "msgc31116e3": "Add New Connection",
   "@msgf1d4ff50": {
     "description": "ui\\widgets\\quick_categories_grid.dart"
   },
@@ -3059,10 +2146,6 @@
     "description": "ui\\widgets\\quick_categories_grid.dart"
   },
   "msg944d5ecd": "Add Folder/File Shortcut",
-  "@msg4f356348": {
-    "description": "ui\\widgets\\quick_categories_grid.dart"
-  },
-  "msg4f356348": "Custom Path",
   "@msg94733bec": {
     "description": "ui\\widgets\\quick_categories_grid.dart"
   },
@@ -3079,14 +2162,6 @@
     "description": "ui\\widgets\\quick_categories_grid.dart"
   },
   "msg4bb81f99": "No custom paths added.",
-  "@msgf544c399": {
-    "description": "ui\\widgets\\recent_files_section.dart"
-  },
-  "msgf544c399": "October",
-  "@msgc0615eb3": {
-    "description": "ui\\widgets\\recent_files_section.dart"
-  },
-  "msgc0615eb3": "December",
   "@msg54355dd8": {
     "description": "ui\\widgets\\recent_files_section.dart"
   },
@@ -3107,22 +2182,10 @@
     "description": "ui\\widgets\\restricted_folder_banner.dart"
   },
   "shizukuroot": "Grant Shizuku Access (No Root Required)",
-  "@selectedcount1": {
-    "type": "text"
-  },
-  "selectedcount1": "{selectedCount} items selected",
-  "@selectedcount2": {
-    "type": "text"
-  },
-  "selectedcount2": "Are you sure you want to delete {selectedCount} items? This action cannot be undone.",
   "@msga9b87614": {
     "description": "ui\\widgets\\selection_action_bar.dart"
   },
   "msga9b87614": "Unpinned selected items",
-  "@msg84e4fac9": {
-    "description": "ui\\widgets\\selection_action_bar.dart"
-  },
-  "msg84e4fac9": "Unpin",
   "@msg3be9abab": {
     "description": "ui\\widgets\\selection_action_bar.dart"
   },
@@ -3135,50 +2198,10 @@
     "type": "text"
   },
   "label1": "Copied {label} to clipboard",
-  "@selectedcount3": {
-    "type": "text"
-  },
-  "selectedcount3": "{selectedCount} items selected",
-  "@msg8b73264b": {
-    "description": "ui\\widgets\\selection_context_bottom_sheet.dart"
-  },
-  "msg8b73264b": "Files (long press to choose open with)",
-  "@msgc5c0646c": {
-    "description": "ui\\widgets\\selection_context_bottom_sheet.dart"
-  },
-  "msgc5c0646c": "Copy Selected",
-  "@msg8e6d4604": {
-    "description": "ui\\widgets\\selection_context_bottom_sheet.dart"
-  },
-  "msg8e6d4604": "Cut Selected",
-  "@msg1058354c": {
-    "description": "ui\\widgets\\selection_context_bottom_sheet.dart"
-  },
-  "msg1058354c": "Properties & Info",
-  "@usedstoragestr": {
-    "type": "text"
-  },
-  "usedstoragestr": "Used {usedStorageStr}",
-  "@freestoragestr": {
-    "type": "text"
-  },
-  "freestoragestr": "{freeStorageStr} available",
-  "@msgc823e21b": {
-    "description": "ui\\widgets\\tab_options_sheet.dart"
-  },
-  "msgc823e21b": "Unpin Tab",
-  "@msg7d6c1284": {
-    "description": "ui\\widgets\\z3nf113_address_bar.dart"
-  },
-  "msg7d6c1284": "No matching directories or files found",
   "@path": {
     "type": "text"
   },
   "path": "Path does not exist: {path}",
-  "@msg6cbbf7d9": {
-    "description": "ui\\widgets\\z3nf113_address_bar.dart"
-  },
-  "msg6cbbf7d9": "Enter absolute path...",
   "@msgf13fc21c": {
     "description": "ui\\widgets\\z3nf113_drawer.dart"
   },
@@ -3191,39 +2214,14 @@
     "description": "ui\\widgets\\z3nf113_drawer.dart"
   },
   "msg8755e992": "Light Mode",
-  "@msg1cf6fcd3": {
-    "description": "ui\\widgets\\z3nf113_drawer.dart"
-  },
-  "msg1cf6fcd3": "More Settings",
   "@msgeef7e30c": {
     "description": "ui\\widgets\\z3nf113_drawer.dart"
   },
   "msgeef7e30c": "Premium Media Suite",
-  "msg2ad64aa7": "Cannot open link: {urlString}",
   "msg30d17f96": "Key Highlights",
   "msgaba638c4": "Vault Security",
   "msgd309e9ea": "Server Center",
-  "msg4a5f936c": "Contact & Share",
-  "msg4d48a010": "Z3nF113 - Beautiful File Manager",
-  "msg1f4c0192": "Buy the author a coffee",
-  "msg2eceaa85": "Tip the Author",
   "msg305734ce": "Changelog",
-  "msg1c80891a": "Added remote file thumbnail preview in browse page",
-  "msg212f8f9e": "Fixed remote file cannot open/play issue",
-  "msgd0cf310e": "Optimized unified remote file cache directory management",
-  "msg072f2022": "Single-finger swipe changed to two-finger swipe (to avoid accidental back gesture)",
-  "msg66517dc4": "Font option titles fully localized",
-  "msgacad92c8": "Removed 'Prevent left back gesture from opening drawer' feature",
-  "msg09d0e1b6": "Fixed: alternate icon switch not working",
-  "msg2d1872c8": "Text editor menu fully localized",
-  "msg2e35eef7": "Dual-panel File Browser",
-  "msge96aa2cd": "Built-in Media Player",
-  "msg49a6c41e": "App Icon Switch (multiple styles available)",
-  "msg4d82be7c": "Next Version Update Plan",
-  "msg2c8957dd": "Known Issues",
-  "msg11cb01fc": "Remote server video playback while caching",
-  "msg60a4d643": "Custom icon won't change desktop icon after upload (will be improved next version)",
-  "msg9e68ea42": "Save failed, please try again",
   "cat_images": "Images",
   "cat_videos": "Videos",
   "cat_audios": "Audio",
@@ -3235,10 +2233,7 @@
   "cat_apps": "Apps",
   "cat_settings": "Settings",
   "cat_storage": "Space",
-  "cat_service": "Service",
   "cat_manage": "Manage",
-  "cat_config": "Config",
-  "cat_analyze": "Analyze",
   "cat_clean": "Clean",
   "@cat_clean": {
     "description": "ui/screens/storage_analyzer/storage_analyzer_screen.dart"
@@ -3300,10 +2295,6 @@
     "description": "Vault shortcut category label"
   },
   "cat_vault": "Vault",
-  "@cat_vault_desc": {
-    "description": "Vault shortcut category description"
-  },
-  "cat_vault_desc": "Secure Storage",
   "cat_quick_categories": "Categories",
   "ui_nav": "Local",
   "e25": "Rename failed: {e}",
@@ -3371,31 +2362,6 @@
     "description": "ui\\screens\\video_player\\video_controls_overlay.dart",
     "type": "text"
   },
-  "pin_tab": "Pin tab",
-  "@pin_tab": {
-    "description": "ui\\widgets\\tab_options_sheet.dart",
-    "type": "text"
-  },
-  "paste_here_count": "Paste here ({count})",
-  "@paste_here_count": {
-    "description": "ui\\screens\\archive_viewer_screen.dart",
-    "type": "text"
-  },
-  "items_copied_to_clipboard": "Copied {count} items to clipboard ✓",
-  "@items_copied_to_clipboard": {
-    "description": "ui\\screens\\archive_viewer_screen.dart",
-    "type": "text"
-  },
-  "preview_image_failed": "Failed to preview image: {e}",
-  "@preview_image_failed": {
-    "description": "ui\\screens\\archive_viewer_screen.dart",
-    "type": "text"
-  },
-  "delete_items_failed": "Failed to delete items",
-  "@delete_items_failed": {
-    "description": "ui\\screens\\archive_viewer_screen.dart",
-    "type": "text"
-  },
   "restricted_dir_unauthorized": "Cannot access the selected restricted-directory files. Please make sure Android/data access is authorized.",
   "@restricted_dir_unauthorized": {
     "description": "providers\\file_manager_provider.dart",
@@ -3451,50 +2417,10 @@
   "ui_restore_passphrase_title": "Enter backup passphrase",
   "ui_restore_passphrase_hint": "This backup contains encrypted sensitive data. Enter the passphrase to restore it; skipping means you must reconfigure passwords manually after restore.",
   "ui_backup_passphrase_wrong": "Wrong passphrase, try again",
-  "ui_restore_secrets_skipped": "Sensitive data was not restored; passwords must be reconfigured manually",
   "ui_restore_passphrase_required": "Restore cancelled: this backup is encrypted and requires the correct passphrase to restore.",
-  "update_err_network": "Can't reach the server. Check your network and try again.",
-  "update_err_timeout": "Connection timed out. Check your network or proxy and try again.",
-  "update_err_rate_limit": "GitHub rate limit reached. Please try again later.",
-  "update_err_http": "Server returned an error (HTTP {code})",
-  "@update_err_http": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "update_err_malformed": "Unexpected response from the server. Please try again later.",
-  "update_err_version_unknown": "Can't read the current version. Restart the app and try again.",
-  "update_remote_version": "Latest: {version}",
-  "@update_remote_version": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "update_checked_at": "Checked at {time}",
-  "@update_checked_at": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "update_degraded_hint": "Fell back to web check — in-app download unavailable",
-  "update_source_label": "Update source",
-  "update_source_default": "GitHub official",
-  "update_source_custom": "Custom source",
-  "update_source_dialog_title": "Custom update source",
-  "update_source_dialog_desc": "Leave empty to use the official GitHub API. You can enter a mirror or your own endpoint that returns JSON in the same structure; REPO in the URL stands for the repository path.",
-  "update_source_hint": "https://example.com/…/releases/latest",
-  "update_source_invalid": "Invalid address — it must start with http:// or https://",
-  "ui_paste_and_clear": "Paste and clear",
   "ui_cut_paste_hint": "Cut = move; clipboard clears after paste",
   "ui_search_in_settings": "Search in settings",
   "ui_search_group_nav": "Navigation",
-  "ui_home": "Home",
   "ui_recycle_bin": "Recycle Bin",
   "ui_dark_mode": "Dark Mode",
   "ui_personalize_settings": "Settings",
@@ -3513,16 +2439,12 @@
   "ui_select_all": "Select All",
   "ui_cancel": "Cancel",
   "ui_confirm": "Confirm",
-  "ui_move_here": "Move Here",
   "ui_properties": "Properties",
-  "ui_info": "Info",
   "ui_open": "Open",
   "ui_close": "Close",
   "ui_more": "More",
   "ui_appearance_theme": "Appearance & Theme",
   "ui_list_layout_style": "List & Layout Style",
-  "ui_media_preferences": "Media Preferences",
-  "ui_file_actions_viewers": "File Actions & Viewers",
   "ui_no_settings_found": "No settings found",
   "ui_show_action_bar": "Show Action Bar",
   "ui_show_remote_cloud_badge": "Show Remote Cloud Badge",
@@ -3538,7 +2460,6 @@
   "ui_hide_action_text": "Hide Action Bar Text Labels",
   "ui_show_media_previews": "Local Media Thumbnails",
   "ui_adaptive_multiline_names": "Adaptive Multi-line File Names",
-  "ui_hide_action_menu_buttons": "Hide Action Menu Buttons",
   "ui_show_action_menu_buttons": "Show Action Menu Buttons",
   "ui_action_menu_subtitle": "Choose display mode for the three-dot menu button. When off, no three-dot button appears beside files and folders.",
   "ui_action_menu_mode_all": "Show in All Modes",
@@ -3624,10 +2545,6 @@
   "@ui_ssh_key_auth": {
     "description": "network_connection_wizard_screen.dart"
   },
-  "ui_private_key_file": "Private Key File",
-  "@ui_private_key_file": {
-    "description": "network_connection_wizard_screen.dart"
-  },
   "ui_passphrase": "Passphrase",
   "@ui_passphrase": {
     "description": "network_connection_wizard_screen.dart"
@@ -3657,27 +2574,9 @@
   "ui_circle": "Circle",
   "ui_1_day_after": "1 day later",
   "ui_no_auto_clean": "No auto clean",
-  "ui_daily": "Daily",
-  "ui_weekly": "Weekly",
-  "ui_monthly": "Monthly",
-  "ui_every_n_days": "Every {days} days",
-  "@ui_every_n_days": {
-    "description": "ui\\screens\\more_settings_screen.dart",
-    "type": "text"
-  },
-  "ui_clear_cache_failed": "Failed to clear cache: {e}",
-  "@ui_clear_cache_failed": {
-    "description": "ui\\screens\\more_settings_screen.dart",
-    "type": "text"
-  },
   "ui_clear_remote_cache": "Clear Remote Cache",
   "ui_view_cache_dir": "View Cache Directory",
   "ui_remote_media_thumbnail": "Remote Media Thumbnails",
-  "ui_auto_clean_remote_cache": "Auto clean remote server cache periodically: {label}",
-  "@ui_auto_clean_remote_cache": {
-    "description": "ui\\screens\\more_settings_screen.dart",
-    "type": "text"
-  },
   "ui_custom_font_with_name": "Custom Font ({name})",
   "@ui_custom_font_with_name": {
     "description": "ui\\screens\\more_settings_screen.dart",
@@ -3713,10 +2612,6 @@
       }
     }
   },
-  "ui_clipboard": "Clipboard",
-  "@ui_clipboard": {
-    "description": "Clipboard panel title"
-  },
   "ui_clear": "Clear",
   "@ui_clear": {
     "description": "directory_screen.dart"
@@ -3731,10 +2626,6 @@
   },
   "ui_create": "Create",
   "@ui_create": {
-    "description": "directory_screen.dart"
-  },
-  "ui_create_new_directory": "Create new directory",
-  "@ui_create_new_directory": {
     "description": "directory_screen.dart"
   },
   "ui_layout_mode": "Layout Mode",
@@ -3795,14 +2686,6 @@
       }
     }
   },
-  "ui_selection_mode": "Selection Mode",
-  "@ui_selection_mode": {
-    "description": "directory_screen.dart"
-  },
-  "ui_storage_and_sd": "Storage & SD Card",
-  "@ui_storage_and_sd": {
-    "description": "directory_screen.dart"
-  },
   "ui_images_only": "Images Only",
   "@ui_images_only": {
     "description": "ui widgets"
@@ -3817,10 +2700,6 @@
   },
   "ui_files": "Files",
   "@ui_files": {
-    "description": "directory_screen.dart"
-  },
-  "ui_delete_file_confirm": "Are you sure you want to delete this file? This action cannot be undone.",
-  "@ui_delete_file_confirm": {
     "description": "directory_screen.dart"
   },
   "ui_done": "Done",
@@ -3855,16 +2734,8 @@
   "@ui_pin_to_top": {
     "description": "ui widgets"
   },
-  "msg_select_all": "Select All",
-  "@msg_select_all": {
-    "description": "selection_context_bottom_sheet.dart"
-  },
   "ui_pinned_selected": "Pinned selected items",
   "@ui_pinned_selected": {
-    "description": "ui widgets"
-  },
-  "ui_filter_by_type": "Filter Files by Type",
-  "@ui_filter_by_type": {
     "description": "ui widgets"
   },
   "ui_default_scan_locations": "Default scan locations:",
@@ -3904,10 +2775,6 @@
   "@ui_close_current_tab": {
     "description": "ui widgets"
   },
-  "ui_close_all_tabs_message": "Close all open tabs? This action cannot be undone.",
-  "@ui_close_all_tabs_message": {
-    "description": "ui widgets"
-  },
   "ui_not_found_title": "No {title} found",
   "@ui_not_found_title": {
     "description": "ui widgets",
@@ -3929,10 +2796,6 @@
   "@ui_show_player_controller": {
     "description": "media_category_screen.dart"
   },
-  "ui_hide_player_controller": "Hide Player Controller",
-  "@ui_hide_player_controller": {
-    "description": "media_category_screen.dart"
-  },
   "ui_scanning_category": "Scanning default folders… Loaded items remain accessible",
   "ui_refresh": "Refresh",
   "@ui_refresh": {
@@ -3948,15 +2811,6 @@
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "ui_permanently_delete_name": "Permanently delete \"{name}\"?",
-  "@ui_permanently_delete_name": {
-    "description": "ui widgets",
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -3978,14 +2832,6 @@
       }
     }
   },
-  "ui_read": "Read",
-  "@ui_read": {
-    "description": "ui widgets"
-  },
-  "ui_write": "Write",
-  "@ui_write": {
-    "description": "ui widgets"
-  },
   "ui_file": "File",
   "@ui_file": {
     "description": "ui widgets"
@@ -3994,7 +2840,6 @@
   "ui_restore_settings": "Start restore",
   "ui_backup_info": "Backup Info",
   "ui_backup_file": "Backup File",
-  "ui_no_backup_file": "No backup file",
   "ui_remote_connection": "Remote Connection",
   "ui_step_n_of_3": "Step {step} / 3",
   "ui_choose_network_service": "Choose Network Service",
@@ -4008,72 +2853,8 @@
   "ui_smb_desc": "Local Area Network & SMB NAS Share",
   "ui_connection_suffix": "Connection",
   "ui_back": "Back",
-  "ui_connect": "Connect",
   "ui_web_share": "Web Share",
   "ui_network": "Remote",
-  "log_i18n_full": "Full internationalization for Chinese/English UI",
-  "log_fix_selection_count": "Fixed file selection count not displaying",
-  "log_fix_remote_title": "Fixed remote connection page title display issue",
-  "log_svg_thumbnail_category": "SVG thumbnails now display in category pages",
-  "log_language_btn_top": "Language switch button moved to top of settings",
-  "log_fix_category_missing": "Fixed some categories not showing in English mode",
-  "log_text_editor": "New text editor features: create new files, save as, undo/redo",
-  "log_text_editor_settings": "Text editor settings persistence (word wrap, line numbers, read-only mode)",
-  "log_10_languages": "Support for 10 languages (Chinese, English, Japanese, Korean, German, French, Spanish, Russian, Arabic)",
-  "log_fix_l10n_hardcode": "Fixed multiple l10n hardcoded text issues",
-  "log_language_scroll": "Optimized language selection dialog with scroll support",
-  "log_remote_media_cache": "Remote media files now open player immediately with background caching progress",
-  "log_remote_to_remote": "Added copy/cut between remote servers",
-  "log_remote_cut_progress": "Fixed remote cut operation progress bar display issue",
-  "log_audio_scan_stable": "Improved audio category scanning stability",
-  "log_extract_dialog_redesign": "Redesigned extract dialog with current/custom directory selection",
-  "log_vault_quick_category": "Added vault shortcut to quick categories (default off)",
-  "log_vault_l10n_fix": "Fixed vault screen hardcoded English text and multi-file freeze",
-  "log_compression_path_fix": "Unified compression paths for three-dot button and long-press menu",
-  "log_compression_progress": "Improved compression progress dialog with multi-stage progress and reliable auto-close",
-  "log_web_share_category": "Web sharing portal now displays files in categorized sections (folders, videos, audio, images, documents, others)",
-  "log_web_share_l10n": "Web sharing portal now supports multi-language display based on app locale",
-  "log_music_lyrics_fullscreen_removed": "Removed lyrics fullscreen panel from music player menu",
-  "log_music_lyrics_centered": "Centered current lyrics display in music player",
-  "log_music_player_button": "Added music player button at top of music category for quick resume",
-  "log_music_remember_progress": "Music player now remembers playback position and resumes automatically",
-  "log_image_icon_redesign": "Redesigned image file icons showing format label (jpg, png, etc.)",
-  "log_doc_icon_redesign": "Redesigned document file icons showing format label",
-  "log_archive_icon_redesign": "Redesigned archive icons showing format label (zip, 7z, rar, etc.)",
-  "log_music_lrc_lyrics": "Added LRC lyrics auto-loading and manual lyrics file selection",
-  "log_remote_copy_paste_fix": "Fixed remote server copy to local showing 0% progress and files not appearing",
-  "log_navbar_position_setting": "Added navigation bar position setting, support top or bottom display",
-  "log_browse_top_area_optimize": "Optimized browse page top area layout when bottom navigation bar is enabled, increasing file list display space",
-  "log_thanks_feedback": "Thanks to the following users for feedback and suggestions: 越界, 猕猴桃, Sir Jagadeesh Chandra Bose, Silence",
-  "log_smb_native_rewrite": "Completely rewrote SMB client using native Android smbj library for real SMB protocol, with automatic share name detection",
-  "log_ftp_sftp_streaming": "Fixed FTP/SFTP streaming playback using raw Socket with independent data connection, supporting progressive caching",
-  "log_remote_l10n_fix": "Fixed hardcoded strings in remote connection page, added l10n keys for SMB protocol description and connection name suffix",
-  "log_image_viewer_menu": "Image viewer top-right menu changed to bottom sheet with 9 action items, black semi-transparent background for visibility",
-  "log_breadcrumb_border": "Added V-shaped complete border to breadcrumb buttons using CustomPaint, ensuring seamless connection and clear boundaries",
-  "log_three_dot_button_position": "Moved file/folder three-dot action buttons to top-right corner of cards to avoid accidental touches during drag",
-  "log_three_dot_button_setting": "Renamed three-dot button setting to 'Show three-dot buttons' with three modes: all/single-window only/dual-window only",
-  "log_category_back_select": "In category multi-select mode, back button now cancels selection instead of exiting the category",
-  "log_desktop_lyric": "Added desktop lyric floating window with permission check, draggable position, and tap to toggle play/pause",
-  "log_notification_panel": "Fixed notification panel not showing playback controls, retained notification on pause, with permission denial prompts",
-  "log_lyric_word_highlight": "Floating lyric supports word-by-word highlighting using SpannableStringBuilder for karaoke effect",
-  "log_floating_window_resize": "Floating lyric window supports long-press to show resize handle, drag to adjust window and text size",
-  "log_background_play_fix": "Fixed music pausing when enabling background play, attach reuses player instance without interruption",
-  "log_category_button_sync": "Fixed category page play button showing stale audio info when background play is off, refreshes on return",
-  "log_build_stability": "Fixed R8 compilation OOM, x86_64/armv7 startup white screen, adjusted Gradle JVM memory and ABI downloads",
-  "log_lyric_scale_animation": "Added scale effect to word-by-word lyric transition animation, fixed sync issues, fixed 300ms transition duration",
-  "log_quick_action_panel": "Redesigned top navigation bar buttons, added quick action page, swipe left on browse page to open quick action panel",
-  "log_favorites": "Added favorites feature, users can bookmark local or remote files/folders to the favorites in quick action panel",
-  "log_drawer_redesign": "Redesigned drawer page, more concise and beautiful, persists all expand/collapse states, more convenient to operate",
-  "log_video_player_rotation": "Video player added clockwise rotation and zoom ratio adjustment",
-  "log_category_reorder": "Optimized category page to support long-press drag-and-drop reordering, added 3/4 column options, now supports renaming category names",
-  "log_compression_fix": "Fixed several archive-related issues",
-  "log_progress_bar_redesign": "Redesigned progress dialog style",
-  "log_dual_pane_status_bar": "Added status bar on top of dual-pane mode, showing active window indicator and clipboard summary",
-  "log_transfer_fixes": "Fixed FTP/SFTP/SMB/WebDAV progress bar not updating, cancel not working, remote list going blank, and missing real-time speed display",
-  "log_drawer_font_consistency": "Fixed \"Settings\" font size to match other drawer entries",
-  "log_landscape_layout": "Optimized file grid layout for tablets and car infotainment systems in landscape mode",
-  "log_progress_i18n": "Added complete multi-language support for the progress dialog",
-  "msg_remember_choice": "Remember this choice for future operations",
   "ui_caching": "Caching, please wait...",
   "ui_username": "Username",
   "ui_anonymous": "Anonymous",
@@ -4086,12 +2867,7 @@
   "ui_http_local_share_server": "HTTP Local Share Server",
   "ui_server_idle": "Server Idle",
   "ui_pick_files_folders": "Select Files and Folders",
-  "ui_secure_storage": "Secure Storage",
-  "ui_protected_total_space": "Protected Total Space",
-  "ui_hidden_files_count": "Hidden Files",
   "ui_search_obfuscated": "Search obfuscated files...",
-  "ui_vault_empty": "Your secure vault is empty",
-  "ui_hide_files": "Hide Files",
   "ui_global_search": "Global Search",
   "ui_all": "All",
   "ui_folders": "Folders",
@@ -4099,9 +2875,6 @@
   "ui_videos": "Videos",
   "ui_audio": "Audio",
   "ui_documents": "Documents",
-  "ui_no_matching_files": "No matching files found",
-  "ui_try_modify_search": "Try modifying your search text to find hidden items.",
-  "ui_vault_empty_desc": "AES-256-GCM encryption keeps your files completely unopenable by the system or other apps, and hides them from the media scanner. Tap the button below to protect them.",
   "ui_copied_n_items": "Copied {count} item(s) to clipboard",
   "ui_cut_n_items": "Cut {count} item(s) to clipboard",
   "ui_copy_tooltip": "Copy",
@@ -4114,12 +2887,9 @@
   "ui_n_selected": "{count} selected ({size})",
   "ui_select_language_title": "Select Language",
   "ui_select_language_desc": "Please select your preferred language",
-  "ui_language_chinese": "中文",
-  "ui_language_english": "English",
   "msgDefaultZoom": "Default Zoom ({fontSize}pt)",
   "msgLockZoom": "Lock Zoom",
   "ui_background": "Background",
-  "ui_overall_progress": "Overall Progress",
   "ui_archive_name": "Archive Name",
   "ui_compression_level": "Compression Level",
   "ui_delete_source_after": "Delete source files after completion",
@@ -4174,40 +2944,6 @@
   "@msg_new_file_name": {
     "description": "Label for new file name input in rename dialog"
   },
-  "@msg_vault_choose_mode": {
-    "description": "Vault protection mode dialog title"
-  },
-  "msg_vault_choose_mode": "Choose Protection Mode",
-  "@msg_vault_mode_desc": {
-    "description": "Vault protection mode dialog description"
-  },
-  "msg_vault_mode_desc": "Choose how to protect the selected files. Secured files are encrypted with AES-256-GCM.",
-  "@ui_secure_import": {
-    "description": "Vault sandbox import button"
-  },
-  "ui_secure_import": "Secure Import (Sandbox)",
-  "@ui_in_place_scramble": {
-    "description": "Vault in-place scramble button"
-  },
-  "ui_in_place_scramble": "In-Place Scramble (Fast)",
-  "@msg_scrambling": {
-    "description": "Vault scrambling progress text"
-  },
-  "msg_scrambling": "Scrambling & Protecting...",
-  "@msg_protected_count": {
-    "description": "Vault protected success message",
-    "placeholders": {
-      "successCount": {}
-    }
-  },
-  "msg_protected_count": "Protected {successCount} items successfully.",
-  "@msg_protect_failed_count": {
-    "description": "Vault protect failed message",
-    "placeholders": {
-      "failCount": {}
-    }
-  },
-  "msg_protect_failed_count": "Failed to lock {failCount} items.",
   "@msg_restored": {
     "description": "Vault restore success message",
     "placeholders": {
@@ -4222,10 +2958,6 @@
     }
   },
   "msg_restore_failed": "Failed to restore file: {error}",
-  "@msg_decrypting": {
-    "description": "Vault decrypting progress text"
-  },
-  "msg_decrypting": "Decrypting securely...",
   "@msg_security_details": {
     "description": "Vault security details dialog title"
   },
@@ -4280,67 +3012,10 @@
     "description": "Vault protection mode label"
   },
   "msg_protection_mode": "Protection Mode",
-  "@msg_in_place_scrambling": {
-    "description": "Vault in-place scrambling mode"
-  },
-  "msg_in_place_scrambling": "In-Place Scrambling",
   "@msg_isolated_move": {
     "description": "Vault isolated move mode"
   },
   "msg_isolated_move": "Isolated Move (Sandbox)",
-  "web_share_search": "Search files & folders...",
-  "web_share_upload": "Upload",
-  "web_share_drop_title": "Drop files here to upload",
-  "web_share_drop_desc": "Your files will be uploaded instantly to this shared folder",
-  "web_share_empty_search": "No items match your search",
-  "web_share_empty_desc": "Check the spelling or try a different search term",
-  "web_share_copy_link": "Copy Link",
-  "web_share_download": "Download",
-  "web_share_uploading": "Uploading {name}...",
-  "@web_share_uploading": {
-    "description": "Upload progress title",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "web_share_upload_success": "Upload completed successfully",
-  "web_share_upload_failed": "Failed to upload {name}",
-  "@web_share_upload_failed": {
-    "description": "Upload failed message",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "web_share_preview_unsupported": "Preview is not supported for this file type",
-  "web_share_preview_download": "Click Download below to save it on your system",
-  "web_share_footer": "Securely sharing and streaming files via Z3nF113",
-  "web_share_parent_dir": "Parent Directory",
-  "web_share_go_up": "Go up one level",
-  "web_share_items_count": "{count} items",
-  "@web_share_items_count": {
-    "description": "Item count display",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "web_share_link_copied": "Link copied to clipboard",
-  "web_share_copy_failed": "Failed to copy link",
-  "web_share_local": "Local Wi-Fi Share",
-  "web_share_internet": "Internet Share",
-  "web_share_category_folders": "Folders",
-  "web_share_category_videos": "Videos",
-  "web_share_category_audio": "Audio",
-  "web_share_category_images": "Images",
-  "web_share_category_documents": "Documents",
-  "web_share_category_others": "Others",
-  "web_share_loading_preview": "Loading preview...",
-  "web_share_preview_error": "Failed to stream document. You can still download it directly.",
   "msg_custom_shortcut": "Custom Icon",
   "msg_add_custom_shortcut": "Add to Home Screen",
   "msg_shortcut_added": "Added to home screen",
@@ -4348,7 +3023,6 @@
   "ui_lyrics_loaded": "Lyrics loaded",
   "ui_lyrics_load_failed": "Cannot parse this lyrics file",
   "ui_select_lyrics_file": "Import local lyrics",
-  "ui_lyrics_menu": "Lyrics menu",
   "lyric_animation_style": "Lyric animation style",
   "lyric_style_classic": "Classic sweep",
   "lyric_style_classic_desc": "Word-by-word sweep, neighbors fade by distance",
@@ -4358,40 +3032,12 @@
   "lyric_style_meteor_desc": "The whole line lights up first, then each sung word drifts down slowly spinning and piles up at the bottom",
   "ui_no_lyrics_found": "No lyrics found",
   "ui_lyrics_auto_load_hint": "Place an .lrc file in the same folder as the audio\n(with the same filename) to auto-load",
-  "ui_lyrics_panel": "Lyrics panel",
-  "ui_show_lyrics": "Show lyrics",
-  "ui_hide_lyrics": "Hide lyrics",
-  "ui_sound_effects_speed": "Sound Effects & Speed",
   "ui_pitch_adjustment": "Pitch adjustment",
   "ui_restore_default": "Restore default",
   "ui_sound_effects": "Sound effects",
   "eq_presets": "EQ Presets",
   "@eq_presets": {
     "description": "Equalizer presets section title"
-  },
-  "eq_custom": "Custom",
-  "@eq_custom": {
-    "description": "Custom equalizer label"
-  },
-  "eq_system": "System Equalizer",
-  "@eq_system": {
-    "description": "Open system equalizer button"
-  },
-  "eq_unavailable": "Equalizer not available on this device",
-  "@eq_unavailable": {
-    "description": "Message when equalizer cannot be initialized"
-  },
-  "eq_open_system": "Open System EQ",
-  "@eq_open_system": {
-    "description": "Button to open system equalizer as fallback"
-  },
-  "eq_system_hint": "The built-in player uses libmpv for audio output. To apply EQ effects, please use the System Equalizer which affects all audio output.",
-  "@eq_system_hint": {
-    "description": "Explanation why system EQ is needed"
-  },
-  "eq_apply_hint": "Select a preset below, then tap \"Open System EQ\" to apply it in the system equalizer.",
-  "@eq_apply_hint": {
-    "description": "Instructions for using system EQ with presets"
   },
   "eq_preset_flat": "Flat",
   "@eq_preset_flat": {
@@ -4414,10 +3060,6 @@
     "description": "EQ preset: jazz (V-shaped curve)"
   },
   "ui_playback_queue": "Playback queue",
-  "ui_repeat_off": "Repeat: Off",
-  "ui_repeat_one": "Repeat: One",
-  "ui_repeat_all": "Repeat: All",
-  "ui_shuffle_on": "Shuffle: On",
   "ui_play_mode_sequential": "Sequential",
   "ui_play_mode_list_loop": "Loop list",
   "ui_play_mode_single_loop": "Loop single",
@@ -4430,9 +3072,6 @@
   "ui_sleep_timer_set": "Sleep timer set for {minutes} minutes.",
   "ui_enter_minutes": "Enter minutes",
   "ui_sleep_timer_end": "Sleep timer ended, playback paused",
-  "ui_close_player": "Close player",
-  "ui_open_player": "Open Player",
-  "ui_now_playing": "Now Playing",
   "ui_resume_playback": "Resume Playback",
   "ui_single": "Single",
   "ui_add_remote_path": "Add Remote Path",
@@ -4727,22 +3366,6 @@
   "@ui_app_restore_install": {
     "description": "Restore / install APK from backup"
   },
-  "ui_app_size_label": "Size:",
-  "@ui_app_size_label": {
-    "description": "Size label in app info header"
-  },
-  "ui_app_installed_label": "Installed:",
-  "@ui_app_installed_label": {
-    "description": "Install date label in app info header"
-  },
-  "ui_app_backup_date_label": "Backup Date:",
-  "@ui_app_backup_date_label": {
-    "description": "Backup date label in backup info header"
-  },
-  "ui_batch_backup_progress": "Backing up selected apps...",
-  "@ui_batch_backup_progress": {
-    "description": "Progress message during batch APK backup"
-  },
   "ui_batch_backup_success": "Successfully backed up {count} app(s) to Z3nF113/Backups/Apps/",
   "@ui_batch_backup_success": {
     "description": "Success message after batch APK backup",
@@ -4861,22 +3484,10 @@
   "@ui_lyrics_searching": {
     "description": "Dialog message shown while searching lyrics online"
   },
-  "ui_lyrics_download_success_enhanced": "Enhanced lyrics downloaded! Word-by-word display is ready.",
-  "@ui_lyrics_download_success_enhanced": {
-    "description": "SnackBar message when enhanced lyrics with word timestamps are downloaded"
-  },
-  "ui_lyrics_download_success": "Lyrics downloaded successfully",
-  "@ui_lyrics_download_success": {
-    "description": "SnackBar message when plain lyrics are downloaded"
-  },
   "ui_lyrics_not_found_online": "No matching lyrics found. Try adjusting the song info and retry.",
   "@ui_lyrics_not_found_online": {
     "description": "SnackBar message when online lyric search returns no results"
   },
-  "@ui_lyric_search_source": {
-    "description": "Setting row title for choosing the preferred online lyric search source"
-  },
-  "ui_lyric_search_source": "Lyric Search Source",
   "@ui_lyric_source_auto": {
     "description": "Auto mode: try preferred source first, then fall back to the others in order"
   },
@@ -4950,9 +3561,6 @@
     "description": "Video player menu item for custom aspect ratio"
   },
   "drawer_tools": "Tools",
-  "open_with_native": "Open with this app",
-  "open_with_external": "Open with external app",
-  "open_once": "Just once",
   "open_always": "Always",
   "video_reset_zoom": "Reset Zoom",
   "gesture_settings": "Gesture Settings",
@@ -4983,14 +3591,6 @@
   "ui_3columns": "3 Columns",
   "ui_4columns": "4 Columns",
   "ui_show_custom_entry": "Custom",
-  "msge8b8e9b3": "Common Features",
-  "@msge8b8e9b3": {
-    "description": "Right side menu header title"
-  },
-  "msg04b7de53": "Quick access to common functions",
-  "@msg04b7de53": {
-    "description": "Right side menu header subtitle"
-  },
   "prop_read": "Read",
   "prop_write": "Write",
   "prop_folder_directory": "Folder / Directory",
@@ -5028,10 +3628,6 @@
         "type": "int"
       }
     }
-  },
-  "prop_calc_hash": "Calculate Hash",
-  "@prop_calc_hash": {
-    "description": "Button to compute file MD5/SHA-256 on demand"
   },
   "prop_md5": "MD5",
   "@prop_md5": {
@@ -5185,10 +3781,6 @@
   "@msg_no_playlist": {
     "description": "Message when no playlist available in video player"
   },
-  "msg_slide_to_unlock": "Slide / Tap to Unlock",
-  "@msg_slide_to_unlock": {
-    "description": "Text on lock button in video player"
-  },
   "msg_seconds_short": "s",
   "@msg_seconds_short": {
     "description": "Short unit for seconds in seek indicator (e.g. 10s)"
@@ -5204,10 +3796,6 @@
   "ui_open_category": "Enable Category",
   "@ui_open_category": {
     "description": "Button to enable a category in quick categories grid context menu"
-  },
-  "msg_custom_scan_paths": "Custom Scan Paths",
-  "@msg_custom_scan_paths": {
-    "description": "Menu item to configure custom scan paths for media categories"
   },
   "notification_web_share_local_title": "Z3nF113 Local Web Share",
   "notification_web_share_internet_title": "Z3nF113 Internet Web Share",
@@ -5225,60 +3813,13 @@
       "port": {}
     }
   },
-  "ui_download_links": "Download Links",
-  "@ui_download_links": {
-    "description": "ui\\screens\\about_screen.dart"
-  },
   "msg_editor_lines": "lines",
   "msg_editor_modified": "Modified",
   "go_to_path": "Go to path",
-  "copy_path": "Copy path",
-  "enter_path_hint": "Enter absolute path...",
-  "breadcrumb_context_title": "Breadcrumb Options",
   "ui_instrumental_track_hint": "This track has no lyrics, enjoy the music.",
   "@ui_instrumental_track_hint": {
     "description": "Hint shown when a track has no lyrics (instrumental)."
   },
-  "@changelog_section_new": {
-    "description": "ui\\screens\u0007bout_screen.dart"
-  },
-  "changelog_section_new": "✨ New Features",
-  "@changelog_section_optimizations": {
-    "description": "ui\\screens\u0007bout_screen.dart"
-  },
-  "changelog_section_optimizations": "🔧 Optimizations",
-  "@changelog_section_fixes": {
-    "description": "ui\\screens\u0007bout_screen.dart"
-  },
-  "changelog_section_fixes": "🐛 Bug Fixes",
-  "@changelog_section_known_issues": {
-    "description": "ui\\screens\u0007bout_screen.dart"
-  },
-  "changelog_section_known_issues": "⚠️ Known Issues",
-  "@changelog_v1127_new_1": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_new_1": "Favorites: added a '+' button to manually add custom paths/names as favorites, grouped by category.",
-  "@changelog_v1127_new_2": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_new_2": "Favorites: favorites items can now be edited (name/path/group); groups support collapse/expand with persistence.",
-  "@changelog_v1127_new_3": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_new_3": "Favorites: all add-to-favorites entry points (three-dot menu / long-press / top '+' button) can now choose a group; long-press a group to rename/delete, long-press an item to edit/delete.",
-  "@changelog_v1127_opt_1": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_opt_1": "Systematically fixed UI lag on Android 15/16 (rendering-layer Impeller fallback avoidance + IO layer + decode-layer, three-dimensional optimization).",
-  "@changelog_v1127_fix_1": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_fix_1": "Fixed the selection mode 'Favorite' action not showing the group picker.",
-  "@changelog_v1127_known_1": {
-    "description": "Changelog entry for v1.1.27"
-  },
-  "changelog_v1127_known_1": "SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.",
   "@batch_rename_title": {
     "description": "ui\\widgets\\batch_rename_dialog.dart"
   },
@@ -5367,20 +3908,8 @@
   "@msg_pdf_detail_tuning": {
     "description": "ui\\screens\\document_viewer_screen.dart"
   },
-  "msg_pdf_large_title": "This PDF is large",
-  "@msg_pdf_large_title": {
-    "description": "ui\\screens\\document_viewer_screen.dart"
-  },
-  "msg_pdf_large_body": "The file is about {size}. The built-in viewer has to parse the whole document and may be flagged as \"not responding\". Opening it with another app is recommended.",
-  "@msg_pdf_large_body": {
-    "description": "ui\\screens\\document_viewer_screen.dart"
-  },
-  "msg_pdf_large_try_inline": "Try the built-in viewer anyway",
   "msg_pdf_large_render_failed": "Built-in rendering unavailable, open with another app",
   "msg_pdf_large_empty": "This PDF has no readable pages",
-  "@msg_pdf_large_try_inline": {
-    "description": "ui\\screens\\document_viewer_screen.dart"
-  },
   "msg_pdf_single_page_scroll": "Single page (swipe page by page)",
   "@msg_pdf_single_page_scroll": {
     "description": "ui\\screens\\document_viewer_screen.dart"
@@ -5405,70 +3934,6 @@
   "@msg_pdf_horizontal": {
     "description": "ui\\screens\\document_viewer_screen.dart"
   },
-  "@changelog_v1125_new_1": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_new_1": "The audio player's lyrics button now cycles through four states, and shuffle is merged into the playback-mode button.",
-  "@changelog_v1125_opt_1": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_opt_1": "Optimized media scan scheduling at startup (concurrency and throttling) to mitigate the app freezing a few seconds after launch on some devices.",
-  "@changelog_v1125_opt_2": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_opt_2": "The \"Network\" category now shows the number of saved servers in real time.",
-  "@changelog_v1125_opt_3": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_opt_3": "Localized the item-count text on category pages and the \"Select Storage Drive\" title.",
-  "@changelog_v1125_fix_1": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_fix_1": "Fixed the \"All files access\" permission prompt not reappearing after clearing app data, which then caused crashes when opening audio files.",
-  "@changelog_v1125_fix_2": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_fix_2": "Fixed the notification media control card not showing on Android 13+ and Android 11 (create the notification channel earlier and branch playback-state logic by system version).",
-  "@changelog_v1125_fix_3": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_fix_3": "Fixed selected items in the category grid view not being deselectable with another tap.",
-  "@changelog_v1125_fix_4": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_fix_4": "Improved SMB / FTP / SFTP remote video streaming stability; fixed the video freezing a few seconds into playback and eventually crashing the app.",
-  "@changelog_v1125_known_1": {
-    "description": "v1.1.25 changelog entry"
-  },
-  "changelog_v1125_known_1": "SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.",
-  "@changelog_v1126_opt_1": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_opt_1": "SMB download acceleration: removed double-buffer prefetch and switched to single-threaded sequential read/write, greatly improving large-file transfer speed.",
-  "@changelog_v1126_opt_2": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_opt_2": "Removed the backup icon set, significantly reducing the app (APK) install size.",
-  "@changelog_v1126_opt_3": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_opt_3": "Polished details: the 'Network' drawer list's three-dot button is now right-aligned, and quick-action page titles wrap automatically.",
-  "@changelog_v1126_fix_1": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_fix_1": "Fixed FTP download speed being wrongly capped at 30-40 MB/s (caused by an overly small write-flush interval).",
-  "@changelog_v1126_fix_2": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_fix_2": "Fixed three remote-client issues (SMB/FTP/SFTP): transfer cancellation, list stuttering, and page refresh.",
-  "@changelog_v1126_fix_3": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_fix_3": "Fixed anomalies caused by leftover openlist references.",
-  "@changelog_v1126_known_1": {
-    "description": "v1.1.26 changelog entry"
-  },
-  "changelog_v1126_known_1": "SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.",
   "ui_select_backup_path": "Custom backup path",
   "@ui_select_backup_path": {
     "description": "Backup & restore settings screen"
@@ -5507,68 +3972,13 @@
   "@ui_restore_restart_message": {
     "description": "Backup & restore settings screen"
   },
-  "ui_restart": "Restart",
-  "@ui_restart": {
-    "description": "Backup & restore settings screen"
-  },
-  "ui_later": "Later",
-  "@ui_later": {
-    "description": "Backup & restore settings screen"
-  },
   "ui_parent_directory": "Parent Directory",
   "@ui_parent_directory": {
     "description": "Backup & restore settings screen"
   },
-  "ui_compress_progress": "Compressing",
-  "@ui_compress_progress": {
-    "description": "Progress dialog title for compression"
-  },
-  "ui_extract_progress": "Extracting",
-  "@ui_extract_progress": {
-    "description": "Progress dialog title for extraction"
-  },
-  "ui_speed": "Speed",
-  "@ui_speed": {
-    "description": "Progress dialog speed label"
-  },
-  "ui_file_size": "File Size",
-  "@ui_file_size": {
-    "description": "Progress dialog file size label"
-  },
-  "changelog_v1128_new_1": "Quick Actions page adds a single/dual-window toggle, synced with Settings → File Browser → Split Screen",
-  "changelog_v1128_new_2": "Sort & filter options support multi-select category filtering (images/videos/audio/docs/archives/packages/others, combinable) with a remember-filter option",
-  "changelog_v1128_new_3": "Categories page adds a Backup/Restore shortcut, enabled by default",
-  "changelog_v1128_new_4": "Remote files and folders now show a cloud badge; added a 'Show remote cloud badge' toggle",
-  "changelog_v1128_opt_1": "Compressing large or many files no longer crashes or freezes: switched to streaming compress/extract with ~1MB resident memory, plus memory-threshold guard and split/merge volumes",
-  "changelog_v1128_opt_2": "Smoother remote video playback (SMB/FTP/SFTP), eliminating stuttering",
-  "changelog_v1128_opt_3": "In dual-window mode, sorting, size/spacing and category filter now apply to both panes",
-  "changelog_v1128_opt_4": "Category icons unified to the app theme color; each category shows its storage usage size",
-  "changelog_v1128_opt_5": "Global search now starts from the current folder (falls back to global search at storage root)",
-  "changelog_v1128_fix_1": "Fixed the filter persisting after 'Remember filter' is turned off",
-  "changelog_v1128_known_1": "Size/spacing adjustment is not yet effective in dual-window mode; to be improved in a later release",
-  "changelog_v1129_opt_1": "Merged the separate \"Categories\" and \"Browse\" buttons in the category/browse page navigation into a single centered toggle (shows \"Browse\" on the categories page, \"Categories\" on the browse page).",
-  "changelog_v1129_opt_2": "When renaming a file, the filename body (without extension) is now auto-selected with the cursor placed before the extension, preventing accidental extension changes. Covers all entry points: 3-dot menu, long-press menu, image viewer, global search, selection mode, remote, and conflict dialog.",
-  "changelog_v1129_opt_3": "Fixed preview of large archive images (>4MB) and added swipe-to-switch between images; a single failed preview no longer breaks the whole group.",
-  "changelog_v1129_opt_4": "Remote media thumbnails now use concurrency throttling and unique temp filenames for more stable loading without cross-mixing.",
-  "changelog_v1129_opt_5": "Hide the remote cloud badge in split-screen (dual-pane) mode for a cleaner UI.",
-  "changelog_v1129_opt_6": "Swapped the icons of the \"Images\" and \"Screenshots\" categories (Images now shows a camera icon, Screenshots shows an image icon).",
-  "changelog_v1129_fix_1": "Fixed thumbnails not refreshing for same-named files, and cross-mixing of thumbnails between remote and local same-named files.",
-  "changelog_v1129_fix_2": "Fixed the issue where tapping \"OK\" after extracting an archive did not navigate to the extracted folder.",
-  "changelog_v1129_fix_3": "Fixed the remote folder \"item count\" always showing 0.",
-  "changelog_v1129_fix_4": "Fixed single-pane mode overwriting an already-open remote connection when opening a new one, and the remote tab title not being fixed to the connection name.",
-  "changelog_v1129_fix_5": "Fixed breadcrumb horizontal swipe accidentally triggering page switching in the browse page.",
-  "changelog_v1129_fix_6": "Fixed long-press dragging of category tiles accidentally triggering left/right page switching.",
-  "changelog_v1129_fix_7": "Fixed screenshots disappearing after drilling into a folder under the Images category's folder view.",
-  "changelog_v1129_fix_8": "Fixed archive image preview failing entirely due to name normalization mismatch, and missing feedback on extraction failure.",
-  "changelog_v1129_fix_9": "Global search empty state and delete confirmation texts now support multiple languages (removed hardcoded English).",
-  "changelog_v1129_known_1": "SMB / FTP / SFTP remote video playback may still stutter in some scenarios; optimization is ongoing.",
   "ui_global_search_hint": "Search files, apps and settings",
   "@ui_global_search_hint": {
     "description": "Global search empty state subtitle"
-  },
-  "ui_delete_item_confirm": "Are you sure you want to delete this item? This cannot be undone.",
-  "@ui_delete_item_confirm": {
-    "description": "Global search single item delete confirmation content"
   },
   "ui_delete_items_confirm": "Are you sure you want to delete {count} selected item(s)? This cannot be undone.",
   "@ui_delete_items_confirm": {
@@ -5579,96 +3989,12 @@
       }
     }
   },
-  "changelog_v1130_new_1": "Remote Protection PIN: Set a 4-digit PIN to protect access to saved remote servers, edit pages, and remote scope in category pages",
-  "@changelog_v1130_new_1": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_2": "Category page \"Local/Remote\" toggle: All categories with remote directory support can independently switch local/remote content",
-  "@changelog_v1130_new_2": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_3": "Backup (Local→Remote): Auto-backup and manual backup with new file detection, only backs up files of the category's format",
-  "@changelog_v1130_new_3": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_4": "Remote connection wizard adds \"Test\" button to verify connection before saving",
-  "@changelog_v1130_new_4": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_5": "Video/Audio category menu adds \"Player Controller Visibility\" toggle",
-  "@changelog_v1130_new_5": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_6": "Unified \"Open With\" dialog: Browse/Recent/Category pages all show in-app selection popup",
-  "@changelog_v1130_new_6": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_7": "Unknown format files show type picker (Text/Audio/Video/Image) when \"Open with App\" is selected",
-  "@changelog_v1130_new_7": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_1": "Category/Browse page buttons merged into single centered toggle",
-  "@changelog_v1130_opt_1": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_2": "Rename auto-selects filename body (without extension), cursor placed before extension",
-  "@changelog_v1130_opt_2": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_3": "Grid/List view toggle integrated into sort menu",
-  "@changelog_v1130_opt_3": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_4": "Each category independently remembers \"Folder/All Items\" view mode; Video/Audio default to Folder view",
-  "@changelog_v1130_opt_4": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_5": "Download category supports remote backup",
-  "@changelog_v1130_opt_5": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_6": "Remote image/video thumbnails downloaded on demand",
-  "@changelog_v1130_opt_6": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_7": "Local scan excludes app cache directory, fixing duplicate images after enabling remote thumbnails",
-  "@changelog_v1130_opt_7": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_8": "Remote file 3-dot menu and long-press batch delete/rename/copy/cut/location operations now work",
-  "@changelog_v1130_opt_8": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_9": "Remote folder drill-down preserves directory structure (DCIM/Pictures etc.)",
-  "@changelog_v1130_opt_9": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_fix_1": "Fixed MIUI storage permission false positive causing startup popup loop",
-  "@changelog_v1130_fix_1": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_fix_2": "Fixed category page long-press drag accidentally triggering page switch",
-  "@changelog_v1130_fix_2": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_fix_3": "Fixed screenshots disappearing after drilling into folder in Images category",
-  "@changelog_v1130_fix_3": {
-    "description": "v1.1.30 changelog item"
-  },
   "ui_remote_guard": "Remote Guard",
   "@ui_remote_guard": {
     "description": "ui\\screens\\remote_guard_screen.dart"
   },
   "ui_remote_guard_desc": "Set a password to protect remote server access. Enter it after app launch or manual lock.",
   "@ui_remote_guard_desc": {
-    "description": "ui\\screens\\remote_guard_screen.dart"
-  },
-  "ui_remote_guard_enabled": "Enabled",
-  "@ui_remote_guard_enabled": {
-    "description": "ui\\screens\\remote_guard_screen.dart"
-  },
-  "ui_remote_guard_disabled": "Disabled",
-  "@ui_remote_guard_disabled": {
     "description": "ui\\screens\\remote_guard_screen.dart"
   },
   "ui_remote_guard_set_pin": "Set PIN",
@@ -5699,14 +4025,6 @@
   "@ui_remote_guard_pin_hint": {
     "description": "ui\\screens\\remote_guard_screen.dart"
   },
-  "ui_remote_guard_lock_now": "Lock Now",
-  "@ui_remote_guard_lock_now": {
-    "description": "ui\\screens\\remote_guard_screen.dart"
-  },
-  "ui_remote_guard_lock_now_desc": "After locking, you must enter your PIN to access remote servers.",
-  "@ui_remote_guard_lock_now_desc": {
-    "description": "ui\\screens\\remote_guard_screen.dart"
-  },
   "ui_security_settings": "Security",
   "@ui_security_settings": {
     "description": "ui\\screens\\vault_explorer_screen.dart"
@@ -5721,10 +4039,6 @@
   },
   "ui_app_lock_desc": "Require your password to unlock the app each time it launches",
   "@ui_app_lock_desc": {
-    "description": "ui\\screens\\remote_guard_screen.dart"
-  },
-  "ui_app_lock_set_pin_first": "Set a password before enabling",
-  "@ui_app_lock_set_pin_first": {
     "description": "ui\\screens\\remote_guard_screen.dart"
   },
   "ui_remote_guard_enter_current_pin": "Enter current PIN",
@@ -5803,186 +4117,6 @@
   "@ui_show_remote_files": {
     "description": "ui\\screens\\media_category_screen.dart"
   },
-  "ui_hide_remote_files": "Hide Remote Files",
-  "@ui_hide_remote_files": {
-    "description": "ui\\screens\\media_category_screen.dart"
-  },
-  "changelog_v1130_new_8": "Video player adds a Soft/Hard decode toggle, letting you balance quality and performance based on device decode capability.",
-  "@changelog_v1130_new_8": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_new_9": "Category page now shows a \"Refresh complete\" toast after refresh, with multilingual support.",
-  "@changelog_v1130_new_9": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_10": "Images/Videos/Screenshots now use a disk cache: categories appear instantly on launch without re-scanning the media library every time (fixes ~1-minute wait on large-storage devices with many files).",
-  "@changelog_v1130_opt_10": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_11": "Category counts are now accurate immediately: counts and lists refresh right after cache restore, no longer showing stale numbers from the previous launch.",
-  "@changelog_v1130_opt_11": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_12": "Audio loading is now exclusive-first: audio loads before video/images, preventing the media library contention on large devices from wiping audio to zero.",
-  "@changelog_v1130_opt_12": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_13": "Audio index cache now uses atomic writes + isolated-thread decoding: a killed-mid-write won't corrupt the cache, and the main thread no longer stutters or OOMs on huge caches.",
-  "@changelog_v1130_opt_13": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_opt_14": "Audio load retries now keep the largest result set, preventing a partial result (during media-library busy) from overwriting already-shown content.",
-  "@changelog_v1130_opt_14": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_fix_4": "Fixed large-storage devices (e.g. 512 GB, tens of thousands of media files) where the audio category was emptied after launch and disappeared once video/image loading finished.",
-  "@changelog_v1130_fix_4": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1130_fix_5": "Fixed release build compile errors (SongModel.getMap usage, VideoController has no dispose()).",
-  "@changelog_v1130_fix_5": {
-    "description": "v1.1.30 changelog item"
-  },
-  "changelog_v1131_fix_1": "Fixed residual blank icons on category page after deleting files from browse page or other apps (new pruneDeletedMediaPaths + pruneDeletedMedia instant pruning mechanism)",
-  "@changelog_v1131_fix_1": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_2": "Fixed residual blank icons for non-media categories (Documents/Archives/Downloads/APKs) after delete or move in browse page",
-  "@changelog_v1131_fix_2": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_3": "Fixed category total size \"shows ~1 second → zeros out → reload restores\" flicker on startup",
-  "@changelog_v1131_fix_3": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_4": "Fixed category \"Select All\" mixing remote/local files (local page selects local only, remote page selects remote only)",
-  "@changelog_v1131_fix_4": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_5": "Fixed remote file deletion not refreshing the list",
-  "@changelog_v1131_fix_5": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_6": "Fixed image viewer residual siblingItems preview after delete, list not refreshing after 3-dot menu delete, and local delete thumbnail cache invalidation",
-  "@changelog_v1131_fix_6": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_7": "Fixed remote image residual thumbnail after delete, \"Show in Location\" navigating to local cache path instead of remote, and delete only removing local cache not remote original",
-  "@changelog_v1131_fix_7": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_8": "Fixed image viewer 3-dot menu \"Show in Location\" not navigating",
-  "@changelog_v1131_fix_8": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_9": "Fixed long-press batch backup APK SnackBar not showing, progress dialog stuck (multiple iterations, final solution uses rootNavigator + backupDialogOpen flag), and unable to cancel via back key",
-  "@changelog_v1131_fix_9": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_10": "Added \"Open Location\" button to backed-up APK popup; fixed issue requiring manual back press to see navigation (now popUntil(isFirst) then switch Tab)",
-  "@changelog_v1131_fix_10": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_11": "Changed batch action bar \"Clear\" button to \"Cancel\"; backup/share/uninstall buttons now use multilingual translations instead of hardcoded Chinese",
-  "@changelog_v1131_fix_11": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_12": "Fixed refresh button not scanning non-media files (APK not loading), corrected category branch logic and added onlyApk parameter for supplementary scan",
-  "@changelog_v1131_fix_12": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_13": "Simplified \"Change PIN\" entry: tap on vault home goes directly to number pad, removed redundant \"Remote Guard\" toggle and \"Lock Now\" from remote guard page",
-  "@changelog_v1131_fix_13": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_14": "Fixed auto-backup toggle not taking effect (new _autoSyncTriggered guard); fixed remote delete-then-backup falsely reporting success",
-  "@changelog_v1131_fix_14": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_15": "Fixed browse page Tab bar horizontal swipe accidentally triggering page switch (new tabBarInteracting flag + Listener protection)",
-  "@changelog_v1131_fix_15": {
-    "description": "v1.1.31 changelog item"
-  },
-  "changelog_v1131_fix_16": "Added ui_app_open_location, ui_batch_backup, ui_batch_share, ui_batch_uninstall, ui_batch_uninstall_confirm translation keys, all 10 languages covered",
-  "changelog_v1132_new_1": "Wake on LAN (WOL): New entry in Drawer → Tools. Add/Edit/Delete devices (name, MAC address, broadcast address, port), send magic packets to wake devices on LAN. Device list persisted locally. Full 10-language localization.",
-  "@changelog_v1132_new_1": {
-    "description": "v1.1.32 changelog: changelog_v1132_new_1"
-  },
-  "changelog_v1132_new_2": "Image Editor: New 'Edit' button on image viewer page (top toolbar + 3-dot menu). 5 editing tabs: Adjust (brightness/contrast/saturation), Filters (original/B&W/sepia/vintage/cool/warm), Resize (exact dimensions + lock aspect ratio + 6 ID-photo presets: Passport 413×531, 1-inch 295×413, 2-inch 413×579, Small 1-inch 260×378, Large 1-inch 390×567, US Visa 600×600), Rotate & Flip (90°/180°/270° + horizontal/vertical), Crop (handle gestures + aspect ratio constraints).",
-  "@changelog_v1132_new_2": {
-    "description": "v1.1.32 changelog: changelog_v1132_new_2"
-  },
-  "changelog_v1132_new_3": "One-tap Metadata Removal: New 'Remove Metadata' option in image viewer 3-dot menu. Re-encodes image stripping EXIF/GPS/ICC metadata, saves as new file.",
-  "@changelog_v1132_new_3": {
-    "description": "v1.1.32 changelog: changelog_v1132_new_3"
-  },
-  "changelog_v1132_new_4": "Immersive Info Bar: Image viewer shows filename·dimensions·size·format on touch; Properties dialog adds Dimensions row.",
-  "@changelog_v1132_new_4": {
-    "description": "v1.1.32 changelog: changelog_v1132_new_4"
-  },
-  "changelog_v1132_fix_1": "Fixed Select All button in category page cross-selecting files from other folders when browsing by folder: Images/Videos/Audios/Screenshots/Documents/Archives/Downloads/APKs — 8 categories now only select files within the current folder when in folder view; Select All selects all files only in 'All Items' view.",
-  "@changelog_v1132_fix_1": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_1"
-  },
-  "changelog_v1132_fix_2": "Fixed Select All button failing to select files in the Screenshots folder (DCIM/Screenshots) when browsing by folder in the Images category.",
-  "@changelog_v1132_fix_2": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_2"
-  },
-  "changelog_v1132_fix_3": "Fixed 'Show in Location' not navigating to the browse page for images/screenshots (works for both local and remote paths).",
-  "@changelog_v1132_fix_3": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_3"
-  },
-  "changelog_v1132_fix_4": "Fixed batch operation backup button title showing 'Backing up...' (changed to 'Backup', updated across all 10 languages).",
-  "@changelog_v1132_fix_4": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_4"
-  },
-  "changelog_v1132_fix_5": "Fixed image viewer Dismissible widget missing closing bracket causing compile errors.",
-  "@changelog_v1132_fix_5": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_5"
-  },
-  "changelog_v1132_fix_6": "Fixed Select All in category page mixing remote/local files (now filters by current scope).",
-  "@changelog_v1132_fix_6": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_6"
-  },
-  "changelog_v1132_fix_7": "Fixed residual blank icons on category page after deleting or moving files in non-media categories (Documents/Archives/Downloads/APKs).",
-  "@changelog_v1132_fix_7": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_7"
-  },
-  "changelog_v1132_fix_8": "Fixed residual thumbnails and unsynchronized siblingItems after deleting remote images.",
-  "@changelog_v1132_fix_8": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_8"
-  },
-  "changelog_v1132_fix_9": "Fixed category total size flickering 'shows ~1s → zeros out → reload restores' on startup.",
-  "@changelog_v1132_fix_9": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_9"
-  },
-  "changelog_v1132_fix_10": "Fixed tab bar horizontal swipe accidentally triggering page switch (new tabBarInteracting flag).",
-  "@changelog_v1132_fix_10": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_10"
-  },
-  "changelog_v1132_fix_11": "Fixed auto-backup toggle not taking effect (new _autoSyncTriggered guard + isLoaded check).",
-  "@changelog_v1132_fix_11": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_11"
-  },
-  "changelog_v1132_fix_12": "Fixed backup logic errors (re-uploads missing remote files instead of discarding records).",
-  "@changelog_v1132_fix_12": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_12"
-  },
-  "changelog_v1132_fix_13": "Fixed 'Open Location' requiring manual back press to see navigation (now uses popUntil(isFirst) to navigate home directly).",
-  "@changelog_v1132_fix_13": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_13"
-  },
-  "changelog_v1132_fix_14": "Fixed refresh button not scanning non-media files (APKs not loading), corrected category branch logic and added onlyApk parameter.",
-  "@changelog_v1132_fix_14": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_14"
-  },
-  "changelog_v1132_fix_15": "Fixed batch backup progress dialog stuck and not dismissing (switched to rootNavigator mode + backupDialogOpen flag).",
-  "@changelog_v1132_fix_15": {
-    "description": "v1.1.32 changelog: changelog_v1132_fix_15"
-  },
-  "@changelog_v1131_fix_16": {
-    "description": "v1.1.31 changelog item"
-  },
   "ui_batch_backup": "Backup",
   "@ui_batch_backup": {
     "description": "ui_batch_backup label"
@@ -6007,10 +4141,6 @@
   "@img_dimensions": {
     "description": "Immersive viewer bottom info: image dimensions"
   },
-  "edit_image": "Edit Image",
-  "@edit_image": {
-    "description": "Image editor screen title"
-  },
   "editor_adjust": "Adjust",
   "@editor_adjust": {
     "description": "Editor tab: adjust brightness/contrast/saturation"
@@ -6028,14 +4158,6 @@
   "ui_edit": "Edit",
   "@ui_edit": {
     "description": "Edit object"
-  },
-  "ui_color": "Color",
-  "@ui_color": {
-    "description": "Draw color"
-  },
-  "ui_width": "Thickness",
-  "@ui_width": {
-    "description": "Stroke thickness / font size"
   },
   "ui_text": "Text",
   "@ui_text": {
@@ -6068,10 +4190,6 @@
   "@ui_arrow": {
     "description": "Draw tool: arrow"
   },
-  "ui_brush_size": "Brush size",
-  "@ui_brush_size": {
-    "description": "Draw brush size"
-  },
   "@editor_crop": {
     "description": "Editor tab: crop"
   },
@@ -6099,14 +4217,6 @@
   "@editor_exact_dimensions": {
     "description": "Resize section title"
   },
-  "editor_width": "Width",
-  "@editor_width": {
-    "description": "Resize width field"
-  },
-  "editor_height": "Height",
-  "@editor_height": {
-    "description": "Resize height field"
-  },
   "editor_lock_ratio": "Lock aspect ratio",
   "@editor_lock_ratio": {
     "description": "Resize lock aspect ratio toggle"
@@ -6114,30 +4224,6 @@
   "editor_passport_413_531": "Passport",
   "@editor_passport_413_531": {
     "description": "Passport photo preset 413x531"
-  },
-  "editor_preset_1inch": "1-inch",
-  "@editor_preset_1inch": {
-    "description": "ID photo preset 1-inch 295x413"
-  },
-  "editor_preset_2inch": "2-inch",
-  "@editor_preset_2inch": {
-    "description": "ID photo preset 2-inch 413x579"
-  },
-  "editor_preset_small_1inch": "Small 1-inch",
-  "@editor_preset_small_1inch": {
-    "description": "ID photo preset small 1-inch 260x378"
-  },
-  "editor_preset_large_1inch": "Large 1-inch",
-  "@editor_preset_large_1inch": {
-    "description": "ID photo preset large 1-inch 390x567"
-  },
-  "editor_preset_us_visa": "US Visa",
-  "@editor_preset_us_visa": {
-    "description": "ID photo preset US visa 600x600"
-  },
-  "editor_id_presets": "ID photo presets",
-  "@editor_id_presets": {
-    "description": "ID photo presets section title"
   },
   "editor_quality": "Quality (file size)",
   "@editor_quality": {
@@ -6275,10 +4361,6 @@
   "@editor_save_failed": {
     "description": "Toast: save failed. {e} is the error"
   },
-  "editor_processing": "Processing...",
-  "@editor_processing": {
-    "description": "Editor processing indicator"
-  },
   "editor_aspect_free": "Free",
   "@editor_aspect_free": {
     "description": "Crop aspect ratio: free"
@@ -6294,10 +4376,6 @@
   "editor_aspect_3_4": "3:4",
   "@editor_aspect_3_4": {
     "description": "Crop aspect ratio 3:4"
-  },
-  "editor_scale": "Scale",
-  "@editor_scale": {
-    "description": "Resize scale section"
   },
   "menu_edit_image": "Edit",
   "@menu_edit_image": {
@@ -6315,14 +4393,6 @@
   "@img_info_format": {
     "description": "Image viewer info: file format"
   },
-  "img_info_file_info": "File Info",
-  "@img_info_file_info": {
-    "description": "Image viewer info: file info"
-  },
-  "img_info_save_path": "Save Path",
-  "@img_info_save_path": {
-    "description": "Image viewer info: save path"
-  },
   "img_info_shoot_location": "Shoot Location",
   "@img_info_shoot_location": {
     "description": "Image viewer info: shoot location"
@@ -6330,50 +4400,6 @@
   "img_info_camera_params": "Camera Parameters",
   "@img_info_camera_params": {
     "description": "Image viewer info: camera parameters"
-  },
-  "img_info_device": "Device",
-  "@img_info_device": {
-    "description": "Image viewer info: device"
-  },
-  "img_info_shutter": "Shutter",
-  "@img_info_shutter": {
-    "description": "Image viewer info: shutter speed"
-  },
-  "img_info_iso": "ISO",
-  "@img_info_iso": {
-    "description": "Image viewer info: ISO"
-  },
-  "img_info_ev": "EV",
-  "@img_info_ev": {
-    "description": "Image viewer info: exposure value"
-  },
-  "img_info_aperture": "Aperture",
-  "@img_info_aperture": {
-    "description": "Image viewer info: aperture"
-  },
-  "img_info_focal_length": "Focal Length",
-  "@img_info_focal_length": {
-    "description": "Image viewer info: focal length"
-  },
-  "img_info_flash": "Flash",
-  "@img_info_flash": {
-    "description": "Image viewer info: flash"
-  },
-  "img_info_histogram": "Histogram",
-  "@img_info_histogram": {
-    "description": "Image viewer info: histogram"
-  },
-  "img_info_no_exif": "No EXIF Info",
-  "@img_info_no_exif": {
-    "description": "Image viewer info: no EXIF data"
-  },
-  "img_info_no_location": "No Location Info",
-  "@img_info_no_location": {
-    "description": "Image viewer info: no location data"
-  },
-  "menu_remove_metadata": "Remove Metadata",
-  "@menu_remove_metadata": {
-    "description": "Viewer three-dot menu: remove metadata"
   },
   "editor_downloading": "Downloading image...",
   "@editor_downloading": {
@@ -6390,86 +4416,6 @@
   "quick_transfer": "Quick Transfer",
   "@quick_transfer": {
     "description": "Quick Transfer: quick_transfer"
-  },
-  "quick_transfer_send": "Send",
-  "@quick_transfer_send": {
-    "description": "Quick Transfer: quick_transfer_send"
-  },
-  "quick_transfer_receive": "Receive",
-  "@quick_transfer_receive": {
-    "description": "Quick Transfer: quick_transfer_receive"
-  },
-  "quick_transfer_send_hint": "Pick a folder to share; nearby devices on the same Wi-Fi can open the address in a browser to download.",
-  "@quick_transfer_send_hint": {
-    "description": "Quick Transfer: quick_transfer_send_hint"
-  },
-  "quick_transfer_receive_hint": "Pick a save folder; nearby devices on the same Wi-Fi can open the address in a browser to upload files to this device.",
-  "@quick_transfer_receive_hint": {
-    "description": "Quick Transfer: quick_transfer_receive_hint"
-  },
-  "quick_transfer_share_dir": "Share folder",
-  "@quick_transfer_share_dir": {
-    "description": "Quick Transfer: quick_transfer_share_dir"
-  },
-  "quick_transfer_save_dir": "Save to",
-  "@quick_transfer_save_dir": {
-    "description": "Quick Transfer: quick_transfer_save_dir"
-  },
-  "quick_transfer_default_share": "Default: internal storage root",
-  "@quick_transfer_default_share": {
-    "description": "Quick Transfer: quick_transfer_default_share"
-  },
-  "quick_transfer_default_save": "Default: internal storage root",
-  "@quick_transfer_default_save": {
-    "description": "Quick Transfer: quick_transfer_default_save"
-  },
-  "quick_transfer_online": "Active",
-  "@quick_transfer_online": {
-    "description": "Quick Transfer: quick_transfer_online"
-  },
-  "quick_transfer_address": "This device address",
-  "@quick_transfer_address": {
-    "description": "Quick Transfer: quick_transfer_address"
-  },
-  "quick_transfer_copy": "Copy",
-  "@quick_transfer_copy": {
-    "description": "Quick Transfer: quick_transfer_copy"
-  },
-  "quick_transfer_copied": "Address copied",
-  "@quick_transfer_copied": {
-    "description": "Quick Transfer: quick_transfer_copied"
-  },
-  "quick_transfer_send_tip": "Send the address above to the other party; they open it in a browser to download files from the selected folder.",
-  "@quick_transfer_send_tip": {
-    "description": "Quick Transfer: quick_transfer_send_tip"
-  },
-  "quick_transfer_receive_tip": "Send the address above to the other party; they open it in a browser and upload files to the selected folder on this device.",
-  "@quick_transfer_receive_tip": {
-    "description": "Quick Transfer: quick_transfer_receive_tip"
-  },
-  "quick_transfer_connected": "Connected devices",
-  "@quick_transfer_connected": {
-    "description": "Quick Transfer: quick_transfer_connected"
-  },
-  "quick_transfer_started": "Quick Transfer started: {url}",
-  "@quick_transfer_started": {
-    "description": "Quick Transfer: quick_transfer_started"
-  },
-  "quick_transfer_stopped": "Quick Transfer stopped",
-  "@quick_transfer_stopped": {
-    "description": "Quick Transfer: quick_transfer_stopped"
-  },
-  "quick_transfer_running": "Quick Transfer is running, please stop it first",
-  "@quick_transfer_running": {
-    "description": "Quick Transfer: quick_transfer_running"
-  },
-  "quick_transfer_running_at": "Running: {url}",
-  "@quick_transfer_running_at": {
-    "description": "Quick Transfer: quick_transfer_running_at"
-  },
-  "quick_transfer_failed": "Failed to start Quick Transfer: {error}",
-  "@quick_transfer_failed": {
-    "description": "Quick Transfer: quick_transfer_failed"
   },
   "wol_title": "Wake on LAN",
   "@wol_title": {
@@ -6562,41 +4508,13 @@
   "@quick_transfer_scanning": {
     "description": "Quick Transfer P2P: quick_transfer_scanning"
   },
-  "quick_transfer_scan_hint": "Both devices must open Quick Transfer and keep this page in foreground",
-  "@quick_transfer_scan_hint": {
-    "description": "Quick Transfer P2P: quick_transfer_scan_hint"
-  },
   "quick_transfer_tap_to_connect": "Tap a device name to connect",
   "@quick_transfer_tap_to_connect": {
     "description": "Quick Transfer P2P: quick_transfer_tap_to_connect"
   },
-  "quick_transfer_connecting": "Connecting to {name}…",
-  "@quick_transfer_connecting": {
-    "description": "Quick Transfer P2P: quick_transfer_connecting"
-  },
-  "quick_transfer_connected_as": "Connected (this device is {role})",
-  "@quick_transfer_connected_as": {
-    "description": "Quick Transfer P2P: quick_transfer_connected_as"
-  },
-  "quick_transfer_role_owner": "sender",
-  "@quick_transfer_role_owner": {
-    "description": "Quick Transfer P2P: quick_transfer_role_owner"
-  },
-  "quick_transfer_role_client": "receiver",
-  "@quick_transfer_role_client": {
-    "description": "Quick Transfer P2P: quick_transfer_role_client"
-  },
   "quick_transfer_select_files": "Select files / folders to send",
   "@quick_transfer_select_files": {
     "description": "Quick Transfer P2P: quick_transfer_select_files"
-  },
-  "quick_transfer_selected_summary": "{count} items, {size} total",
-  "@quick_transfer_selected_summary": {
-    "description": "Quick Transfer P2P: quick_transfer_selected_summary"
-  },
-  "quick_transfer_begin_send": "Start sending",
-  "@quick_transfer_begin_send": {
-    "description": "Quick Transfer P2P: quick_transfer_begin_send"
   },
   "quick_transfer_incoming": "Incoming send request from {name}",
   "@quick_transfer_incoming": {
@@ -6654,10 +4572,6 @@
   "@quick_transfer_cancel": {
     "description": "Quick Transfer P2P: quick_transfer_cancel"
   },
-  "quick_transfer_save_to": "Save to",
-  "@quick_transfer_save_to": {
-    "description": "Quick Transfer P2P: quick_transfer_save_to"
-  },
   "quick_transfer_send_mode": "Send",
   "@quick_transfer_send_mode": {
     "description": "Quick Transfer P2P: quick_transfer_send_mode"
@@ -6682,10 +4596,6 @@
   "@quick_transfer_open_settings": {
     "description": "Quick Transfer P2P: quick_transfer_open_settings"
   },
-  "quick_transfer_wifi_required": "Please turn on WLAN (WiFi) first. Quick Transfer needs WiFi Direct to create a group.",
-  "@quick_transfer_wifi_required": {
-    "description": "Quick Transfer P2P: quick_transfer_wifi_required"
-  },
   "quick_transfer_create_group_failed": "Failed to establish Quick Transfer connection. Please make sure WLAN is on and location/nearby device permission is granted.",
   "@quick_transfer_create_group_failed": {
     "description": "Quick Transfer P2P: quick_transfer_create_group_failed"
@@ -6694,10 +4604,6 @@
   "@quick_transfer_receive_path": {
     "description": "Quick Transfer P2P: quick_transfer_receive_path"
   },
-  "quick_transfer_change_path": "Change",
-  "@quick_transfer_change_path": {
-    "description": "Quick Transfer P2P: quick_transfer_change_path"
-  },
   "quick_transfer_back": "Back",
   "@quick_transfer_back": {
     "description": "Quick Transfer P2P: quick_transfer_back"
@@ -6705,10 +4611,6 @@
   "quick_transfer_send_button": "Send",
   "@quick_transfer_send_button": {
     "description": "Quick Transfer P2P: quick_transfer_send_button"
-  },
-  "quick_transfer_receive_button": "Receive",
-  "@quick_transfer_receive_button": {
-    "description": "Quick Transfer P2P: quick_transfer_receive_button"
   },
   "quick_transfer_open_location": "Open file location",
   "@quick_transfer_open_location": {
@@ -6730,145 +4632,13 @@
   "@quick_transfer_connected_btn": {
     "description": "Quick Transfer P2P: quick_transfer_connected_btn"
   },
-  "quick_transfer_forget_device": "Forget device",
-  "@quick_transfer_forget_device": {
-    "description": "Quick Transfer P2P: quick_transfer_forget_device"
-  },
   "quick_transfer_peer_unreachable": "Unable to connect to this device. Please make sure the other party has opened Quick Transfer and is nearby.",
   "@quick_transfer_peer_unreachable": {
     "description": "Quick Transfer P2P: quick_transfer_peer_unreachable"
   },
-  "quick_transfer_available_peers": "Available devices",
-  "@quick_transfer_available_peers": {
-    "description": "Quick Transfer P2P: quick_transfer_available_peers"
-  },
   "quick_transfer_selected_count": "Selected {count} item(s)",
   "@quick_transfer_selected_count": {
     "description": "Quick Transfer P2P: quick_transfer_selected_count"
-  },
-  "changelog_v1133_new_1": "Quick Transfer (LAN): independent send/receive modes, nearby-device radar discovery, connection states, pre-transfer confirmation, one-tap open in app browser after receiving, with permission hints. Fully localized in 10 languages.",
-  "@changelog_v1133_new_1": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_1"
-  },
-  "changelog_v1133_new_2": "Category icon label visibility toggle.",
-  "@changelog_v1133_new_2": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_2"
-  },
-  "changelog_v1133_new_3": "AMOLED full-page pure-black theme.",
-  "@changelog_v1133_new_3": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_3"
-  },
-  "changelog_v1133_new_4": "Background playback anti-sleep (battery-optimization whitelist + wake lock).",
-  "@changelog_v1133_new_4": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_4"
-  },
-  "changelog_v1133_new_5": "Image editor: physical dimensions (mm + DPI), preset templates (ID photo / passport / US visa), file size limit.",
-  "@changelog_v1133_new_5": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_5"
-  },
-  "changelog_v1133_new_6": "Audio equalizer with 5 presets (Original / HD Vocals / Bass / Live / Jazz).",
-  "@changelog_v1133_new_6": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_6"
-  },
-  "changelog_v1133_new_7": "Video player: built-in multi audio/subtitle track selection; gesture optimization (double-tap to pause/play, long-press for speed, swipe left/right to seek).",
-  "@changelog_v1133_new_7": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_7"
-  },
-  "changelog_v1133_new_8": "Drawer / Custom shortcuts: added Quick Transfer entry.",
-  "@changelog_v1133_new_8": {
-    "description": "v1.1.33 changelog: changelog_v1133_new_8"
-  },
-  "changelog_v1133_opt_1": "Image viewer: top info bar rebuilt (dimensions/time/format/size/EXIF), rotate changed to preview-only (no save), live EXIF display, filename title restored.",
-  "@changelog_v1133_opt_1": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_1"
-  },
-  "changelog_v1133_opt_2": "Video player: bottom button layout/ordering, portrait overflow fix, auto landscape on system rotation, scale (fill screen / cover), landscape camera black-bar fix.",
-  "@changelog_v1133_opt_2": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_2"
-  },
-  "changelog_v1133_opt_3": "Audio player: equalizer preset switching takes effect, bass/vocal distortion fixed.",
-  "@changelog_v1133_opt_3": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_3"
-  },
-  "changelog_v1133_opt_4": "Video volume: player slider now syncs in real time with system media volume.",
-  "@changelog_v1133_opt_4": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_4"
-  },
-  "changelog_v1133_opt_5": "Audio playback mode: now persisted across app restarts.",
-  "@changelog_v1133_opt_5": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_5"
-  },
-  "changelog_v1133_opt_6": "Image editing: crop ratio fix (square / 4:3 / 3:4 / ID photo).",
-  "@changelog_v1133_opt_6": {
-    "description": "v1.1.33 changelog: changelog_v1133_opt_6"
-  },
-  "changelog_v1133_fix_1": "Text editor: hardcoded error toast when opening unknown files via 'Open as text' is now localized.",
-  "@changelog_v1133_fix_1": {
-    "description": "v1.1.33 changelog: changelog_v1133_fix_1"
-  },
-  "changelog_v1133_fix_2": "Desktop lyrics: hardcoded Chinese permission Toast is now localized.",
-  "@changelog_v1133_fix_2": {
-    "description": "v1.1.33 changelog: changelog_v1133_fix_2"
-  },
-  "changelog_v1133_fix_3": "Directory picker: hardcoded Chinese 'Pin selection' button is now localized.",
-  "@changelog_v1133_fix_3": {
-    "description": "v1.1.33 changelog: changelog_v1133_fix_3"
-  },
-  "changelog_v1133_fix_4": "Restricted directories (Android/data | obb): fixed copy-to-local/remote errors (second fix).",
-  "@changelog_v1133_fix_4": {
-    "description": "v1.1.33 changelog: changelog_v1133_fix_4"
-  },
-  "changelog_v1133_fix_5": "Long-press menu: restored v1.1.32 layout with high-contrast background and stroke.",
-  "@changelog_v1133_fix_5": {
-    "description": "v1.1.33 changelog: changelog_v1133_fix_5"
-  },
-  "changelog_v1134_fix_1": "Fixed the app UI freezing when Web Sharing was accessed by another device — the whole-storage scan is now asynchronous and no longer blocks the UI thread.",
-  "@changelog_v1134_fix_1": {
-    "description": "v1.1.34 changelog: Web sharing freeze fixed"
-  },
-  "changelog_v1134_fix_2": "Fixed FTP failing to connect or picking the wrong network interface — local IP selection now prefers wlan/eth and skips Docker/VPN/virtual adapters.",
-  "@changelog_v1134_fix_2": {
-    "description": "v1.1.34 changelog: FTP IP selection rewrite"
-  },
-  "changelog_v1134_fix_3": "FTP sharing now supports a custom port — configurable and persisted in settings, with live apply and auto-restart of the listener while running.",
-  "@changelog_v1134_fix_3": {
-    "description": "v1.1.34 changelog: FTP custom port"
-  },
-  "changelog_v1134_fix_4": "Fixed FTP control-port binding & PASV: the control port is now bound to the concrete LAN IP and PASV resolution is simplified, fixing connection failures behind VPN/proxy.",
-  "@changelog_v1134_fix_4": {
-    "description": "v1.1.34 changelog: FTP control port & PASV"
-  },
-  "changelog_v1134_fix_5": "Added an 'FTP server stopped' notification that replaces the previous incorrect 'port changed / not active' message when the server stops.",
-  "@changelog_v1134_fix_5": {
-    "description": "v1.1.34 changelog: FTP stopped prompt"
-  },
-  "changelog_v1134_fix_6": "Text editor save/save-as merged into a single Save button that opens a menu to choose Save or Save As.",
-  "@changelog_v1134_fix_6": {
-    "description": "v1.1.34 changelog: text editor save menu"
-  },
-  "changelog_v1134_new_1": "Added a Toolbox entry on the Categories page.",
-  "@changelog_v1134_new_1": {
-    "description": "v1.1.34 changelog: category toolbox entry"
-  },
-  "changelog_v1134_new_2": "Consolidated the Encrypted Vault, Wake-on-LAN, and Quick Transfer into the Toolbox for centralized access.",
-  "@changelog_v1134_new_2": {
-    "description": "v1.1.34 changelog: toolbox consolidation"
-  },
-  "changelog_v1134_new_3": "Quick Transfer now remembers connected devices — reconnect with one tap next time, and remove a remembered device individually from the list.",
-  "@changelog_v1134_new_3": {
-    "description": "v1.1.34 changelog: remembered devices"
-  },
-  "changelog_v1134_opt_1": "Quick Transfer is now symmetric — after connecting, either side can initiate sending; the send/receive mode toggle and top switch button were removed.",
-  "@changelog_v1134_opt_1": {
-    "description": "v1.1.34 changelog: symmetric transfer"
-  },
-  "changelog_v1134_opt_2": "Quick Transfer UI fully refreshed — section cards, device-row cards, icon badges, filled selection boxes, and a circular progress badge for a more unified look.",
-  "@changelog_v1134_opt_2": {
-    "description": "v1.1.34 changelog: UI beautify"
-  },
-  "changelog_v1134_opt_3": "Quick Transfer main screen tightened — reduced card padding and spacing to minimize first-screen scrolling so the radar/device list is visible immediately.",
-  "@changelog_v1134_opt_3": {
-    "description": "v1.1.34 changelog: compact layout"
   },
   "ftp_server_stopped": "FTP server stopped",
   "@ftp_server_stopped": {
@@ -6883,18 +4653,6 @@
   },
   "@quick_transfer_ask_peer_connect": {
     "description": "Quick Transfer P2P: ask peer to tap connect"
-  },
-  "ui_scan_shares": "Scan Shares",
-  "@ui_scan_shares": {
-    "description": "SMB wizard button: scan share names on the entered server"
-  },
-  "ui_scanning_shares": "Scanning shares…",
-  "@ui_scanning_shares": {
-    "description": "SMB wizard: scanning share names in progress"
-  },
-  "ui_select_share_to_fill": "Tap a share name to fill it in",
-  "@ui_select_share_to_fill": {
-    "description": "SMB wizard: hint to tap a scanned share name to fill it"
   },
   "ui_no_shares_found": "No shares found",
   "@ui_no_shares_found": {
@@ -6927,20 +4685,10 @@
   "@ui_lan_scan_hint": {
     "description": "SMB wizard: hint to tap a discovered device to fill address and share name"
   },
-  "ui_enter_host_first": "Enter the host address and port first",
-  "@ui_enter_host_first": {
-    "description": "SMB wizard: prompt to enter host and port before scanning"
-  },
   "vault_enter_password": "Enter password to unlock",
-  "vault_set_password": "Set a password",
-  "vault_confirm_password": "Re-enter to confirm",
-  "vault_pins_mismatch": "Passwords do not match",
   "vault_incorrect_password": "Incorrect password",
-  "vault_password_set": "Password set",
   "vault_next": "Next",
   "vault_unlock": "Unlock",
-  "vault_use_keypad": "Use numeric keypad",
-  "vault_use_text_input": "Use alphanumeric",
   "vault_fingerprint": "Unlock with fingerprint",
   "vault_fingerprint_failed": "Fingerprint authentication failed",
   "vault_min_length": "Password must be at least 4 characters",
@@ -6952,7 +4700,6 @@
   "vault_import_backup": "Import backup",
   "vault_backup_restore": "Backup / Restore",
   "vault_import_backup_desc": "Restore vault from a backup (.zip)",
-  "vault_uninstall_warning_title": "Uninstall warning",
   "vault_uninstall_warning": "Uninstalling the app clears sandbox-encrypted files. Export a backup first.",
   "vault_backup_exported": "Backup exported to",
   "vault_backup_imported": "Items imported",
@@ -6996,10 +4743,6 @@
   "@vault_import_only_zip": {
     "description": "vault backup UI string"
   },
-  "vault_import_password_hint": "This backup uses a different password. Please re-unlock the vault with the password used when the backup was created",
-  "@vault_import_password_hint": {
-    "description": "vault backup UI string"
-  },
   "vault_open_backup_location": "Open the folder where the backup is saved?",
   "@vault_open_backup_location": {
     "description": "vault backup UI string"
@@ -7015,12 +4758,6 @@
   },
   "@share_permission_message": {
     "description": "Message for share permission prompt"
-  },
-  "qqGroup": "QQ Group: 792408214",
-  "emailCopied": "Email copied to clipboard",
-  "vt_scanning": "Scanning with VirusTotal (hash lookup)...",
-  "@vt_scanning": {
-    "description": "virustotal scan"
   },
   "vt_uploading": "Uploading to VirusTotal and waiting for analysis, about 1-2 minutes...",
   "@vt_uploading": {
@@ -7062,10 +4799,6 @@
   "@vt_scan_failed": {
     "description": "virustotal scan"
   },
-  "vt_no_key_msg": "No VirusTotal API Key configured. Skipped scan and installed directly. Configure it in Settings to enable pre-install scanning.",
-  "@vt_no_key_msg": {
-    "description": "virustotal scan"
-  },
   "vt_continue_install": "Install anyway",
   "@vt_continue_install": {
     "description": "virustotal scan"
@@ -7078,26 +4811,6 @@
   "@vt_open_report": {
     "description": "virustotal scan"
   },
-  "vt_apikey_title": "VirusTotal API Key",
-  "@vt_apikey_title": {
-    "description": "virustotal scan"
-  },
-  "vt_apikey_subtitle": "Scan APKs for safety before installing (free key at virustotal.com)",
-  "@vt_apikey_subtitle": {
-    "description": "virustotal scan"
-  },
-  "vt_apikey_dialog_title": "Configure VirusTotal API Key",
-  "@vt_apikey_dialog_title": {
-    "description": "virustotal scan"
-  },
-  "vt_apikey_hint": "Paste your API key (free tier: 4 requests/min)",
-  "@vt_apikey_hint": {
-    "description": "virustotal scan"
-  },
-  "vt_save": "Save",
-  "@vt_save": {
-    "description": "virustotal scan"
-  },
   "vt_key_saved": "VirusTotal API key saved",
   "@vt_key_saved": {
     "description": "virustotal scan"
@@ -7106,16 +4819,8 @@
   "@vt_key_invalid": {
     "description": "virustotal scan"
   },
-  "vt_key_masked": "Configured ({mask})",
-  "@vt_key_masked": {
-    "description": "virustotal scan"
-  },
   "vt_scan_before_install": "Scanning APK with VirusTotal...",
   "@vt_scan_before_install": {
-    "description": "virustotal scan"
-  },
-  "vt_skip": "Skip",
-  "@vt_skip": {
     "description": "virustotal scan"
   },
   "vt_retry": "Retry",
@@ -7262,10 +4967,6 @@
   "@vt_install_settings_title": {
     "description": "apk install settings page title and subtitle"
   },
-  "vt_install_settings_subtitle": "Silent install, keep installer, security scan",
-  "@vt_install_settings_subtitle": {
-    "description": "apk install settings page title and subtitle"
-  },
   "ui_noise_filter_images_subtitle": "Hide icons & tiny images (<30KB)",
   "@ui_noise_filter_images_subtitle": {
     "description": "category noise filter (ui_noise_filter_images_subtitle)"
@@ -7297,14 +4998,6 @@
   "ui_noise_filter_apks_subtitle": "Hide broken/tiny APKs (<100KB)",
   "@ui_noise_filter_apks_subtitle": {
     "description": "category noise filter (ui_noise_filter_apks_subtitle)"
-  },
-  "ui_media_filter_title": "Filter Settings",
-  "@ui_media_filter_title": {
-    "description": "media filter screen (ui_media_filter_title)"
-  },
-  "ui_media_filter_description": "Customize file filtering conditions for this category",
-  "@ui_media_filter_description": {
-    "description": "media filter screen (ui_media_filter_description)"
   },
   "ui_media_filter_master_switch": "Enable Smart Filter",
   "@ui_media_filter_master_switch": {
@@ -7500,130 +5193,6 @@
   "@remote_download_progress": {
     "description": "issue 83 feedback: remote_download_progress"
   },
-  "cl211_features": "New",
-  "@cl211_features": {
-    "description": "changelog 2.1.1: cl211_features"
-  },
-  "cl211_feat_1": "Custom app icon from your own image: Settings → Appearance & Theme → App Icon. After picking an image you can add it to the home screen as a shortcut or as a 1x1 widget. Also fixed the case where it reported \"added\" without actually adding anything; if your launcher blocks shortcuts, use the widget instead.",
-  "@cl211_feat_1": {
-    "description": "changelog 2.1.1: cl211_feat_1"
-  },
-  "cl211_feat_2": "Delete confirmation can now be disabled: the delete dialog has a \"Don't ask again\" checkbox, and Settings → File Operations & Viewers has a \"Confirm before deleting\" switch.",
-  "@cl211_feat_2": {
-    "description": "changelog 2.1.1: cl211_feat_2"
-  },
-  "cl211_ui": "UI & Interaction",
-  "@cl211_ui": {
-    "description": "changelog 2.1.1: cl211_ui"
-  },
-  "cl211_ui_1": "All progress dialogs now use a dual ring: outer ring for overall progress, inner green ring for the current file. Covers copy/cut, compress/extract, encrypt/decrypt, vault import & restore, and category backup.",
-  "@cl211_ui_1": {
-    "description": "changelog 2.1.1: cl211_ui_1"
-  },
-  "cl211_ui_2": "Video playback controls are smaller and moved down just above the progress bar, so they no longer cover the center of the picture.",
-  "@cl211_ui_2": {
-    "description": "changelog 2.1.1: cl211_ui_2"
-  },
-  "cl211_ui_3": "Vault in-place encryption list gains a \"Remove\" action — it only hides the entry, the encrypted file on disk is untouched.",
-  "@cl211_ui_3": {
-    "description": "changelog 2.1.1: cl211_ui_3"
-  },
-  "cl211_fixes": "Fixes",
-  "@cl211_fixes": {
-    "description": "changelog 2.1.1: cl211_fixes"
-  },
-  "cl211_fix_1": "Fixed black screen (audio only, no picture) on some devices, caused by a renderer compatibility issue introduced in 1.1.42. Rendering now uses the universally compatible path, and playback automatically falls back to software decoding when hardware decoding misbehaves.",
-  "@cl211_fix_1": {
-    "description": "changelog 2.1.1: cl211_fix_1"
-  },
-  "cl211_fix_2": "Fixed remote video playback over SMB / FTP / SFTP that stalled every few seconds, and the progress bar jumping back to the start after seeking.",
-  "@cl211_fix_2": {
-    "description": "changelog 2.1.1: cl211_fix_2"
-  },
-  "cl211_fix_3": "Fixed FTP occasionally taking a very long time to open or go up a directory.",
-  "@cl211_fix_3": {
-    "description": "changelog 2.1.1: cl211_fix_3"
-  },
-  "cl211_fix_4": "Fixed compression of large or many files hanging at 100%: ZIP compression is now streamed file by file, greatly reducing memory use while progress keeps advancing.",
-  "@cl211_fix_4": {
-    "description": "changelog 2.1.1: cl211_fix_4"
-  },
-  "cl211_fix_5": "Fixed the music player showing every track as \"FLAC x 24-bit\"; the real format is shown now, plus actual bit depth for lossless formats.",
-  "@cl211_fix_5": {
-    "description": "changelog 2.1.1: cl211_fix_5"
-  },
-  "cl211_fix_6": "Fixed plain (unencrypted) files wrongly asking for the vault password after configuring the vault or encrypting in place.",
-  "@cl211_fix_6": {
-    "description": "changelog 2.1.1: cl211_fix_6"
-  },
-  "cl211_fix_7": "Fixed two vault messages: a wrong password used to say \"please set the master password first\"; encrypt/decrypt result toasts were still Chinese in non-Chinese locales.",
-  "@cl211_fix_7": {
-    "description": "changelog 2.1.1: cl211_fix_7"
-  },
-  "cl212_features": "New",
-  "@cl212_features": {
-    "description": "v2.1.2 changelog: cl212_features"
-  },
-  "cl212_feat_1": "Switchable APK open method: Settings -> APK Install Settings gains an \"APK open method\" option to choose between the built-in installer and the system chooser. With the system chooser, Z3nF113 no longer intercepts APK opens, so Shizuku-based third-party installers such as InstallerX and InstallWithOptions can take over - no more long-pressing each file to pick \"Open with\" when installing in bulk.",
-  "@cl212_feat_1": {
-    "description": "v2.1.2 changelog: cl212_feat_1"
-  },
-  "cl212_ui": "UI & Interaction",
-  "@cl212_ui": {
-    "description": "v2.1.2 changelog: cl212_ui"
-  },
-  "cl212_ui_1": "Wider \"Size & Spacing\" range: the card spacing slider now goes down to -50% (previously 40% minimum). At 0% card borders touch; negative values overlap adjacent card borders into a single line. The default is now 0% (new installs start flush; existing settings are kept).",
-  "@cl212_ui_1": {
-    "description": "v2.1.2 changelog: cl212_ui_1"
-  },
-  "cl212_ui_2": "Custom shortcut dialog: \"Icon shape\" and \"Columns per row\" are now dropdowns instead of side-by-side buttons, for a more compact layout.",
-  "@cl212_ui_2": {
-    "description": "v2.1.2 changelog: cl212_ui_2"
-  },
-  "cl212_fixes": "Fixes",
-  "@cl212_fixes": {
-    "description": "v2.1.2 changelog: cl212_fixes"
-  },
-  "cl212_fix_1": "Fingerprint unlock now defaults to off: after install, fingerprint unlock under Settings -> Security is off until you turn it on, so biometric unlock is no longer enabled automatically.",
-  "@cl212_fix_1": {
-    "description": "v2.1.2 changelog: cl212_fix_1"
-  },
-  "cl212_fix_2": "Fixed being unable to reconfigure the APK security-scan API key: previously, once a key was saved, turning the switch off then on would not reopen the config page. The config page now opens both from the switch and by tapping the card.",
-  "@cl212_fix_2": {
-    "description": "v2.1.2 changelog: cl212_fix_2"
-  },
-  "cl212_fix_3": "Fixed \"permission denied\" from silent install even with Shizuku authorized: the Shizuku path now installs through a system PackageInstaller session instead of the shell install command that some systems block; the root path no longer passes an unnecessary downgrade flag.",
-  "@cl212_fix_3": {
-    "description": "v2.1.2 changelog: cl212_fix_3"
-  },
-  "cl213_fixes": "Bug fixes",
-  "@cl213_fixes": {
-    "description": "v2.1.3 changelog: cl213_fixes"
-  },
-  "cl213_feat_2": "Remote “always open with” choice is now remembered: once you choose to always open remote files with this app or an external app, files of the same type open directly without asking again.",
-  "@cl213_feat_2": {
-    "description": "v2.1.3 changelog: cl213_feat_2"
-  },
-  "cl213_fix_1": "Fixed: swiping left/right in the remote image viewer only cycled through already downloaded images. It now browses the other images of the current remote folder and downloads them on demand.",
-  "@cl213_fix_1": {
-    "description": "v2.1.3 changelog: cl213_fix_1"
-  },
-  "cl213_fix_2": "Fixed: some screens (e.g. the connection test dialog) showed Chinese text in Korean, Japanese, German and other languages because those values were never translated. All are now translated.",
-  "@cl213_fix_2": {
-    "description": "v2.1.3 changelog: cl213_fix_2"
-  },
-  "cl213_fix_3": "Fixed: Traditional Chinese (Taiwan) displayed Simplified Chinese for many texts.",
-  "@cl213_fix_3": {
-    "description": "v2.1.3 changelog: cl213_fix_3"
-  },
-  "cl213_features": "Remote browsing & error messages",
-  "@cl213_features": {
-    "description": "v2.1.3 changelog: cl213_features"
-  },
-  "cl213_feat_1": "Remote client errors (FTP / WebDAV / SFTP / SMB) now show clear, localized messages instead of raw English exceptions - e.g. connection failed, login failed, timeout, permission denied, file not found - so failures are easier to understand.",
-  "@cl213_feat_1": {
-    "description": "v2.1.3 changelog: cl213_feat_1"
-  },
   "remote_err_cancelled": "Operation cancelled",
   "@remote_err_cancelled": {
     "description": "v2.1.3 remote error localization: remote_err_cancelled"
@@ -7754,154 +5323,6 @@
   "vault_removed_from_list": "Removed from list",
   "@vault_removed_from_list": {
     "description": "vault/crypt: vault_removed_from_list"
-  },
-  "cl210_feat_6": "Decibel meter: open it from the toolbox or the side drawer to measure ambient noise in real time, with a live noise curve, a verdict for your surroundings and notes on how the level affects hearing.",
-  "@cl210_feat_6": {
-    "description": "changelog 2.1.0: cl210_feat_6"
-  },
-  "cl210_features": "New features",
-  "@cl210_features": {
-    "description": "changelog 2.1.0: cl210_features"
-  },
-  "cl210_feat_1": "Background video playback: a new \"Play in background\" entry keeps playback running after you leave the player, with play, pause and progress controls in the notification.",
-  "@cl210_feat_1": {
-    "description": "changelog 2.1.0: cl210_feat_1"
-  },
-  "cl210_feat_2": "Video sleep timer: stop playback after 15, 30, 45 or 60 minutes; a set timer can be cancelled at any time.",
-  "@cl210_feat_2": {
-    "description": "changelog 2.1.0: cl210_feat_2"
-  },
-  "cl210_feat_3": "Open with for folders: this entry used to appear for files only, and now works in grid, list and dual-pane views.",
-  "@cl210_feat_3": {
-    "description": "changelog 2.1.0: cl210_feat_3"
-  },
-  "cl210_feat_4": "Properties everywhere: the three-dot menu in the browser, in Recents and in the category pages can all show the properties of a file or folder.",
-  "@cl210_feat_4": {
-    "description": "changelog 2.1.0: cl210_feat_4"
-  },
-  "cl210_feat_5": "The home folder can be cleared: a folder already set as home shows \"Cancel set as home\" in its menu.",
-  "@cl210_feat_5": {
-    "description": "changelog 2.1.0: cl210_feat_5"
-  },
-  "cl210_ui": "Interface and interaction",
-  "@cl210_ui": {
-    "description": "changelog 2.1.0: cl210_ui"
-  },
-  "cl210_ui_1": "The three-dot menu is now an icon grid: the icon sits above the label, long labels wrap to two lines, and items are laid out in three or four columns depending on their number.",
-  "@cl210_ui_1": {
-    "description": "changelog 2.1.0: cl210_ui_1"
-  },
-  "cl210_ui_2": "The browser and category menus now share one order, with \"Set as home\" sitting where \"Show in location\" is.",
-  "@cl210_ui_2": {
-    "description": "changelog 2.1.0: cl210_ui_2"
-  },
-  "cl210_ui_3": "Better alignment in the icon grid: when long translated labels wrap, the icons in a row still stay on the same horizontal line.",
-  "@cl210_ui_3": {
-    "description": "changelog 2.1.0: cl210_ui_3"
-  },
-  "cl210_ui_4": "The three-dot button on files and folders is now vertical, in grid, list and compact views.",
-  "@cl210_ui_4": {
-    "description": "changelog 2.1.0: cl210_ui_4"
-  },
-  "cl210_ui_5": "Video playback: swiping to seek no longer interrupts playback, and the lock button moved to the middle of the left edge where it stays visible.",
-  "@cl210_ui_5": {
-    "description": "changelog 2.1.0: cl210_ui_5"
-  },
-  "cl210_fixes": "Fixes",
-  "@cl210_fixes": {
-    "description": "changelog 2.1.0: cl210_fixes"
-  },
-  "cl210_fix_1": "Fixed files, folders and archives not being created inside restricted Android/data and Android/obb folders: the write path strategy was corrected and permission is now granted per app folder.",
-  "@cl210_fix_1": {
-    "description": "changelog 2.1.0: cl210_fix_1"
-  },
-  "cl210_fix_2": "Creation no longer fails silently: the reason is now shown, and creating directly in Android/data prompts you to open a specific app folder first.",
-  "@cl210_fix_2": {
-    "description": "changelog 2.1.0: cl210_fix_2"
-  },
-  "cl210_fix_3": "Fixed \"Pin to top\" in the category page multi-select menu doing nothing (the pin was saved but the list was never re-ordered), and corrected the menu label to \"Unpin\".",
-  "@cl210_fix_3": {
-    "description": "changelog 2.1.0: cl210_fix_3"
-  },
-  "cl210_fix_4": "Fixed \"Cancel set as home\" not working: the home setting was not actually cleared.",
-  "@cl210_fix_4": {
-    "description": "changelog 2.1.0: cl210_fix_4"
-  },
-  "cl210_fix_5": "Fixed \"Properties\" not responding on some pages.",
-  "@cl210_fix_5": {
-    "description": "changelog 2.1.0: cl210_fix_5"
-  },
-  "cl200_notice": "Version and package name change (please read)",
-  "@cl200_notice": {
-    "description": "changelog 2.0.0: cl200_notice"
-  },
-  "cl200_notice_1": "This release is 2.0.0 and the package name (application ID) changes from com.sequl.zenfile to com.sequl.zenfile2. Version 2.0 installs as a separate app and will not overwrite 1.x.",
-  "@cl200_notice_1": {
-    "description": "changelog 2.0.0: cl200_notice_1"
-  },
-  "cl200_notice_2": "Why: the vault encryption architecture has been reworked and is no longer compatible with vault data from older versions. A new package name lets both versions coexist, so an overwriting install cannot destroy your old vault data.",
-  "@cl200_notice_2": {
-    "description": "changelog 2.0.0: cl200_notice_2"
-  },
-  "cl200_notice_3": "Back up first: in the old version open Vault, then Backup / Restore, then Export backup; then in the new version open Vault, then Backup / Restore, then Import backup.",
-  "@cl200_notice_3": {
-    "description": "changelog 2.0.0: cl200_notice_3"
-  },
-  "cl200_notice_4": "Uninstall the old version only after you have confirmed the new one is complete. Sandbox-encrypted files live in the private app directory and are erased when the app is uninstalled, so never uninstall first.",
-  "@cl200_notice_4": {
-    "description": "changelog 2.0.0: cl200_notice_4"
-  },
-  "cl200_notice_5": "Because the package name changed, permissions granted per package such as Shizuku must be granted again in the new version.",
-  "@cl200_notice_5": {
-    "description": "changelog 2.0.0: cl200_notice_5"
-  },
-  "cl200_vault": "Vault",
-  "@cl200_vault": {
-    "description": "changelog 2.0.0: cl200_vault"
-  },
-  "cl200_vault_1": "Multiple password profiles: bind a different password profile to each folder. Encryption and decryption happen entirely on this device, and the master password and salt never leave it.",
-  "@cl200_vault_1": {
-    "description": "changelog 2.0.0: cl200_vault_1"
-  },
-  "cl200_vault_2": "Remote encrypted folders: link an rclone crypt folder on your cloud drive and browse it with plain names, with streaming playback for audio and video and no need to download the whole file.",
-  "@cl200_vault_2": {
-    "description": "changelog 2.0.0: cl200_vault_2"
-  },
-  "cl200_vault_3": "In-place encryption: files are encrypted where they are, so the location and folder structure stay unchanged. The browser adds a lock badge and other apps only see ciphertext names.",
-  "@cl200_vault_3": {
-    "description": "changelog 2.0.0: cl200_vault_3"
-  },
-  "cl200_vault_4": "Help page: the \"Activated\" badge in the top-right corner of the vault is replaced by a \"Help\" button that explains the highlights, basic operations and compatibility.",
-  "@cl200_vault_4": {
-    "description": "changelog 2.0.0: cl200_vault_4"
-  },
-  "cl200_settings": "Settings changes",
-  "@cl200_settings": {
-    "description": "changelog 2.0.0: cl200_settings"
-  },
-  "cl200_settings_1": "Security settings has moved from the vault home page to the Settings page, so every entry is now in one place.",
-  "@cl200_settings_1": {
-    "description": "changelog 2.0.0: cl200_settings_1"
-  },
-  "cl200_fixes": "Fixes and improvements",
-  "@cl200_fixes": {
-    "description": "changelog 2.0.0: cl200_fixes"
-  },
-  "cl200_fix_1": "Fixed all files in a remote encrypted folder showing the unknown-format icon in the browser.",
-  "@cl200_fix_1": {
-    "description": "changelog 2.0.0: cl200_fix_1"
-  },
-  "cl200_fix_2": "Fixed remote encrypted audio and video failing to stream and images failing to render, which happened when a cloud drive does not report the file size and the decrypted size became 0.",
-  "@cl200_fix_2": {
-    "description": "changelog 2.0.0: cl200_fix_2"
-  },
-  "cl200_fix_3": "Fixed thumbnails never loading in remote encrypted folders.",
-  "@cl200_fix_3": {
-    "description": "changelog 2.0.0: cl200_fix_3"
-  },
-  "cl200_fix_4": "Improved streaming performance by removing a redundant network request per chunk, making playback and seeking of remote encrypted media much smoother.",
-  "@cl200_fix_4": {
-    "description": "changelog 2.0.0: cl200_fix_4"
   },
   "vault_help": "Help",
   "@vault_help": {
@@ -8075,30 +5496,6 @@
   "@vault_remote_encrypt": {
     "description": "crypt: vault_remote_encrypt"
   },
-  "vault_import_source_title": "Choose encryption source",
-  "@vault_import_source_title": {
-    "description": "crypt: vault_import_source_title"
-  },
-  "vault_import_source_remote": "Remote",
-  "@vault_import_source_remote": {
-    "description": "crypt: vault_import_source_remote"
-  },
-  "vault_import_source_remote_desc": "Link a remote encrypted folder, or encrypt local files and upload",
-  "@vault_import_source_remote_desc": {
-    "description": "crypt: vault_import_source_remote_desc"
-  },
-  "vault_link_remote_crypt_desc": "Link an existing rclone crypt folder on the server (decrypted on device)",
-  "@vault_link_remote_crypt_desc": {
-    "description": "crypt: vault_link_remote_crypt_desc"
-  },
-  "vault_encrypt_upload": "Encrypt and upload to remote",
-  "@vault_encrypt_upload": {
-    "description": "crypt: vault_encrypt_upload"
-  },
-  "vault_encrypt_upload_desc": "Pick local files, encrypt them and upload to the remote server",
-  "@vault_encrypt_upload_desc": {
-    "description": "crypt: vault_encrypt_upload_desc"
-  },
   "vault_encrypt_uploading": "Encrypting and uploading...",
   "@vault_encrypt_uploading": {
     "description": "crypt: vault_encrypt_uploading"
@@ -8114,14 +5511,6 @@
   "crypt_remote_upload": "Encrypt and upload",
   "@crypt_remote_upload": {
     "description": "crypt: crypt_remote_upload"
-  },
-  "crypt_remote_download": "Decrypt and download",
-  "@crypt_remote_download": {
-    "description": "crypt: crypt_remote_download"
-  },
-  "crypt_remote_downloading": "Decrypting and downloading...",
-  "@crypt_remote_downloading": {
-    "description": "crypt: crypt_remote_downloading"
   },
   "crypt_remote_download_done": "Decrypted download complete",
   "@crypt_remote_download_done": {
@@ -8186,10 +5575,6 @@
   "vault_load_error": "Failed to load vault: {error}",
   "@vault_load_error": {
     "description": "vault/crypt: vault_load_error"
-  },
-  "vault_restore_folder_hint": "For folders, long-press and choose \"Restore\" to view them at the original location",
-  "@vault_restore_folder_hint": {
-    "description": "vault/crypt: vault_restore_folder_hint"
   },
   "vault_decrypt_open_failed": "Failed to decrypt and open: {error}",
   "@vault_decrypt_open_failed": {
@@ -8307,46 +5692,6 @@
   "@crypt_profile_sandbox_message": {
     "description": "crypt: crypt_profile_sandbox_message"
   },
-  "crypt_mount_section": "Encrypted locations",
-  "@crypt_mount_section": {
-    "description": "crypt: crypt_mount_section"
-  },
-  "crypt_settings_subtitle": "Manage encrypted folders and mount points",
-  "@crypt_settings_subtitle": {
-    "description": "crypt: crypt_settings_subtitle"
-  },
-  "crypt_add_mount": "Add Encrypted Folder",
-  "@crypt_add_mount": {
-    "description": "crypt: crypt_add_mount"
-  },
-  "crypt_edit_mount": "Edit Encrypted Folder",
-  "@crypt_edit_mount": {
-    "description": "crypt: crypt_edit_mount"
-  },
-  "crypt_no_mounts_title": "No Encrypted Folders",
-  "@crypt_no_mounts_title": {
-    "description": "crypt: crypt_no_mounts_title"
-  },
-  "crypt_no_mounts_subtitle": "Tap the button below to add your first encrypted folder",
-  "@crypt_no_mounts_subtitle": {
-    "description": "crypt: crypt_no_mounts_subtitle"
-  },
-  "crypt_field_name": "Name",
-  "@crypt_field_name": {
-    "description": "crypt: crypt_field_name"
-  },
-  "crypt_field_name_hint": "Optional, uses folder name if empty",
-  "@crypt_field_name_hint": {
-    "description": "crypt: crypt_field_name_hint"
-  },
-  "crypt_field_path": "Folder Path",
-  "@crypt_field_path": {
-    "description": "crypt: crypt_field_path"
-  },
-  "crypt_field_path_hint": "Select folder to encrypt",
-  "@crypt_field_path_hint": {
-    "description": "crypt: crypt_field_path_hint"
-  },
   "crypt_field_password": "Password",
   "@crypt_field_password": {
     "description": "crypt: crypt_field_password"
@@ -8354,10 +5699,6 @@
   "crypt_field_confirm_password": "Confirm Password",
   "@crypt_field_confirm_password": {
     "description": "crypt: crypt_field_confirm_password"
-  },
-  "crypt_error_path_required": "Please select a folder path",
-  "@crypt_error_path_required": {
-    "description": "crypt: crypt_error_path_required"
   },
   "crypt_error_password_required": "Please enter a password",
   "@crypt_error_password_required": {
@@ -8370,10 +5711,6 @@
   "crypt_error_password_mismatch": "Passwords do not match",
   "@crypt_error_password_mismatch": {
     "description": "crypt: crypt_error_password_mismatch"
-  },
-  "crypt_section_mode": "Encryption Mode",
-  "@crypt_section_mode": {
-    "description": "crypt: crypt_section_mode"
   },
   "crypt_mode_inplace": "In-place Encryption",
   "@crypt_mode_inplace": {
@@ -8390,14 +5727,6 @@
   "crypt_mode_sandbox_desc": "Files moved to sandbox, more secure but slightly slower",
   "@crypt_mode_sandbox_desc": {
     "description": "crypt: crypt_mode_sandbox_desc"
-  },
-  "crypt_section_advanced": "Advanced Options",
-  "@crypt_section_advanced": {
-    "description": "crypt: crypt_section_advanced"
-  },
-  "crypt_advanced_toggle": "Show advanced encryption options",
-  "@crypt_advanced_toggle": {
-    "description": "crypt: crypt_advanced_toggle"
   },
   "crypt_field_filename_enc": "Filename Encryption",
   "@crypt_field_filename_enc": {
@@ -8427,81 +5756,17 @@
   "@crypt_action_browse": {
     "description": "crypt: crypt_action_browse"
   },
-  "crypt_delete_title": "Delete Encrypted Folder",
-  "@crypt_delete_title": {
-    "description": "crypt: crypt_delete_title"
-  },
-  "crypt_delete_message": "Delete encryption config for \"{name}\"? Files will not be deleted.",
-  "@crypt_delete_message": {
-    "description": "crypt: crypt_delete_message"
-  },
   "crypt_filename_enc": "Filename Enc",
   "@crypt_filename_enc": {
     "description": "crypt: crypt_filename_enc"
-  },
-  "crypt_share_title": "Share Encrypted Folder",
-  "@crypt_share_title": {
-    "description": "crypt: crypt_share_title"
-  },
-  "crypt_share_hint": "Scan the QR code to import encryption config. Password is required to decrypt files.",
-  "@crypt_share_hint": {
-    "description": "crypt: crypt_share_hint"
-  },
-  "crypt_action_share": "Share",
-  "@crypt_action_share": {
-    "description": "crypt: crypt_action_share"
-  },
-  "crypt_share_password_note": "Password is NOT included in the QR code. Share it separately via a secure channel.",
-  "@crypt_share_password_note": {
-    "description": "crypt: crypt_share_password_note"
-  },
-  "crypt_action_encrypt": "Encrypt Now",
-  "@crypt_action_encrypt": {
-    "description": "crypt: crypt_action_encrypt"
   },
   "crypt_action_decrypt": "Decrypt",
   "@crypt_action_decrypt": {
     "description": "crypt: crypt_action_decrypt"
   },
-  "crypt_encrypt_title": "Encryption Confirmation",
-  "@crypt_encrypt_title": {
-    "description": "crypt: crypt_encrypt_title"
-  },
-  "crypt_encrypt_message": "This will encrypt all files and subfolders. After encryption, other file managers cannot view file contents or names. Continue?",
-  "@crypt_encrypt_message": {
-    "description": "crypt: crypt_encrypt_message"
-  },
-  "crypt_encrypting": "Encrypting...",
-  "@crypt_encrypting": {
-    "description": "crypt: crypt_encrypting"
-  },
-  "crypt_encrypt_success": "Encryption completed",
-  "@crypt_encrypt_success": {
-    "description": "crypt: crypt_encrypt_success"
-  },
   "crypt_encrypt_failed": "Encryption failed: {error}",
   "@crypt_encrypt_failed": {
     "description": "crypt: crypt_encrypt_failed"
-  },
-  "crypt_decrypt_title": "Decryption Confirmation",
-  "@crypt_decrypt_title": {
-    "description": "crypt: crypt_decrypt_title"
-  },
-  "crypt_decrypt_message": "This will decrypt all files and subfolders. After decryption, files will be restored to normal. Continue?",
-  "@crypt_decrypt_message": {
-    "description": "crypt: crypt_decrypt_message"
-  },
-  "crypt_decrypting": "Decrypting...",
-  "@crypt_decrypting": {
-    "description": "crypt: crypt_decrypting"
-  },
-  "crypt_decrypt_success": "Decryption completed",
-  "@crypt_decrypt_success": {
-    "description": "crypt: crypt_decrypt_success"
-  },
-  "crypt_decrypt_failed": "Decryption failed: {error}",
-  "@crypt_decrypt_failed": {
-    "description": "crypt: crypt_decrypt_failed"
   },
   "crypt_filename_enc_off": "Off",
   "@crypt_filename_enc_off": {
@@ -8551,10 +5816,6 @@
   "@vault_encrypt_new_files_done": {
     "description": "vault/crypt: vault_encrypt_new_files_done"
   },
-  "vault_encrypt_files": "+ Encrypt Files",
-  "@vault_encrypt_files": {
-    "description": "vault/crypt: vault_encrypt_files"
-  },
   "vault_select_encryption_method": "Select Encryption Method",
   "@vault_select_encryption_method": {
     "description": "vault/crypt: vault_select_encryption_method"
@@ -8591,25 +5852,9 @@
   "@vault_encrypting": {
     "description": "vault/crypt: vault_encrypting"
   },
-  "vault_encrypting_desc": "Encrypting selected files/folders, please wait...",
-  "@vault_encrypting_desc": {
-    "description": "vault/crypt: vault_encrypting_desc"
-  },
-  "vault_inplace_encrypt_done": "In-place encryption completed, {count} files/folders encrypted",
-  "@vault_inplace_encrypt_done": {
-    "description": "vault/crypt: vault_inplace_encrypt_done"
-  },
   "vault_encrypt_failed": "Encryption failed: {error}",
   "@vault_encrypt_failed": {
     "description": "vault/crypt: vault_encrypt_failed"
-  },
-  "vault_inplace_section": "In-place Encryption",
-  "@vault_inplace_section": {
-    "description": "vault/crypt: vault_inplace_section"
-  },
-  "vault_open_location": "Open Location",
-  "@vault_open_location": {
-    "description": "vault/crypt: vault_open_location"
   },
   "vault_decrypt_action": "Decrypt",
   "@vault_decrypt_action": {
@@ -8634,18 +5879,6 @@
   "crypt_set_master_password": "Set Encryption Master Password",
   "@crypt_set_master_password": {
     "description": "vault/crypt: crypt_set_master_password"
-  },
-  "vault_section_unencrypted": "Unencrypted files",
-  "@vault_section_unencrypted": {
-    "description": "vault: vault_section_unencrypted"
-  },
-  "vault_section_inplace_files": "In-place encrypted files",
-  "@vault_section_inplace_files": {
-    "description": "vault: vault_section_inplace_files"
-  },
-  "vault_section_sandbox_files": "Sandbox encrypted files",
-  "@vault_section_sandbox_files": {
-    "description": "vault: vault_section_sandbox_files"
   },
   "vault_import_files": "Import files/folders",
   "@vault_import_files": {
@@ -8792,10 +6025,6 @@
       }
     }
   },
-  "ui_open_with_text_editor": "Open with text editor",
-  "@ui_open_with_text_editor": {
-    "description": "File action menu: open (and edit) any file with the built-in text editor"
-  },
   "ui_delete_confirm_dont_ask": "Don't ask again",
   "ui_delete_confirm_dont_ask_title": "Turn off delete confirmation?",
   "ui_delete_confirm_dont_ask_hint": "Files will be deleted without asking again. You can turn it back on in General → Media & Default Actions → Delete Confirmation.",
@@ -8814,8 +6043,6 @@
     "description": "audio_player_screen.dart OpenSL ES output switch subtitle"
   },
   "ui_transfers": "Connections",
-  "ui_profile": "Profile",
-  "msg_coming_soon": "Coming soon",
   "toolbox_text_editor": "Text Editor",
   "@toolbox_text_editor": {
     "description": "toolbox: text editor entry"
@@ -8851,10 +6078,6 @@
   "ui_text_editor_import": "Import text file",
   "@ui_text_editor_import": {
     "description": "text editor: import text file"
-  },
-  "ui_bottom_tab_bar": "Navigation Bar",
-  "@ui_bottom_tab_bar": {
-    "description": "Navigation bar (visibility + position)"
   },
   "@ui_nav_bar_settings": {
     "description": "Navigation bar settings (entry title in General & behavior)"
@@ -8926,10 +6149,6 @@
   "@paste_keep_clipboard": {
     "description": "ui\\widgets\\clipboard_menu_sheet.dart"
   },
-  "paste_keep_clipboard_desc": "Clipboard is cleared after paste when unchecked",
-  "@paste_keep_clipboard_desc": {
-    "description": "ui\\widgets\\clipboard_menu_sheet.dart"
-  },
   "share_normal_share": "Normal share",
   "@share_normal_share": {
     "description": "Share mode: share original files as-is"
@@ -8992,10 +6211,6 @@
   "@ui_web_share_password_generated": {
     "description": "Security setting: ui_web_share_password_generated"
   },
-  "ui_web_share_password_required_for_tunnel": "An access password is required for internet sharing",
-  "@ui_web_share_password_required_for_tunnel": {
-    "description": "Security setting: ui_web_share_password_required_for_tunnel"
-  },
   "crypt_auto_encrypt_section": "Auto associate",
   "@crypt_auto_encrypt_section": {
     "description": "Auto-encrypt new files feature: crypt_auto_encrypt_section"
@@ -9007,10 +6222,6 @@
   "crypt_auto_encrypt_desc": "When on, browsing a local folder detects ciphertext, registers it in the vault \"In-place encryption\" list and shows plaintext names right away; when off, the browser shows files exactly as they are on disk (encrypted files appear under their ciphertext names, but still open and decrypt normally); off by default",
   "@crypt_auto_encrypt_desc": {
     "description": "Auto-encrypt new files feature: crypt_auto_encrypt_desc"
-  },
-  "crypt_auto_encrypt_watching": "{count} local encrypted folder(s) associated",
-  "@crypt_auto_encrypt_watching": {
-    "description": "Auto-encrypt new files feature: crypt_auto_encrypt_watching"
   },
   "crypt_auto_remote_title": "Auto-associate remote encrypted files",
   "@crypt_auto_remote_title": {
@@ -9097,7 +6308,6 @@
   "lyric_color_current_desc": "The word being sung",
   "lyric_color_played": "Played",
   "lyric_color_played_desc": "Lyrics already sung",
-  "lyric_color_default": "Default",
   "lyric_color_reset": "Reset to default",
   "lyric_offset": "Lyric offset",
   "lyric_offset_desc": "Shift the timing of all lyrics: negative = earlier, positive = later",
@@ -9108,9 +6318,6 @@
   "lyric_offset_clear_current": "Clear song offset",
   "lyric_offset_input_title": "Enter offset",
   "lyric_offset_input_hint": "Offset (seconds)",
-  "@ui_clone_to_user": {
-    "description": "app_options_sheet.dart / file_action_dialogs.dart：把应用克隆到分身用户的动作"
-  },
   "@ui_bottom_tab_slot_disabled": {
     "description": "quick_categories_grid.dart：底部导航槽位被「关闭」后配置行上的状态文案"
   },
@@ -9143,10 +6350,6 @@
     "description": "设置页主列表顶层入口「导航栏设置」标题，点击打开 NavBarSettingsSheet（v2.2 新增）"
   },
   "ui_settings_nav_and_bar": "Navigation Bar Settings",
-  "@ui_settings_nav_and_bar_desc": {
-    "description": "「导航栏设置」入口副标题"
-  },
-  "ui_settings_nav_and_bar_desc": "Show/hide, position, opacity and labels",
   "@ui_settings_appearance_desc": {
     "description": "「通用设置 → 外观与主题」入口卡副标题（v2.3 分组子页新增）"
   },
@@ -9229,10 +6432,6 @@
     }
   },
   "ui_clone_done_many": "Generated {n} clone packages",
-  "@ui_clone_view": {
-    "description": "app_clone_manager_screen.dart：成功提示上跳转克隆管理页的动作"
-  },
-  "ui_clone_view": "View",
   "@ui_clone_split_unsupported": {
     "description": "app_clone_manager_screen.dart：拆分 APK（App Bundle）不支持克隆提示"
   },
@@ -9379,7 +6578,6 @@
   "thanks_opensource_note": "Z3nF113 stands on the shoulders of these excellent open-source components (in no particular order):",
   "thanks_feedback_section": "Suggestions & Feedback",
   "thanks_feedback_note": "Thanks to the following users for their valuable suggestions and bug reports that made Z3nF113 better:",
-  "thanks_github_note": "As well as everyone who reported issues via GitHub Issues:",
   "dup_files_title": "Duplicate files",
   "dup_files_desc": "Find files with identical content and pre-select the older copies to clean up",
   "dup_scan_button": "Scan",
@@ -9452,109 +6650,5 @@
       }
     }
   },
-  "dup_failed": "Cleanup failed, please check permissions and try again",
-  "smb_share_enum_failed_title": "Can't fetch the share list",
-  "@smb_share_enum_failed_title": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_enum_failed_body": "The server refused the share list query (common on Windows with a standard account). You can enter the share name manually to connect directly.",
-  "@smb_share_enum_failed_body": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_manual_btn": "Enter share name",
-  "@smb_share_manual_btn": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_input_title": "Share name",
-  "@smb_share_input_title": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_input_body": "Enter the share's own name (e.g. Share, D, Documents) — no IP address and no slashes.",
-  "@smb_share_input_body": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_input_hint": "e.g. Share or D",
-  "@smb_share_input_hint": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_input_ok": "Connect",
-  "@smb_share_input_ok": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "smb_share_input_cancel": "Cancel",
-  "@smb_share_input_cancel": {
-    "description": "ui/screens/remote_explorer_screen.dart"
-  },
-  "docSheetPreviewTruncated": "This sheet is large; only the first {shown} rows are previewed. Tap the button in the top-right corner to open it in an external app for the full content",
-  "@docSheetPreviewTruncated": {
-    "placeholders": {
-      "shown": {
-        "type": "int"
-      }
-    }
-  },
-  "@msg_permission_request_title": {
-    "description": "Title of the permission request dialog"
-  },
-  "msg_permission_request_title": "Permission Request",
-  "@msg_permission_request_desc": {
-    "description": "Description text for the permission request dialog"
-  },
-  "msg_permission_request_desc": "To access files on your device, you need to manually grant Z3nF113 the [All files access] permission. Tap OK to open Settings, select [Z3nF113] and enable the permission.",
-  "@fusebypass": {
-    "description": "ui\\widgets\\restricted_folder_banner.dart - 绕过FUSE限制"
-  },
-  "fusebypass": "One-tap compatible access",
-  "@log_v1_1_1_line1": {
-    "description": "Changelog v1.1.1 line 1"
-  },
-  "log_v1_1_1_line1": "📹 Video Player",
-  "@log_v1_1_1_line2": {
-    "description": "Changelog v1.1.1 line 2"
-  },
-  "log_v1_1_1_line2": "External subtitles: automatically detects subtitle files (e.g. .srt, .ass) with the same name in the same folder as the video, while keeping the option to load subtitle files manually.",
-  "@log_v1_1_1_line3": {
-    "description": "Changelog v1.1.1 line 3"
-  },
-  "log_v1_1_1_line3": "Added custom aspect-ratio scaling to fit notched and non-standard screens.",
-  "@log_v1_1_1_line4": {
-    "description": "Changelog v1.1.1 line 4"
-  },
-  "log_v1_1_1_line4": "🎵 Audio Player",
-  "@log_v1_1_1_line5": {
-    "description": "Changelog v1.1.1 line 5"
-  },
-  "log_v1_1_1_line5": "Fixed UI display issues on landscape devices such as tablets and car head units for a better large-screen experience.",
-  "@log_v1_1_1_line6": {
-    "description": "Changelog v1.1.1 line 6"
-  },
-  "log_v1_1_1_line6": "📂 File Browsing & Operations",
-  "@log_v1_1_1_line7": {
-    "description": "Changelog v1.1.1 line 7"
-  },
-  "log_v1_1_1_line7": "Unified the width of the side drawer and the quick-action popup for a more consistent look.",
-  "@log_v1_1_1_line8": {
-    "description": "Changelog v1.1.1 line 8"
-  },
-  "log_v1_1_1_line8": "Common actions in the quick-action panel can now be collapsed/expanded, and the state is remembered for next time.",
-  "@log_v1_1_1_line9": {
-    "description": "Changelog v1.1.1 line 9"
-  },
-  "log_v1_1_1_line9": "Changed file opening: tapping a file now opens it in this app by default; to use another app, select the file and choose \"Open with\" from the top three-dot menu or the \"More\" option in the bottom action bar.",
-  "@log_v1_1_1_line10": {
-    "description": "Changelog v1.1.1 line 10"
-  },
-  "log_v1_1_1_line10": "🗂️ Category Page",
-  "@log_v1_1_1_line11": {
-    "description": "Changelog v1.1.1 line 11"
-  },
-  "log_v1_1_1_line11": "Default layout changed to 4 columns per row for a more compact view.",
-  "@log_v1_1_1_line12": {
-    "description": "Changelog v1.1.1 line 12"
-  },
-  "log_v1_1_1_line12": "You can switch between 3 and 4 columns per row in the \"Custom shortcuts\" settings.",
-  "@log_v1_1_1_line13": {
-    "description": "Changelog v1.1.1 line 13"
-  },
-  "log_v1_1_1_line13": "Long-press and drag category icons to reorder categories freely."
+  "dup_failed": "Cleanup failed, please check permissions and try again"
 }

@@ -7,7 +7,6 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:z3nf113/services/webdav_debug_log.dart';
 import 'package:z3nf113/services/build_trigger_counter.dart';
