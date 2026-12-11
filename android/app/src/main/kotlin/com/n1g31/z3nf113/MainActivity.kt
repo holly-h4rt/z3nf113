@@ -2278,13 +2278,11 @@ class MainActivity : AudioServiceFragmentActivity() {
             when (call.method) {
                 "startWebSharingService" -> {
                     val url = call.argument<String>("url") ?: "http://127.0.0.1:8080"
-                    val isInternet = call.argument<Boolean>("isInternet") ?: false
-                    val title = call.argument<String>("title") ?: if (isInternet) "Z3nF113 Internet Web Share" else "Z3nF113 Local Web Share"
+                    val title = call.argument<String>("title") ?: "Z3nF113 Local Web Share"
                     val contentText = call.argument<String>("contentText") ?: "Running at $url"
                     try {
                         val intent = Intent(this, WebSharingForegroundService::class.java).apply {
                             putExtra("url", url)
-                            putExtra("isInternet", isInternet)
                             putExtra("title", title)
                             putExtra("contentText", contentText)
                         }
