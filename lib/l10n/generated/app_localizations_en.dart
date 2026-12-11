@@ -6108,4 +6108,46 @@ class L10nEn extends L10n {
   @override
   String get dup_failed =>
       'Cleanup failed, please check permissions and try again';
+
+  @override
+  String get ui_settings_diagnostics => 'Diagnostics';
+
+  @override
+  String get ui_debug_logs => 'Debug logs';
+
+  @override
+  String get ui_debug_logs_desc => 'View app output and Android logcat';
+
+  @override
+  String get debug_logs_app_tab => 'App';
+
+  @override
+  String get debug_logs_logcat_tab => 'Logcat';
+
+  @override
+  String get debug_logs_filter_hint => 'Filter logs';
+
+  @override
+  String get debug_logs_auto_refresh => 'Auto refresh';
+
+  @override
+  String get debug_logs_warning =>
+      'Logs can contain file paths and other sensitive data. Review before sharing.';
+
+  @override
+  String get debug_logs_empty => 'No log entries yet.';
+
+  @override
+  String get debug_logs_copied => 'Logs copied to clipboard.';
+
+  @override
+  String get debug_logs_share_subject => 'Z3nF113 debug logs';
+
+  @override
+  String debug_logs_export_failed(String error) {
+    return 'Could not export logs: $error';
+  }
+
+  @override
+  String get debug_logs_cleared => 'Logs cleared.';
 }

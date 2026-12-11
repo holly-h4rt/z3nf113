@@ -11027,6 +11027,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Cleanup failed, please check permissions and try again'**
   String get dup_failed;
+
+  /// Settings section header for diagnostic tools
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get ui_settings_diagnostics;
+
+  /// Title of the in-app log viewer screen
+  ///
+  /// In en, this message translates to:
+  /// **'Debug logs'**
+  String get ui_debug_logs;
+
+  /// Subtitle of the debug logs settings entry
+  ///
+  /// In en, this message translates to:
+  /// **'View app output and Android logcat'**
+  String get ui_debug_logs_desc;
+
+  /// Tab label for captured Dart and Flutter output
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get debug_logs_app_tab;
+
+  /// Tab label for Android logcat output
+  ///
+  /// In en, this message translates to:
+  /// **'Logcat'**
+  String get debug_logs_logcat_tab;
+
+  /// Hint text of the debug log filter field
+  ///
+  /// In en, this message translates to:
+  /// **'Filter logs'**
+  String get debug_logs_filter_hint;
+
+  /// Label of the auto-refresh switch in the debug log screen
+  ///
+  /// In en, this message translates to:
+  /// **'Auto refresh'**
+  String get debug_logs_auto_refresh;
+
+  /// Warning shown at the top of the debug log screen
+  ///
+  /// In en, this message translates to:
+  /// **'Logs can contain file paths and other sensitive data. Review before sharing.'**
+  String get debug_logs_warning;
+
+  /// Empty state of the debug log screen
+  ///
+  /// In en, this message translates to:
+  /// **'No log entries yet.'**
+  String get debug_logs_empty;
+
+  /// Snackbar shown after copying debug logs
+  ///
+  /// In en, this message translates to:
+  /// **'Logs copied to clipboard.'**
+  String get debug_logs_copied;
+
+  /// Subject line when sharing debug logs
+  ///
+  /// In en, this message translates to:
+  /// **'Z3nF113 debug logs'**
+  String get debug_logs_share_subject;
+
+  /// Snackbar shown when exporting debug logs fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export logs: {error}'**
+  String debug_logs_export_failed(String error);
+
+  /// Snackbar shown after clearing the displayed logs
+  ///
+  /// In en, this message translates to:
+  /// **'Logs cleared.'**
+  String get debug_logs_cleared;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

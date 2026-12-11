@@ -23,6 +23,7 @@ import 'core/navigator_key.dart';
 import 'providers/file_manager_provider.dart';
 import 'providers/media_provider.dart';
 import 'services/preferences_service.dart';
+import 'services/debug_log_service.dart';
 import 'services/startup_gate.dart';
 import 'services/webdav_debug_log.dart';
 import 'services/thumb_byte_cache.dart';
@@ -98,6 +99,7 @@ void main() {
   runZonedGuarded(
     () async {
       Z3nF113Binding.ensureInitialized();
+      DebugLogService.instance.addAppLine('[boot] in-app log capture started');
       final messenger = ServicesBinding.instance.defaultBinaryMessenger;
       if (messenger is InputTraceMessenger) {
         messenger.verifyInstalled();
@@ -276,6 +278,14 @@ void main() {
       _logRuntimeError('异步错误', error, stackTrace);
       CrashForensicsService.recordError('runZonedGuarded', error, stackTrace);
     },
+    // Mirror print/debugPrint into the in-app log viewer. debugPrint routes
+    // through print, so this single hook captures both without duplicates.
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) {
+        DebugLogService.instance.addAppLine(line);
+        parent.print(zone, line);
+      },
+    ),
   );
 }
 
