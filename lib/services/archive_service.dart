@@ -48,6 +48,17 @@ class ArchiveContentUnavailableException implements Exception {
   String toString() => 'Archive content unavailable: $entryName';
 }
 
+/// 条目名会写到目标目录之外（Zip Slip / 绝对路径 / 盘符）。
+///
+/// 遇到这种条目必须拒绝整个解压，而不是静默跳过或继续写入：继续写会让
+/// 恶意压缩包覆盖目标目录之外的文件。
+class ArchiveUnsafeEntryException implements Exception {
+  const ArchiveUnsafeEntryException(this.entryName);
+  final String entryName;
+  @override
+  String toString() => 'Unsafe archive entry: $entryName';
+}
+
 /// 遍历源路径，收集所有「文件条目 + 空目录」供流式压缩使用。
 /// 返回结构：{ files: `List<MapEntry<String,String>>`: (fullPath -> relPath), emptyDirs: `List<String>` }
 Map<String, dynamic> _collectEntries(List<String> sourcePaths) {
@@ -167,6 +178,47 @@ class TolerantInputFileStream extends InputFileStream {
 }
 
 class ArchiveService {
+  /// 把压缩包条目名解析为安全的落盘路径，防止 Zip Slip。
+  ///
+  /// 返回 `null` 表示条目名非法（绝对路径、Windows 盘符、`..` 段、NUL），
+  /// 调用方必须拒绝该条目。绝不能把原始条目名直接拼到目标目录上。
+  /// `.`/`./` 这类指向根目录本身的空操作条目应先由 [isNoopExtractEntry]
+  /// 跳过（否则这里也会返回 `null`，被误当成攻击）。
+  ///
+  /// 即使 `a/../b` 归一化后仍在根目录内也一并拒绝：目标目录里若已有指向
+  /// 外部的符号链接，`a/..` 会先被内核解析到链接目标，再跳出根目录；Dart
+  /// 没有 `openat`/`O_NOFOLLOW`，无法原子地规避这种竞态，只能拒绝 `..`。
+  static String? safeExtractPath(String destinationDir, String entryName) {
+    if (entryName.isEmpty || entryName.contains('\u0000')) return null;
+
+    // ZIP 规范用 '/'，但恶意包可能混入 '\'；Windows 上 '\' 同样是分隔符。
+    final unified = entryName.replaceAll('\\', '/');
+    if (unified.startsWith('/')) return null;
+    // 盘符只在 Windows 上具有特殊含义；POSIX 上 `a:b` 是合法文件名。
+    if (Platform.isWindows && RegExp(r'^[A-Za-z]:').hasMatch(unified)) {
+      return null;
+    }
+    if (unified.split('/').contains('..')) return null;
+
+    final root = p.normalize(p.absolute(destinationDir));
+    final candidate = p.normalize(p.absolute(p.join(root, unified)));
+    if (candidate == root || !p.isWithin(root, candidate)) return null;
+    return candidate;
+  }
+
+  /// 条目名是否只是 `.` / `./` / `/` 这类「指向根目录本身」的空操作。
+  ///
+  /// 这类条目常见于 `tar -cf x.tar .` 生成的包；跳过即可，既不能写盘，
+  /// 也不应像 `../` 那样当成攻击而中止整个解压。
+  static bool isNoopExtractEntry(String entryName) {
+    if (entryName.isEmpty) return true;
+    final unified = entryName.replaceAll('\\', '/');
+    for (final segment in unified.split('/')) {
+      if (segment.isNotEmpty && segment != '.') return false;
+    }
+    return true;
+  }
+
   /// Creates an archive or multiple separate archives.
   static Future<void> createArchive({
     required List<String> sourcePaths,
@@ -659,6 +711,7 @@ class ArchiveService {
     if (e is ArchivePasswordRequiredException) return 'password_required';
     if (e is ArchivePasswordInvalidException) return 'password_invalid';
     if (e is ArchiveContentUnavailableException) return 'content_unavailable';
+    if (e is ArchiveUnsafeEntryException) return 'unsafe_entry';
     // koni_archive（7z/rar）：InvalidPasswordException 是 EncryptedArchiveException
     // 的子类，必须先判子类，否则「密码错误」会被误判成「需要密码」。
     if (e is koni.InvalidPasswordException) return 'password_invalid';
@@ -728,15 +781,21 @@ class ArchiveService {
 
       // 目录条目（含空目录）先建，保证空目录也被还原
       for (final d in dirs) {
-        Directory(p.join(destDir, d.path)).createSync(recursive: true);
+        if (isNoopExtractEntry(d.path)) continue;
+        final dirPath = safeExtractPath(destDir, d.path);
+        if (dirPath == null) throw ArchiveUnsafeEntryException(d.path);
+        Directory(dirPath).createSync(recursive: true);
       }
 
       final totalBytes = files.fold<int>(0, (s, e) => s + e.uncompressedSize);
       var done = 0;
       var idx = 0;
       for (final e in files) {
+        if (isNoopExtractEntry(e.path)) continue;
         idx++;
-        final outFile = File(p.join(destDir, e.path));
+        final outPath = safeExtractPath(destDir, e.path);
+        if (outPath == null) throw ArchiveUnsafeEntryException(e.path);
+        final outFile = File(outPath);
         outFile.parent.createSync(recursive: true);
         final sink = outFile.openWrite();
         var written = 0;
@@ -1112,7 +1171,11 @@ class ArchiveService {
         for (int i = 0; i < totalEntries; i++) {
           final entry = archive[i];
           final filename = _fixZipFilename(entry.name);
-          final outPath = p.join(destinationDir, filename);
+          if (isNoopExtractEntry(filename)) continue;
+          final outPath = safeExtractPath(destinationDir, filename);
+          if (outPath == null) {
+            throw ArchiveUnsafeEntryException(entry.name);
+          }
           if (entry.isFile) {
             final outFile = File(outPath);
             _writeContentChunkedSync(entry.content, outFile);

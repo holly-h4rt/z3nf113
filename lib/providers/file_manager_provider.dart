@@ -7750,14 +7750,21 @@ class FileManagerProvider extends ChangeNotifier {
       for (final entry in map.entries) {
         final bytes = entry.value;
         if (bytes == null || bytes.isEmpty) continue;
+        if (ArchiveService.isNoopExtractEntry(entry.key)) continue;
         String? destPath;
         for (final root in dirRoots.keys) {
           if (entry.key.startsWith('$root/')) {
-            destPath = p.join(destDir, dirRoots[root]!, entry.key.substring(root.length + 1));
+            destPath = ArchiveService.safeExtractPath(
+              destDir,
+              p.join(dirRoots[root]!, entry.key.substring(root.length + 1)),
+            );
             break;
           }
         }
-        destPath ??= p.join(destDir, p.basename(entry.key));
+        destPath ??= ArchiveService.safeExtractPath(destDir, p.basename(entry.key));
+        if (destPath == null) {
+          throw ArchiveUnsafeEntryException(entry.key);
+        }
         final destFile = File(destPath);
         await destFile.create(recursive: true);
         await destFile.writeAsBytes(bytes);
