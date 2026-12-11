@@ -515,6 +515,82 @@ class _VaultExplorerScreenState extends State<VaultExplorerScreen> {
     );
   }
 
+  /// 备份口令输入弹窗。返回 null = 用户取消。
+  ///
+  /// 保险箱备份里的配置块（含主密码/档案密码）必须用口令加密后才能落盘，
+  /// 因此导出与导入加密备份时都要走这里。
+  Future<String?> _showBackupPassphraseDialog({
+    required String title,
+    required String hint,
+    String? errorText,
+    bool requireNonEmpty = false,
+  }) async {
+    final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final controller = TextEditingController();
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) {
+        String? dialogError = errorText;
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) => AlertDialog(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(title),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  hint,
+                  style: TextStyle(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: controller,
+                  obscureText: true,
+                  autofocus: true,
+                  onChanged: (_) {
+                    if (dialogError != null) {
+                      setDialogState(() => dialogError = null);
+                    }
+                  },
+                  decoration: InputDecoration(
+                    labelText: title,
+                    errorText: dialogError,
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, null),
+                child: Text(l10n.ui_cancel),
+              ),
+              FilledButton(
+                onPressed: () {
+                  final text = controller.text;
+                  if (requireNonEmpty && text.trim().isEmpty) {
+                    setDialogState(
+                        () => dialogError = l10n.ui_backup_passphrase_empty);
+                    return;
+                  }
+                  Navigator.pop(ctx, text);
+                },
+                child: Text(l10n.ui_confirm),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    controller.dispose();
+    return result;
+  }
+
   Future<void> _exportBackup() async {
     final l10n = L10n.of(context);
     // 导出到公开目录 /storage/emulated/0/Z3nF113/Backups/safe，
@@ -561,6 +637,14 @@ class _VaultExplorerScreenState extends State<VaultExplorerScreen> {
     );
     if (confirmed != true) return;
 
+    // 备份配置块含主密码/档案密码，必须用用户口令加密后才能导出。
+    final passphrase = await _showBackupPassphraseDialog(
+      title: l10n.ui_backup_passphrase_title,
+      hint: l10n.ui_backup_passphrase_hint,
+      requireNonEmpty: true,
+    );
+    if (passphrase == null || passphrase.isEmpty) return;
+
     // 2) 执行导出（带加载指示）。
     if (!mounted) return;
     showDialog(
@@ -570,13 +654,15 @@ class _VaultExplorerScreenState extends State<VaultExplorerScreen> {
     );
     String? exportedPath;
     try {
-      exportedPath = await VaultCryptService.instance.exportBackup(preferred);
+      exportedPath = await VaultCryptService.instance
+          .exportBackup(preferred, passphrase: passphrase);
     } catch (_) {
       // 兜底：公开目录不可写时退回应用私有外部目录，保证导出功能不彻底失效
       try {
         final fallback = (await getExternalStorageDirectory())?.path ??
             (await getApplicationDocumentsDirectory()).path;
-        exportedPath = await VaultCryptService.instance.exportBackup(fallback);
+        exportedPath = await VaultCryptService.instance
+            .exportBackup(fallback, passphrase: passphrase);
       } catch (e) {
         if (mounted) Navigator.pop(context);
         _toast(l10n.vault_export_failed);
@@ -688,13 +774,24 @@ class _VaultExplorerScreenState extends State<VaultExplorerScreen> {
       builder: (_) => ProgressOverlay(message: l10n.vault_importing_backup),
     );
     try {
-      final imported = await VaultCryptService.instance.importBackup(path);
+      final imported = await VaultCryptService.instance.importBackup(
+        path,
+        askPassphrase: (wrong) => _showBackupPassphraseDialog(
+          title: l10n.ui_restore_passphrase_title,
+          hint: l10n.ui_restore_passphrase_hint,
+          errorText: wrong ? l10n.ui_backup_passphrase_wrong : null,
+        ),
+      );
       // 主密码与挂载点已随备份更新 → 重建挂载点后再刷新列表
       await fm.refreshCryptMountPoints();
       await _loadVaultData();
       await _loadInPlaceEncryptedFiles();
       if (mounted) Navigator.pop(context);
       _toast('${l10n.vault_backup_imported}: $imported');
+    } on BackupPassphraseCancelledException {
+      // 用户取消口令输入：导入未开始，沙盒与配置均未改动。
+      if (mounted) Navigator.pop(context);
+      return;
     } catch (e) {
       if (mounted) Navigator.pop(context);
       _toast(l10n.vault_import_failed);

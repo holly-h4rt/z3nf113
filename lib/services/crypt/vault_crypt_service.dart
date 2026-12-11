@@ -6,7 +6,17 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../archive_service.dart';
+import '../backup_secrets_codec.dart';
 import 'crypt.dart';
+
+/// 用户取消了备份口令输入（或调用方没有提供口令回调）。
+///
+/// 抛出时导入流程尚未清空沙盒，现有保险箱保持原样。
+class BackupPassphraseCancelledException implements Exception {
+  const BackupPassphraseCancelledException();
+  @override
+  String toString() => 'BackupPassphraseCancelledException: cancelled';
+}
 
 /// 保险箱 Crypt 整合服务
 ///
@@ -703,8 +713,18 @@ class VaultCryptService {
   /// 备份包内沙盒密文的目录名前缀
   static const String _kBackupSandboxPrefix = 'sandbox/';
 
-  /// 导出便携备份到 [destDir]，返回生成的 zip 路径
-  Future<String> exportBackup(String destDir) async {
+  /// 导出便携备份到 [destDir]，返回生成的 zip 路径。
+  ///
+  /// 配置块（主密码、档案密码、挂载点、来源映射）用 [passphrase] 经
+  /// [BackupSecretsCodec]（scrypt + XSalsa20-Poly1305）加密后才写入备份包，
+  /// 包内明文不出现任何凭据。口令由调用方（UI）向用户索取。
+  Future<String> exportBackup(
+    String destDir, {
+    required String passphrase,
+  }) async {
+    if (passphrase.isEmpty) {
+      throw ArgumentError.value(passphrase, 'passphrase', 'must not be empty');
+    }
     final outDir = Directory(destDir);
     if (!await outDir.exists()) {
       await outDir.create(recursive: true);
@@ -759,7 +779,10 @@ class VaultCryptService {
         ),
       ),
     };
-    final cfgBytes = utf8.encode(jsonEncode(config));
+    // 配置里有主密码/档案密码，必须加密后才能落盘；明文 JSON 不得进备份包。
+    final cfgBytes = utf8.encode(
+      jsonEncode(await BackupSecretsCodec.encrypt(config, passphrase)),
+    );
     archive.addFile(ArchiveFile(_kBackupConfigName, cfgBytes.length, cfgBytes));
 
     final ts = DateTime.now()
@@ -779,15 +802,60 @@ class VaultCryptService {
   ///
   /// 沙盒密文按备份内容写回 `vault_crypt/`（同名以备份为准），
   /// 并恢复主密码/盐/编码/后缀、原地加密挂载点与来源映射。
-  Future<int> importBackup(String zipPath) async {
+  ///
+  /// [askPassphrase]：配置块为加密格式（新备份）时由本服务回调 UI 取口令；
+  /// 返回 null/空串 = 用户取消 ⇒ 整次恢复作废（沙盒与配置均不改动）；
+  /// [wrongPassphrase] = 上一次口令错误，UI 应提示重输。
+  /// 口令验证在清空沙盒之前完成，输错/取消都不会破坏现有保险箱。
+  /// 旧版明文配置的备份仍可导入。
+  Future<int> importBackup(
+    String zipPath, {
+    Future<String?> Function(bool wrongPassphrase)? askPassphrase,
+  }) async {
     final bytes = await File(zipPath).readAsBytes();
     final archive = ZipDecoder().decodeBytes(bytes);
 
     final sandboxDir = Directory(await getSandboxDir());
 
-    // 先校验所有沙盒条目名，再动现有沙盒：恶意备份里的 `../` / 绝对路径
-    // 不能把文件写出 vault_crypt/（Zip Slip），也不能先清空用户现有密文
-    // 才在写入途中报错。
+    // 1) 先取出并解密配置块。加密备份必须先通过口令校验，才允许改动沙盒。
+    Map<String, dynamic>? config;
+    for (final f in archive) {
+      if (!f.isFile || f.name != _kBackupConfigName) continue;
+      Map<String, dynamic>? decoded;
+      try {
+        decoded = jsonDecode(utf8.decode(f.content as List<int>))
+            as Map<String, dynamic>;
+      } catch (_) {
+        decoded = null;
+      }
+      if (decoded == null) break;
+      if (decoded['scheme'] == BackupSecretsCodec.scheme) {
+        if (askPassphrase == null) {
+          throw const BackupPassphraseCancelledException();
+        }
+        var wrong = false;
+        while (true) {
+          final pass = await askPassphrase(wrong);
+          if (pass == null || pass.isEmpty) {
+            throw const BackupPassphraseCancelledException();
+          }
+          try {
+            config = await BackupSecretsCodec.decrypt(decoded, pass);
+            break;
+          } on BackupPassphraseException {
+            wrong = true;
+          }
+        }
+      } else {
+        // 旧版备份：配置为明文 JSON，保持向后兼容。
+        config = decoded;
+      }
+      break;
+    }
+
+    // 2) 校验所有沙盒条目名，再动现有沙盒：恶意备份里的 `../` / 绝对路径
+    //    不能把文件写出 vault_crypt/（Zip Slip），也不能先清空用户现有密文
+    //    才在写入途中报错。
     for (final f in archive) {
       if (!f.isFile || !f.name.startsWith(_kBackupSandboxPrefix)) continue;
       final rel = f.name.substring(_kBackupSandboxPrefix.length);
@@ -808,18 +876,10 @@ class VaultCryptService {
     }
 
     var imported = 0;
-    Map<String, dynamic>? config;
-
     for (final f in archive) {
       if (!f.isFile) continue;
       final name = f.name;
-      if (name == _kBackupConfigName) {
-        try {
-          config = jsonDecode(utf8.decode(f.content as List<int>))
-              as Map<String, dynamic>;
-        } catch (_) {}
-        continue;
-      }
+      if (name == _kBackupConfigName) continue;
       if (!name.startsWith(_kBackupSandboxPrefix)) continue;
       final rel = name.substring(_kBackupSandboxPrefix.length);
       final outPath = ArchiveService.safeExtractPath(sandboxDir.path, rel);

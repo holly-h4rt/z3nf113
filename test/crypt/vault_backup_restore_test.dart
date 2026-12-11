@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:z3nf113/services/archive_service.dart';
+import 'package:z3nf113/services/backup_secrets_codec.dart';
 import 'package:z3nf113/services/crypt/crypt_mount.dart';
 import 'package:z3nf113/services/crypt/crypt_mount_service.dart';
 import 'package:z3nf113/services/crypt/crypt_operations.dart';
@@ -29,6 +30,8 @@ import 'package:z3nf113/services/crypt/vault_crypt_service.dart';
 /// 挂载点，且它拿到的密钥能解开备份里的密文（解出的文件名 == 原文件名）。
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  const backupPass = 'backup-pass';
 
   late Directory tmp; // 代替 getApplicationDocumentsDirectory()
   late String sandboxDir; // tmp/vault_crypt
@@ -83,6 +86,7 @@ void main() {
     // 2) 导出备份
     final zip = await VaultCryptService.instance.exportBackup(
       p.join(tmp.path, 'backup'),
+      passphrase: backupPass,
     );
     expect(File(zip).existsSync(), isTrue, reason: '备份包应落盘');
 
@@ -93,7 +97,10 @@ void main() {
     expect(await sandboxCipherFiles(), isEmpty);
 
     // 4) 从备份导入恢复
-    final imported = await VaultCryptService.instance.importBackup(zip);
+    final imported = await VaultCryptService.instance.importBackup(
+      zip,
+      askPassphrase: (_) async => backupPass,
+    );
     expect(imported, 1, reason: '提示给用户的条目数');
     expect(await sandboxCipherFiles(), hasLength(1),
         reason: '密文应已写回沙盒目录');
@@ -119,8 +126,15 @@ void main() {
   test('空沙盒也能导出/导入，不报错也不留下坏状态', () async {
     final zip = await VaultCryptService.instance.exportBackup(
       p.join(tmp.path, 'backup'),
+      passphrase: backupPass,
     );
-    expect(await VaultCryptService.instance.importBackup(zip), 0);
+    expect(
+      await VaultCryptService.instance.importBackup(
+        zip,
+        askPassphrase: (_) async => backupPass,
+      ),
+      0,
+    );
     expect(await sandboxCipherFiles(), isEmpty);
   });
 
@@ -154,13 +168,17 @@ void main() {
     await VaultCryptService.instance.encryptToSandbox(sourcePath: src.path);
     final zip = await VaultCryptService.instance.exportBackup(
       p.join(tmp.path, 'backupA'),
+      passphrase: backupPass,
     );
 
     // 用户把当前主密码改成了 B（模拟换机/改密码后误导入旧备份）
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(VaultCryptService.kMasterPasswordKey, 'other-pw');
 
-    await VaultCryptService.instance.importBackup(zip);
+    await VaultCryptService.instance.importBackup(
+      zip,
+      askPassphrase: (_) async => backupPass,
+    );
 
     final sandbox = await sandboxMountFromRegistry();
     expect(sandbox, isNotNull);
@@ -169,5 +187,60 @@ void main() {
     final entries =
         await CryptDirectoryLister(sandbox).listDirectory(sandbox.physicalPath);
     expect(entries.map((e) => e.name), contains('a.txt'));
+  });
+
+  test('导出的配置块已加密，包内不出现明文主密码/盐', () async {
+    final zip = await VaultCryptService.instance.exportBackup(
+      p.join(tmp.path, 'backup'),
+      passphrase: backupPass,
+    );
+    final archive = ZipDecoder().decodeBytes(await File(zip).readAsBytes());
+    final cfg = archive.firstWhere((f) => f.name == 'crypt_config.json');
+    final raw = utf8.decode(cfg.content as List<int>);
+
+    expect(raw, isNot(contains('master-pw')), reason: '明文里不能出现主密码');
+    expect(raw, isNot(contains('master-salt')), reason: '明文里不能出现盐');
+
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    expect(decoded['scheme'], BackupSecretsCodec.scheme);
+    final config = await BackupSecretsCodec.decrypt(decoded, backupPass);
+    expect(config['password'], 'master-pw',
+        reason: '用备份口令应能解出真实主密码');
+  });
+
+  test('口令错误会重试；取消导入不改动现有沙盒', () async {
+    final src = File(p.join(tmp.path, 'keep.txt'));
+    await src.writeAsString('keep');
+    await VaultCryptService.instance.encryptToSandbox(sourcePath: src.path);
+    expect(await sandboxCipherFiles(), hasLength(1));
+
+    final zip = await VaultCryptService.instance.exportBackup(
+      p.join(tmp.path, 'backup'),
+      passphrase: 'right-pass',
+    );
+
+    // 第一次输错、第二次输对：应当成功，且第二次回调要带 wrong=true。
+    final asked = <bool>[];
+    final imported = await VaultCryptService.instance.importBackup(
+      zip,
+      askPassphrase: (wrong) async {
+        asked.add(wrong);
+        return asked.length == 1 ? 'wrong-pass' : 'right-pass';
+      },
+    );
+    expect(imported, 1);
+    expect(asked, [false, true], reason: '第二次回调应标记上一次口令错误');
+
+    // 用户取消口令：抛异常且不清空沙盒。
+    final beforeCancel = await sandboxCipherFiles();
+    await expectLater(
+      VaultCryptService.instance.importBackup(
+        zip,
+        askPassphrase: (_) async => null,
+      ),
+      throwsA(isA<BackupPassphraseCancelledException>()),
+    );
+    expect(await sandboxCipherFiles(), hasLength(beforeCancel.length),
+        reason: '取消口令不得清空现有沙盒');
   });
 }
