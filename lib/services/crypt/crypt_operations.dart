@@ -9,12 +9,9 @@ import 'package:path/path.dart' as p;
 import '../../core/utils.dart';
 import 'crypt_batch_runner.dart';
 import 'crypt_stream_server.dart';
-import 'crypt_config.dart';
 import 'crypt_mount.dart';
 import 'crypt_mount_service.dart';
 import 'crypt_tree_walker.dart';
-import 'filename_cipher.dart';
-import 'stream_cipher.dart';
 import 'rclone_crypt.dart';
 
 /// 加密文件项（枚举目录时返回）
